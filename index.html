@@ -945,7 +945,7 @@ async function tfBoot(){
   catch(e){if(k==="firebase"&&TFD.fb&&TFD.fb.auth.currentUser&&e&&e.code==="tf-migrate"){const c=$("lgc");c.hidden=false;c.innerHTML=`<div class="box"><strong>Aggiornamento in corso</strong><span class="muted">I dati vanno aggiornati alla nuova versione: l'amministratore deve aprire l'app una volta. Riprova tra poco.</span><button id="lgout">Esci</button></div>`;$("lgout").onclick=()=>TFD.fb.auth.signOut().finally(()=>location.reload());return}
   if(k==="firebase"&&TFD.fb&&TFD.fb.auth.currentUser&&e&&e.code==="permission-denied"){const c=$("lgc");c.hidden=false;c.innerHTML=`<div class="box"><strong>Accesso non ancora attivo</strong><span class="muted">Il tuo utente non è ancora abilitato ai dati. Chiedi all'amministratore di attivare gli accessi.</span><button id="lgout">Esci</button></div>`;$("lgout").onclick=()=>TFD.fb.auth.signOut().finally(()=>location.reload());return}errs.push((k==="firebase"?"Firebase":"server locale")+": "+(e&&e.message||e));ovlOff()}
  }
- if(remote&&Array.isArray(remote.versions)&&Array.isArray(remote.reparti)&&Array.isArray(remote.people)){S=remote;const mg=normS();TFD.pend=!!mg;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillWho()}
+ if(remote&&Array.isArray(remote.versions)&&Array.isArray(remote.reparti)&&Array.isArray(remote.people)){S=remote;const mg=normS();nbReset();TFD.pend=!!mg;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}fillWho()}
  else if(TFD.kind!=="local")TFD.pend=true;
  TFD.ready=true;
  if(errs.length){TFD.err="ripiego su "+({firebase:"Firebase",python:"server locale",local:"questo browser"})[TFD.kind]+" ("+errs.join("; ")+")";toast("Dati: "+TFD.err)}
