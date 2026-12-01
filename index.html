@@ -1330,7 +1330,7 @@ document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.datase
 // ===== Notifiche push e comunicazioni =====
 // Raccolte: NC.coda (eventi da inviare, li legge la Cloud Function), NC.tok/{uid} {pid,t:[token]}, NC.com (comunicazioni)
 var NC={coda:"test_coda",tok:"test_tok",com:"test_com",cf:"test_com_f"};
-var VAPID="";            // chiave pubblica "Certificati push web" (Console Firebase → Impostazioni progetto → Cloud Messaging)
+var VAPID="BMurqvGdxR8DJnoT0QNRo-U78d8L7bW1Y1d8zATXpHTlmg5B4DjcfoJ566CI8HizbCpwD93acFTWcN6NAHc18zo";            // chiave pubblica "Certificati push web" (Console Firebase → Impostazioni progetto → Cloud Messaging)
 var FCM_SW="firebase-messaging-sw.js";     // service worker che riceve le notifiche ad app chiusa
 var NB=null,MODQ=null,MODT=null,COMOFF=null,COMK=null,COM={},PUSHM=null;
 var myPid=()=>LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):0;
