@@ -10,6 +10,7 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 .archip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 8px;font-size:12px}
 .archip i{width:10px;height:10px;border-radius:3px;background:var(--ac)}
 .archip input{border:0;background:none;padding:2px;width:auto;min-width:60px;font-size:12px}
+td.c.nt::after{content:"";position:absolute;top:0;right:0;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #e2a62b transparent transparent;pointer-events:none}
 </style>
 <meta name="robots" content="noindex,nofollow"><title>TEST Turni e Ferie</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -64,6 +65,8 @@ td.ov::after{content:"";position:absolute;top:2px;right:2px;width:5px;height:5px
 th.mh{text-align:left;padding:0 8px;font-size:12px;font-weight:600;color:var(--fg);text-transform:capitalize;background:var(--panel)}
 .vbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px;border-radius:6px;background:var(--p);color:var(--pfg);margin-bottom:12px;font-size:13px}
 td.sel{outline:2px solid var(--accent);outline-offset:-2px}
+td.msel{outline:3px solid #e8a400;outline-offset:-3px;background-image:linear-gradient(rgba(232,164,0,.28),rgba(232,164,0,.28))}
+#mbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 8px}#mbar button.on{background:#e8a400;color:#000;border-color:#e8a400}
 td.click{cursor:pointer}td.lock{opacity:.45}
 tr.tot td{font-family:var(--mono);font-size:11px;color:var(--muted)}tr.tot td.name{font-family:var(--sans)}
 tr.tot.first td{border-top:2px solid var(--muted)}
@@ -83,6 +86,7 @@ label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4
 @media (max-width:600px){.day{min-height:64px;padding:3px}.day .who{display:none}.day .more{display:block}}
 .day .more{display:none;color:var(--muted)}
 .wkrow{display:grid;grid-template-columns:28px 1fr 1fr 1fr auto;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
+.CU{background:#6b4fa0;color:#fff}.wkd{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:6px 0 2px}.wkd label{font-size:11px;display:flex;flex-direction:column;gap:3px}.wkd select,.wkd input{font-size:12px;padding:4px;min-width:0;width:100%}.wkb{display:flex;gap:6px;align-items:center}@media (max-width:640px){.wkd{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .wkrow:first-child{border-top:0}.wkrow.wk2{grid-template-columns:28px 1fr 1fr auto!important}.wkrow.wk2 .n{grid-row:auto!important}.wkrow .n{font-family:var(--mono);color:var(--muted);padding-bottom:8px}
 @media (max-width:520px){.wkrow{grid-template-columns:28px 1fr 1fr}.wkrow .n{grid-row:span 2}}
 .prow>.row{grid-column:1/-1}
@@ -90,6 +94,7 @@ tr.rep td{background:var(--we);font-weight:600;text-align:left;padding:0 8px;hei
 .ro{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--l);color:var(--lfg)}
 .prow label,.wkrow label{min-width:0}.prow select,.wkrow select{width:100%;min-width:0;text-overflow:ellipsis}
 .ore{width:100%}.ore th,.ore td{padding:4px 8px;height:auto;min-width:0;white-space:nowrap}.ore td{font-family:var(--mono);font-size:12px;text-align:right}.ore th{text-align:right}.ore th.name,.ore td.name{text-align:left}
+.hrok{color:#1d7a4a;font-weight:700}.hrno{color:#b3261e;font-weight:700}.hrlate{display:inline-block;padding:2px 8px;border-radius:6px;background:#c26a00;color:#fff;font-weight:700;font-size:12px}.hrgood{display:inline-block;padding:3px 10px;border-radius:6px;background:#d8f1e3;color:#1d7a4a;font-weight:600}.hrbad{text-transform:none;letter-spacing:0;font-weight:400;font-size:13px;white-space:normal;padding:6px 10px;border-radius:6px;background:#fbe0de;color:#8c1d18;border-left:4px solid #b3261e}.hrbad ul{margin:4px 0 0 18px;padding:0}
 .ore input{width:80px;text-align:right;padding:4px 6px}.neg{color:var(--rcfg)}
 .prow{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 80px;gap:8px;align-items:end;padding:8px 0;border-top:1px solid var(--line)}
 @media (max-width:520px){.prow{grid-template-columns:1fr 1fr}.prow strong{grid-column:1/-1}}
@@ -322,13 +327,14 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 .archip input{border:0;background:none;padding:2px;width:auto;min-width:60px;font-size:12px}
 </style>
 
-</head><body><div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(135deg,#c2410c 0 18px,#ea580c 18px 36px);color:#fff;font:700 14px system-ui;padding:8px 12px;text-align:center;letter-spacing:.02em;box-shadow:0 2px 6px #0005">⚠ AMBIENTE DI TEST — non è l'app in uso. Le modifiche NON vengono salvate (restano finché non ricarichi) · base 15.6.0 · build 6 · Attrezzeria di prova</div>
+</head><body><div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(135deg,#c2410c 0 18px,#ea580c 18px 36px);color:#fff;font:700 14px system-ui;padding:8px 12px;text-align:center;letter-spacing:.02em;box-shadow:0 2px 6px #0005">⚠ AMBIENTE DI TEST — non è l'app in uso. Le modifiche NON vengono salvate (restano finché non ricarichi) · base 16.0.0 · build 7</div>
 <header class="hdr"><div class="brand"><img class="logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUQAAABQCAYAAABh2gz/AAAkSklEQVR42u2de7RkVX3nP79TVbe7gZaX8jA8GgIqDzXgoEkGlgxDSHDijDoJQkx0jdFRZJyMrmFiHjrRcbJmBtAsEZOIgGN84CPRZXDEpeLoKCgaFqCACgrIG7p5d/e9t6rOb/44v921e/c+zzp1b9Xt2mudde+tW3Vqn9/+7e/v/duwCkNVhfmYj/mYjzlezMd8zMd8TOeQAIV7gPqvTxr8gaGIpPOlmI/52G20vd4YeCFAKiKDOTXnYz7mYz4mqSGqqoiIquohwFlAH+iswHcnwHbgqyJyh6omc00xk6AiouHv8zEfa4SnDwV+x7S9Ktar/74U6AI/A64WkaW259o1YBoCxwIXrQK9Xg3cYfNI1yhDJPZ8ScQd4Z557jqYj7Wpde0s1I8F3jfmLb8JfAtYaltp6Hq/bweW7Fo3SXzwJMAWYOsaloxJxg8yrAL2qtq196nPSOZ36dDct6tzn8t8TMnYDiwGWmDV0SfzPz5kSlzroxuYsA4IJwWIGqjEC/a9a9VMSO33o4FT7DrCFlaM/rcA24APisjdMVPZfp8D2kg4jBv007krYvUURg9f6q5jYoDYY0KB3+60+xxmcQ6eX/Yc4EDgfGBvYM/I219qP39XVb8OfFZErnYapoikqnoA8EnglwwYJRAyecwxNKFzHfBWEdk6675aW5M5mO2+YMok1787jQ80DdJ7DDDsiMhQVV8DXALsxShIlUZMZ2cKHw68HniVqn4EuFBEHrL3/BHwL8d4nM0EgbJZCNgEzviuiAxU9VTgPGCPiHAoG0NgP+AaEXm3qvZEpD/Hmek2Chpqk2tHQ5xR81i9TXsW8EHTCv1FTSIugtQW22l6ewP/GfgtVT1XRL5tpjbAMvVyuIYGhIuhEJoFkzGYo9sQxwL/tuEGcTR+0luP+ZiPnWzy+Whh45pmOFDVw4F3A/uYBuMALzRzNVgD//8D4HjgQ6r6MtMy3Xul4TWzwiYiQIaetq01rqF3j/mYHTN5xfi3O40bYCW1lxbz/tyivQF4HqOcqaL35v2va5v3+cClHiB2dpdd4NYiZz18v6lQvbpqXhM7H7MFiP4GmBQ4BpFKUdWY5laqtXhA6rTDo4F/42khSYnpFtvI7rWO3ePZBRt6bP9KExp79NOcZ9zhBmi6fiEfzArQhbyV87Z0mlwWlh7mLJAd5XG2DqutTcd4PFdrNPonHn/u2NdVaN6dwOTrMqcUPZQHVrXnYvl/4cJ37X/9HIKu88zWKONGXuuoagr8K9PqhjW0OY0stgYMmre5xgaCqhvTo52QJZG7NKBh/kc08XIr03HAcQw+mDiQqmqHUXCsXwYiqtq1zwxDPl0JC8m+2/mzVUSW81wJqrrg8aQCg2nzP3t4kRi/FO3ttOgZJgGI4aaO/a1lvoEQzFogWNcItWyvPQPYHziULBm9B/xURB72mUFV+yHxQjPbAEJV9QjPV9WpsBF9RhMPiB0Y9hlVE61otK2Idvb6M8mS6o8iCwQNGAVwbgM2iMgWt8kMHBeMGYdVXRYTBggdgy6JA0EDFP+Z9jNaHWt85XydXWCLiNzmrTOq2jOBMYxZIC1qgQJ0IvPdaGt4pK3fOrLqsadE5OkQTG1NViovVnLWTT0Mc4UHjn7HAM+0NegaPy6KyDaPFzuxZ5iEyTwIJi0RxlNjpn6oYXi5d6eSpVYMGzB5jyzV5CZg2SR23+oo3wQcB+wLbDRQdJv5flX9hQHkX4nIjcGcYn6txNJsDiILhAjFwaqYRujTy63JdmADOwcOqgBiK92KAiDsG9i/iSw9aB1wgNHpIFsnZyb3gXtNa94OXA38hKxmfckDgKGIpCZIivyFroKnZ1piG4HAxObQM80eKpZOuqoh20wO7F8CvM546hl2DYBDbD1Tj+efUtWf2P+/BDwoIl/z6BLVXsbMi+36Gr2qvgg4w/i1Q5Yru4f9dNUgDwCLqvqw8eLtwEMi8hFvTbRNxaUJyDttUFXPMHr/a2ATo6BmAtwHLKvqA2QpV5cDqT3D0KfrJACxTlrIM23T+8ymqroJ+Gv7f91cswGwnlEy8l2qeiDwNiPWMQWf3QT8uv1+qqp+D3iniPw0YKqYBDsGeGHEr5anNcfuI8BVwHuMMU8G/sxAJ61Ah7QNLdLbfH2j3fnAy4HnVLyF/77TgEeBX6jqInC5iPxv/3uKNrpXpTOwzzzp0aouQLj3Lzqgb+hiGKjqc4C3mxZ4mAmKquP59vNMYLsB5IUictW4ro0c0HDzPRH4DeB0siT/Iivm8AjtFi2/9goR+dgqW8pOSTkHeCtZBdhejAKQ/jjC+/0Vqvo64DL3DDsJG/MnoKov1WwsavMxVNX3qupzVfUY+5l3PU9Vj1LVvdyknKmgqser6pM63rheVfdV1ZNV9bZgjkt29e1vdw3s9WXv/Xer6pmeVIxpL6jqmaq6TVVTu5f/fe7v1K5wuNceUtXjg/t/1v7XD+6bR3//PQP7+TUzi3wHekzz8fnhFFW9VlXv8eY3NNr0vWsYXO71QUBHN7aq6o2q+soKmhiqerCqfl1Vb1HVH6rq/RXooDn0dr8/qaq32j1vNP44u+J8DlPVv1HV+4Lv6tvzDrxrmHP1jc/88YSqftcso9x1qhsosT1whao+oKqPBrRY9q6+twcG3hyXvfX01/AaVf0LVd3bp0+Feb20YB+UrWPf/v6c3et3IjgR48mBtz5ubFPVT6nqs3aid8uAOFDVc8c00zAwfcQjRJ1rYD9/oqqftA2kHmHywCgGLu79m1X19BgoeoB4hi1OWrBh8xjBvf/Hzvmrquvt93cEgNQ6IHp0Fw8Mbw/mPSx5ttjz+M8c0v8pVf2QtZ3bZV7eXA41QVFlzarSOzbOq8CXh6rqzRFQGdbcJyHP9r3//cyBYgsm5b626WPrk1acWxpZR5+/blLVg2vMqQkghnz1Xdvfix4IVr3n0BNWqqp/r6r7u3WeRGL2BtP2Ok7rK7oqmJBFScax/7lo39HAOcDBnrmZ1Ig0Oif00PyMn1HVk8z86OS8P6G4PLEsydSP9g0D3+LEInvmx1swn9rrga9asGTo+b+SCv7RNPjdD565IITa//YEzgWuVNUDzPxJcszcrR5N6vhIpcQpnzKq4lnOi8gafV4OfNfM3dTjqV4Fv2Zawttdbz6HA9eo6ucsOFP7TBFV7ZnG+23gbG++acDbMZrk7Td/Hf0siBcAX1bVV0ww8BW6nV5ibhkXNe5SPYHb58MB8CrgUosBTKRSxaVXqPMPFV1tR/9yghV+XlJaYyHcfZbMYX62+WSGHpO6n4faJl+qsWHTwOf4g8gGkgrgHYJyba3cwOYdwMXGaC5SXvWeqfez6DN+ntgA+OfAp1X1YBe4qiAcyzZOlQ3mg3T0vp719NvAh8lyQoueL4+/kgpz9QV6Slae+A1Vfa4BclJhLRN73weAT5l/s40gWxo8X5gl8ULg86r6asvMmFQFXGyditZBC2ju1n4AvBJ4J9Cd1dK9olI4//chu6b/JDXBNyHrGDME3miOachPki5NKYpooe6zC6tBS9v4J5F1Mt5AvGt6GeDkafBFn++aZnYqcLmqbsjZ/FoCPnnlkUWAXKpl2X1PBP7WAlvDknXVkudNS/hDvGj0kmlf/8ULNkpJ8CS14NebI9+Vt2fSCtZLEswxjfC8Ap8Aji/Q9tsCwTLaS0QLzrMuXWPqg0WkvxZrmSVgLJcKUjda7W8cxwQbgTNLWmiNI41XtGTRe459gY+aOTggnilQBgQD6qdIpfZdfYt8vqYmHaVASxiLNozSMV5hmuEi5U16Q81RPd4bVnCp+OCyYJ87B3iZzUXyfL8GQs8yTUcLAKAI7Nw6LuespeaY0X4O7RssR3UlsGVg9M0T1mlFHkqBV6rqS5M1BoLha0Nv03VN6jYFMOd3OA0L7bfUrHR1CGZuDQsKnQE8lyzfrFdiZoYjpLHU8J8mwevvUtWTI8ImjZhBZbQvM619v1qsTHBBVd8AvNY23kJk4xVpge75HF06kQ2qOX4y//nWARep6pGhS8HlcJqWvzdwgWfBxEBXK+yZrj1rbL5JiXXUM7/w283X3obFozm0dkULvYiroijVLc9dMQR+by13u0k9if5R4BvGXOMEKcS0hYXV0Ora1oIMFDvAe43B1tX0zw29jXM52TkXm0vom2c6D80Pe5aqLnig6EBBPKGkLWywsHPQjmMbjC57mgvhEPJrtvPMdKd1PApcZrz3I0bnF5V9VjwhnJqw+hPr36hBQNJ1Zu+Z64ECHpeCvaLA/cD/s7V8jF3POSpzmThgepWqHkmWBJ60BIo+XYb2vD8ga36y6PFQTKhUMcE7wP1Jw8kpKxD9rLk5wwUW4KfA75lP5Q+A99fUDMM2XSlZNv8CMz68gNYfkiWu5vlX88wOZwJeRxYAOBf4feBD9vqgJm84Sf+rZFUTbiwDdxq4/ML+Fpq38BK7x71kZ3M8QtYfsRNoiHuRdS1aYlTAUEUrTTxB8Vqjy2uBPwaeLtGg8yyTgdG2G4C2r7WdQVZ+J4F/rGzv+ED8Cdsnb7E9s4VqCfASCJnDgdOtiqXtDk3O9XW5uRPONf67geYH1blnPDEZE5RWq527loChO7PkfSLyabKC+/uAv/TU47K5h2ai86/sTXE1zqxpjM/ztOmiZ0kiay/A/SLyjyKyLCL3mEZ0D6NUEq0ood26/Arwa97rm8nK4k4HfhO4kFFwoy6t3eeuJavYONOA5BTgH7xGv+vIqh8Oz5lvEe+4KPQXReRLItIXkXtNm7kp0BJjNNEI/3XIqq+ekwOYGCjs4z2jlGi0fmAkAX4IXGLn+qQi8hng4UDzq9J1aGhzPaEl/274LE4Qf1BE7iDLZrka+HNG8YIm9xfgl5KGE0yCa6X9hVXzvh42lb1nP5fJ6mo7lKcjhN/j52CtiTM9zH94bAE9Y2usAY0/a3lvXaPxNrugWcpHDzjDpbyIyFBE7hSRG0XkJ2Rn8qY54F1VO3hMRH5s97xVRG72m3rY8z67wFQuEoYOOO6yFBQxujxq2jRUd/aHJvW7gvVLyGp09ybLt63Dl4mncQH8WETutoIAZ5LfFPBBnXGkqm6w+bWFEalZZw8DT7gGG8YrD0aAvu4+3Za0NMnwMOlafdQqJGnXHevMDHrU5uEX7m9nvECIsHYOOeoA/yLHZNMS08797yFXYG807rBrsKQqXZ22c4rvz7T8unW2ATaMISh3gK7dc4PL3Qv4b0+y3Lq8mukq/r/1pmmpNbEYMArqxYIzZaazkNX2x1wfLmjThK+TiGbqIuzXeHNOK1pA7n6bgGNj0fExrEInbK7z9rbrErSNrCHFenZNtysTQs4Fc1IbzR1CLapr9clV7PklMyk08N+0oUXmEWGhwUKEjNpbI4B4Cjs3BW0yQlo8CXyPrFIobWhBbHCf81JKUvvZhjBS/56+YLZfN5rmvExzf3FsnkW+yLw18O9zQtBkxO2xY8l824yxjlKi7CQVXFVJwBcbJuQqywO8NAcDqmi4AvTa7naTkpUKvZZqKRGXAhe7k+pa+n7xNMF+hKBbx2AU9/tJwM9zGpfOUhrOySXg37Th7zibcmgbfMHTgFZ69APNoUowJddE8yL6izlgWeXeTpi/CPheoDzs0TJw582riC8Sdj4w7RDgl8nKB2N+0zYUnrYtOW0LEFPP5DmpxueO94jZBsFcdLNrvsL7Ak1xO3C9zVFrMoxUVL9naaQNGU+YXMPaaRAo+zUQCFKiGfbJUm98zatKb8vwfcuR7zzGNERdJfr5Wpg/5z1WeR1rV7m0WV7jn8UQXrFEWKVBP7oao8uukVMhnmtX5ICd1uTrNjSnpYjJJiXPLQ3nWdfJLS27Ucq/cKSNnhA8a1Vto2yuvQo8pSXCJ9ZZZrACQlpLFBF/vq5T9REtCjlpgEda8XlkEoDoH1QTRif9bjNhQuykFm6ccp5JglCbzznufDZNO1ivksm8GACXVlwLf006ZMGbnvezU4E+RdU4Hc+qkoZgMc6apjXwgAkoPFKDvxrhSzIB0AmZI2yLNWkJJg3mLhWlyjSNxgLF07qem8Ns2hLjVtE488ZRqyAgmtI6dtLe4yKy3YKG2ywS/3iJxpnX+CHPZF4JF0Vo5Q0jFt/Qu1KKSz2nRYGI7vduCwxfhcCyQg8rDTfrNPmvJmFClGlCk6LBOAB1OHDjCtOjTffRK1T1cUZnlCwxqjPuUp44nTeWV/BZ/DQqLTDjYzXSrr3btKxNJVzqsnbGJImuU/osOubzT3Mt+/KM8+BRwH9j50R2ByzdBvd11taLVhBk9iILTLojU8vMVzfPAVnVzP6Wgre1pEPU1Iw2o8x5G2zaVOc2QHElNF6JmFG6hum72kKo7bmHkdduC2slZN3bJ4vqoxS4jwF/33A9OibUtrvOSrOwcF3moyojTmOFysy2H5tx7bXKuoRlnnlgGKbglD13f8UeQuRxRn7P3WJMAhBjfd0mbf6uNCisldI9ZT7a5vmyjuHj8uqK8XobKU+rlCUwdYBYdeGrEKtp+Vfbz7IWNbG1ql2uBh2bAl5S0fRe8bUaB8x2Out4NwRE3zyoA16dQBrFQuGzsmmTGiBftwJirsnNjoYYNolNGvBxaEILM+IrdkA4i2DYFiCGC7XZ/A5lkm8dXtpHTl3wJABxyOici1iHEC0AoyEj53g4nvbuWWXEamRj/qH+HG9mcricvEHAS7GUldhPnz/834fT/NCzCoTjAmJeE4Ah8HGyIxDdqWV5n19g1GhhsIKmzX42t3E61uwRocVDZLXSG6nWazEmUA6xFlfunIyErFTLL5yfj9lwQ3Rov1s0wDNWQ+PbXRav2yIDuHG7iFy/ilKl6F4DA+ztpp1WSRMKTaB1ZO3Kw0Omut77qxbuS6AVbLK2VOuBRESWVfVAb+4Lc7yZahD0Nf9vA7ewa3AxXHclXjMdc5V0gdtquGZ2e41vpQCxqJfbButgW9YPcUdr8pUiuiWGXqWqX6H8jN28kXgNUdWz8zs1tM68QM1eqnqciNxigLs/owL5ZI47qwJwTQRyQtYT8k9qavZl/uKE0bkqqesqPmNjqgF2HJPZXzwfEIciMtRM106njZktY34cv9wwMCPcM95L1t7+OOq31XK0PAj4tKp+BHiK7MCfl9CsumE+Vnfs7QnhXczQhgLd+b9XFsGaz3e3izKvRt3y2FpigwXeSXLnLPR2u6pKwTAq7+Z0HPA/jfH3nOPKqmszdaK74VEauxyNMYsR2JbnO9X4MMnE7Kk1gRossJYA7ALwc+CrwD8r0RDLDlofkvkKF1i7ZXlrEThjtb3qHY/RtcPbXwWcT3YGcq8m7ybA1SJycYsHN1XRDn+9xr52vvb1wN0i8vNZqWOeBCDKFDPspKXoUFWforwNVRmN/IjyHAxXX5BWCY75x7hKwboCHEl29nTT81qWgYsnzRueW+h8suN7iwR7OPoGiJ9S1X+HnbxnoDjVPJ2MwSizoh2uxBiYJP082fm262ieL+bqYP1DctZyqaAWvD4roFknuJEG61p0+e9x/DRoYQ20AU50gqvLqCt9eDnevUtEloBeREOcSmBss2P27mcnmX/IFntBRH4MXOWZvloCDGWmdZ/isi2tCJizCKirebLhJOglOdpn0ZUEQhJWPvVqLQnkFQPE3dOe2tkX2Te/zuXA/zHG7edoinlljhoAXY+s8ucxis98KdvYTc/sbRssJKIF+Wapf+8HZ1DzlQpCcBwgVTLfY1Otr0ldvoyhac4ckM4BsV0tERH5GfBmDxQ7ZN2SBxHtIGQed5h5SuYr+iTwBuBuRs7qPC2jaDwOLFnemkbMt2kEl1vXmIbYhoaZAjdH5rhAi/GAoOCgLbN7Doi7m5bokmVF5B7gTcD7yQ5uX2cMu2hA17efA/vprp69twNcJCKvAa4ew3x0gLfF8+X4jLxHAyBoo31VGZC7WndUVRrmwY2zYdc31OKqZAUkDZ9FI3Nzr91tVkRZYrfU4GmtuIZFtO8V/G8qAXWe7DumJA1TeCza3BGRe4G3q+oXgJcBpzNq/543vgI8TFYL/i0DgmcxviPdLyv0Qfwm4KUVN/OkzmGObVgJBU5O44+2zEJf01eykrvY5pUWnq3fABB894pG1uR+E7z7TXBN6pjSPePZe2bNdO5OCCgSIKnDxLOY1W6lexLRFIcuzUBEvmXgtons4KT9gaOBJ4CTTLo/TlYffTvwtIhs9bSixQmagI+MofnJBJhdTTu+gxU+U8VfS0b+yyq+wapgu2z7oslZxUnOWrp77Mnkgi1NKmMS+9wTs7anJ5GHuGj+tJTdYOQBufMpev3h7gLuCjbKFWbKhhuoa0JiGDEXq5hlVZvq3lBDC1zJTIJtY/BP7cbEEU2/KrhU1hwNcBOyg5uqms6xfNRuxCXyIwPxZ1dce/eeKr0GXtLQzJccfEmY4h6fbQKi26j/S1XfXaI9+D3eAN4lIh82RlyaUfM5Nz3GNGW/w0ma7RFZ8hzYHRHp2+YceJUIbXRhzvv81oD5tQHza4vg6fpNfr9EQxwXnA9Q1X2AJ3KqKLaa8NpUAWDy1kcLwKjuOrrvGADXRr53MdDkyuZcZ4031KStf7qg5vx/aq3BNgHRLc5Gu+qMPWYUBAXoWrOIPwA+QlbPvFCB0VMPDBPgSVX9TeAH9npinXReDBzo0VhqaihaYPYMiTfEjQFk3nd1Ay12IyNfaVJj8+D9vhjZNL42dK8HVk3AsWMCSXMCNmnE3Cs7R1kDEPBTncSE4iHAMQ1AyXctXedZJqqq60TkcVWtmqbkr6NP+4NVdW/jwyQHlMsEkn9g1nWMTuwbzsqenlSUOQ2IEEoL9TbjcJYIFjGz/AaxfQOEBbIoad7VY1Sv3LPNsxF4gd2zR5borcCxwAE1papjzJ4x589ytJPraR6VdP97kV+vy6hsS2vwn3+erwD/V0QGNTTSJny/o0W/qnZVdUcEXkQ2Ax+2/w8q0NoHGAcypwIdo4m794L5+5po/SlZTmre93/ffu9WFEQEQuhI4Fdtnuu8+b24Bt19uj7FqIIrxjczXamiY947dhpZ0jKTr5bvUD2/15NUK8dKvc/6JsRRqrpeRJZFZJu9dhDNSq3wGPOBHDqnwKcDEyyPYcM1dDmNv6Wqx4rIwEDsKLLgUT+yxmXgq8AWsl6CRW2ntMHr6vnNNpFF/XHzdi3hvO/cWmPj+uuZmIA/Gjjc7u1yQM8ATjC3UFJhz2mwphcUPPN3TChTgc5hqWHf/I+/bzTZbv7rs81683mjzBpx5zF/2Xi4a5rsTFSzdSuo1WnwWlJjQ8Yk4Vrr4OLo8iBwn5m3aQ7ghx2y/f93gXcA+6rqNfb6ccAbvY1cR6N3778R+ISZQcMA1AeqeiVwjqedScW16tj9TgY+qqp/ZX+f522MOqNvmsml3saOjV4O3xa16pLAD/dM4M9V9ZdNYDxk9/yCgZUCXzR/3a/ZZ7oFABMKEScsLlbVy+yzJxgIO8296jETzoq6HfhazO1ha3uDgfjQm0ORYPBdI+6coNNU9U/JovwHGwD3argmHM/dA3zThMAwJ/A4lQ1MqvgQY4e0V81ZqwqAM5n1blJPbeEfJ3PEn2hMmZRoW7ENNSRL6H5TDhNXMWnDlvRbTNqv8yPansm/OeL3DH165PguHSieBHwioilQURi61x8EvmhHJ4SRX/f7A2RJyIeWaLCa8z8HVs+3yx+Hicg9Fmh5TFUvIetMU7UsLqTTb9gVEyZaQh//nKKuuRFujbltzNx/UlWvNQ29TDjkWRPPBv57xMccBkmkwE0DcJWI3KKqCyKy3MAdM3Umc0zqSU37v0kAoC6xVrWEyGv22RGRh8kSq/uU139qgdbVZ9RsdjHC2CnlXWMcIG8ji/o7315sXAd8zDP1qCC5JaIpLpp2NaQ4ABF7/kXTRP4a+HpJa/z7PHNWa/BfOPchowqhrd7cYdTY9aumJfYK6Je3P5w2uo1RFHhYQZjBroGtW4EvqWrHNz29oJCro/+vZB2XhgV7T0q+f8mu5YhQL1NuOqapXljAc1KAD3V6Lo57zIOO40OsjRUTfv+0DRcxvtM2QI/mgaIeWarDejMhkxq0CqOe/8Gikrsc5+A2kwH63xrzNhUwHW++nZrrPLDPPQB8wasJ110VcnX+qZsDF0JR3mueL7TDKKjlgl07mXMi8ohpTA95c63S/Ne3wPxAWqfmPnCC4j0i8iXs/CE/Cux34LZc1w/Y96YVlBCNfP+Cd0lF3vOB/D1WpVVWbLHa9dCykoCYJxHq+uWmiYBFw2lk3yE7WGhLYBYp1dIWqmo4UuLH6QCXisgV1ql5mKfhGsj8CPhj23xLOWZck2coey7nm3sEeAtwm5U9DmNzxU4iBK7xfJ5Dxkv0lZzfVVV7piVeYrRJSnhScnxqVX2+Pr2XTDBeCXw+yHNV32w2wZbae75PVvpZlnjt7pNGrJcqwiUMFibAZU6T9dcwqEfXArfaJCxDzQF+VgsQ2wTWPGm/qlUxtllTY+K/MQ1G2DXPb1Kg7jOZY8y329zK0kbUIqwfMD/g+sDUmRSPON/Yw8CbReQLjA53z6Nz3wD8H4E/M22xE/jldAz6hWvqaHcB8IdkWQRJBe3fB5W0AAA1Qmex51oHfBZ4owkBjWnPgYaYishW80Ff6bkztGD/JxVAuggcHehfAbxNRIYODD2wjmmLUtGNllZwjzQBzWgv0bXS7WbVn8NjSgX+PVnuX5ddz8RoY65pxDfkXrsMOM9L2ymbd+o0DJv3lYwii00lODlaQJi4vNmBoWtNVlbTbhtuO3ARWVTYf36dwJqmIrIoIpcDbzVQ7JRYM/565/WiTMiP6C8A/wC8XkSernNYvL33KW8tO5T7ronwad5nwuBKh6wH6HkGxtF9kfN9SQUgS8Zww0ldvu0GExmaVFyJ8161wNTxE7bTAoLEHMcDqjmAJwGK7ojSO1T1t4G/IOt0szECClJgrhVttjT4jPOffcak9LdyorSlYE5Wh36Oqn4DeB+jBHJh17Scsgi0BpqQDwx9smqT80Xk8xbVHXobWitsegVebabYmYxqhGMA4/PaMMJDaZ7W5wUuREQ+br//JVl+aDcw/6VkAw8jVk1ImwdtHS8wMKx1QJPzMRoonqOqNwDvZZRFkBa4CySiuYXr6afUPQF8DvgjEdkezrUg3WZY1acX7IGyva0eZoQuq6J0rB1+aB8QndN3NY6+3BAB6n0ZndFQZ7hnesakNUcv7UECDRE7TuBsVX0h8KfAaWT5b3l5mQN2LmXrEM/n7Hig8ihZI9rrga+IyJ2x7js1NpPr5/hhVb0HOMx8iwdSXF7pmDAs6A+f1aXMXCAiH/W/t4JGEdU6ROQsVX0x8E6ylCeMzrFTC/MaDhQeEOVXJInI3wF/p6rnAW+z79pAfrnmwJtHNwBBf9xtWuH/sIyFXWhTcx0dT15kdP+PZGlG63P8nKGw6LBrcQW2fsvmW/1PIrIlbJJcMsZpZus+tzFnDfcd494d9wWOuTYD32QU2Zq0dugT+eeB9NoKfJnssO9BTU3Ptd7/EVnEd6XM5FB7cb/fZJrMycDvkpXhvcAYYxOjiGA3ZzM57WGz/b3ZtKsbgCtF5Iex725By/2y3fNe2/Svs810lM1972Bzd4I1TMhSh+4zP+EdwPtF5Ea7b0ILbd9MK7keeLmqHmGb5UyyxOLlQKj0gF+J8JTjmcUK3ydkwZ1LgEtU9Syyll5nkvUjPMjmsD6yrn5+6hMGVI8A/wRcKCL3tbiOvtD4OPBxVX0L8BwTHPvbdYDNqxPhQVcu6PypXzcB/EMRuVVVkwZz3QJ8o4IlVLS3v+/5d9XDjK8A+1D/LO0dmuL8mMtJI3+2gTouuGF/H2jXaaaR9016iwcwDwO/MAbokQVqtgP/JCJbvPvvSLEYZxOFjO1SO0Kpr6ovN/P0aJv3wDbZXgZAt9hzuPNgrhWRm73P98iqF9Iq86hB4yQvmj6hde04AeK9dpgJu8NNW3Hr2jEAvMNAp0eWovUdEbkzuGfagpCIraV4bol9yII2J9q1ZGB+hM25Z3N92hQLBR5zjSUc31UI2M3cEM/sS6hWUjSJMQjD9IwaEzQdqd1XpwQYnYN9OO6h3arqzMFhYB615gbwgcYzVwZNQMdAO7HPpxOmMRSfVFjkRlmuQ0ePPk7oLY2xloM8S6OhEN7F/WDrIK5uu+Fch0TyWmuu0bgWaBo+Q0uYsRMgyix2rZ5RjTE8ZjK2UcNoXuoxQzquVtVQ0/AbA/imaBIIIti592O6O/CW6xTPzsGJPNqk4VquxB708gHD7jx5J0DuCP6spAY+H7s3QK7Y5+ZjttZ5NeYzxsFe8zEf8407H2tvDeZ8MB/zMddiJ0araaTFHPTmYz5WeePMN+FcO53m8f8BSh0O52qdmukAAAAASUVORK5CYII=" alt="Ergotech"><div><h1>Turni e Ferie <span class="rev" id="apprev"></span></h1><div class="muted" id="dsub">Dati salvati in questo browser</div></div></div></header>
 <div class="tabs" role="tablist">
   <button role="tab" data-t="persone" aria-selected="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><span>Persone</span><span class="bdg" id="bdgp" hidden></span></button>
   <button role="tab" data-t="mese" aria-selected="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg><span>Anno</span></button>
   <button role="tab" data-t="ore" aria-selected="false"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Ore</span></button>
   <button role="tab" data-t="turni" aria-selected="false" id="tabturni"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2.5l3.5 3.5-3.5 3.5"/><path d="M3.5 11V9.5A3.5 3.5 0 0 1 7 6h13.5"/><path d="M7 21.5L3.5 18 7 14.5"/><path d="M20.5 13v1.5A3.5 3.5 0 0 1 17 18H3.5"/></svg><span>Turni</span><span class="bdg" id="bdgt" hidden></span></button>
+  <button role="tab" data-t="hr" aria-selected="false" id="tabhr" hidden><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l2 2 4-4"/><rect x="4" y="3.5" width="16" height="17" rx="2.5"/></svg><span>HR</span></button>
   <button role="tab" data-t="imp" aria-selected="false" id="tabimp"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Impostazioni</span></button>
 </div>
 <div class="top"><div class="warn" id="arcban" hidden style="margin:0 0 8px"></div>
@@ -346,7 +352,7 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 <section id="v-persone" class="main">
   <div class="card">
     <div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:6px"><h2 id="gtitle" style="margin:0"></h2><input id="gfind" type="search" placeholder="Cerca nome" aria-label="Cerca persona" style="width:150px;align-self:flex-end"><label class="srt">Ordina persone<select id="gsort"><option value="man">Ordine impostato</option><option value="cog">Cognome A–Z</option><option value="cogz">Cognome Z–A</option><option value="nom">Nome A–Z</option><option value="nomz">Nome Z–A</option><option value="liv">Livello</option></select></label></div>
-    <div class="ychips" id="greps"></div><div class="scroll"><table id="grid"></table></div>
+    <div class="ychips" id="greps"></div><div id="mbar" hidden><button id="mtog">☑ Selezione multipla</button><span class="muted" id="minfo"></span><button class="pri" id="mgo" hidden>Assegna causale…</button><button id="mclr" hidden>Svuota selezione</button></div><div class="scroll"><table id="grid"></table></div>
     <div class="legend">
       <span style="--c:var(--m)">M 6–14</span><span style="--c:var(--p)">P 14–22</span><span style="--c:var(--m)">MSV mattina a Settimo Vittone</span><span style="--c:var(--p)">PSV pomeriggio a Settimo Vittone</span><span style="--c:var(--n)">N 22–6</span><span style="--c:var(--g)">G 8–17</span><span style="--c:var(--sv)">SV giornata stabilimento SV 8–17</span><span style="--c:var(--co)">CO corso</span><span style="--c:var(--tr)">TR trasferta</span><span class="as">Assenza giustificata</span><span style="--c:var(--ma)">CM congedo matrimoniale</span><span style="--c:var(--hi)">BD badge dimenticato (giornata lavorata)</span><span style="--c:var(--we)">Riposo</span><span style="--c:var(--rc)">MA mutua</span><span style="--c:var(--l)">104</span><span style="--c:var(--sw)">SW smart working</span><span style="--c:var(--ma)">DS donazione sangue</span><span style="--c:var(--accent)">EA/UA ingresso/uscita anticipati · +h straordinario</span><span style="--c:var(--fe)">Ferie 8h · barra = ore</span><span style="--c:var(--pend)">In attesa</span><span>● modificato a mano</span>
     </div>
@@ -366,13 +372,19 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
   </div>
 </section>
 
+<section id="v-hr" hidden><div class="card">
+<div class="row" style="justify-content:space-between;margin-bottom:10px"><h2 style="margin:0" id="hrtit">Piani ferie</h2><div class="row"><button id="hyprev" aria-label="Anno precedente">‹</button><strong id="hylab"></strong><button id="hynext" aria-label="Anno successivo">›</button></div></div>
+<p class="muted" id="hrinfo" style="margin-top:-4px"></p>
+<div class="scroll"><table class="ore" id="hrt"></table></div>
+<details class="fold" id="hrpd" style="margin-top:14px"><summary><span>Parametri del piano ferie</span></summary><div class="fb" id="hrp"></div></details>
+</div></section>
 <section id="v-imp" hidden>
 <p class="muted" id="impnote" hidden></p>
 <details class="fold adm" id="fdrep"><summary><span>Reparti</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Ogni persona vede solo il proprio reparto. Togli la spunta «Visualizzatori» per nascondere un reparto agli utenti in sola lettura.</p><div id="reps"></div><div class="row" style="margin-top:8px"><input id="radd" placeholder="Nome reparto" style="flex:1;min-width:0"><button id="raddb">Aggiungi reparto</button></div></div></details>
 <details class="fold" id="fdpers"><summary><span>Persone</span></summary><div class="fb"><div class="row" style="justify-content:flex-end;margin-bottom:6px"><div class="row"><input id="pfind" placeholder="Cerca nome" aria-label="Cerca persona" style="width:160px"><select id="pfrep" aria-label="Filtra ente"></select><select id="pflv" aria-label="Filtra livello"></select></div></div><p class="muted" style="margin:0 0 12px">Livello: chi approva le richieste e riceve gli avvisi è il livello subito sopra, nei reparti in comune. "Responsabile anche di": altri reparti che segue. "Può vedere": quali reparti consulta. Direttore e Dirigenza possono non avere reparto né piano turni. Ogni nuova persona riceve subito l'accesso con password 123 e al primo accesso deve sceglierne una sua.</p><div id="ppl"></div></div></details>
 <details class="fold adm" id="fdpaginaor"><summary><span>Pagina Ore</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Chi può vedere le ore dei reparti a cui ha accesso, oltre all'amministratore. Tutte le altre persone vedono solo le proprie ore.</p><div id="oresee"></div></div></details>
 <details class="fold adm" id="arccard"><summary><span>Archivio anni</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Gli anni archiviati non vengono più scaricati all'apertura: l'app resta veloce. Si consultano lo stesso (si caricano quando li apri) e si possono riportare tra i dati attivi.</p><div id="arcl"></div></div></details>
-<details class="fold adm" id="fdtipidiri"><summary><span>Tipi di richiesta</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Decidi quali richieste si possono fare e da chi. "Giornata intera" = niente scelta delle ore.</p><div id="tps"></div></div></details>
+<details class="fold adm" id="fdtipidiri"><summary><span>Tipi di richiesta</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Decidi quali richieste si possono fare e da chi. "Giornata intera" = niente scelta delle ore. "Scala ferie" = le ore di assenza riducono il residuo ferie (Ferie/permesso sempre; ingressi e uscite anticipati di serie).</p><div id="tps"></div><div class="row" style="margin-top:10px;border-top:1px solid var(--line);padding-top:10px" id="bonr"><button id="bonb">Correggi richieste oltre 7 ore</button><span class="muted">Le assenze a ore oltre 7 h diventano giornata intera (8 h). Straordinari e cambi orario esclusi.</span></div></div></details>
 <details class="fold adm" id="fdnomiuten"><summary><span>Nomi utente</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Nome utente = prime 3 lettere del nome + prime 3 del cognome. Password iniziale <code>123</code>, da cambiare al primo accesso. Tu entri come <code>admin</code>.</p><div id="codes"></div><div class="row" style="margin-top:8px" id="fbsr"><button id="fbsb">Attiva accessi Firebase</button><span class="muted" id="fbsn"></span></div></div></details>
 <details class="fold adm" id="fdvw"><summary><span>Utenti in sola lettura</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Vedono tutti i reparti, turni, richieste e ore, ma non possono modificare nulla. Con la spunta Pianificatore possono gestire Turni e Impostazioni degli enti scelti.</p><div id="vws"></div><div id="vacc" style="margin-top:10px;border-top:1px solid var(--line);padding-top:8px"></div><div class="row" style="margin-top:8px"><input id="vadd2" placeholder="Nome" style="flex:1;min-width:0"><button id="vaddb">Aggiungi utente</button></div></div></details>
 <details class="fold" id="fdtot"><summary><span>Totali per turno</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Scegli in quali reparti mostrare sotto la griglia le righe con quante persone ci sono in Mattina, Pomeriggio, Giornata e Notte.</p><div id="totlist"></div></div></details>
@@ -428,6 +440,7 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
         <div class="row"><label>Inizia dal<input type="date" id="vnew"></label><label>Fino al<input type="date" id="vnewto"></label><button class="pri" id="vadd" style="align-self:flex-end">Crea copiando quella selezionata</button></div><span class="muted">Fino al vuoto = da quella data in poi. Con una data di fine, dopo torna a valere il giro precedente.</span>
       </div>
     </div></details>
+<details class="fold" id="acgen"><summary><span>Genera turni</span></summary><div class="fb"><div id="genb"></div></div></details>
 </section>
 
 
@@ -443,23 +456,23 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 // null = Firebase non usato: l'app ripiega su Python+SQLite (/api/tf/state) e poi su localStorage. Vedi firebase/README.md.
 const FIREBASE_CONFIG={apiKey:"AIzaSyCcTE9ycU-ZP0E6UOcdiP9m0tzWIbVs6Rk",authDomain:"gestione-turni-e-ferie.firebaseapp.com",projectId:"gestione-turni-e-ferie",storageBucket:"gestione-turni-e-ferie.firebasestorage.app",messagingSenderId:"1077126115569",appId:"1:1077126115569:web:bdede1df6039a85319b950"};
 // Versione dell'app (es. 15.0.1): aggiornare APP_REV qui e "ver" in version.json con lo stesso valore
-const APP_REV="15.6.0",APP_REV_DATE="10/11/2026";
+const APP_REV="16.0.0",APP_REV_DATE="01/12/2026";
 const vcmp=(a,b)=>{const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d}return 0};
 const PROF0={none:"Nessun piano turni"};const PROF={giornata:"Giornata",giornataSV:"Giornata stabilimento SV",standard:"Turno standard",dn:"Diurni a giornata + notti",dnw:"Diurni a giornata + notti + weekend"};
-const LAB={AS:"Assenza giustificata",MSV:"Mattina a Settimo Vittone",PSV:"Pomeriggio a Settimo Vittone",BD:"Badge dimenticato",CM:"Congedo matrimoniale",SV:"Giornata stabilimento SV",CO:"Corso",TR:"Trasferta",M:"Mattina",P:"Pomeriggio",N:"Notte",G:"Giornata",R:"Riposo",RC:"Riposo compensativo",MA:"Mutua",L:"104",F:"Ferie",SW:"Smart working",DS:"Donazione sangue"};
-const TXT={L:"104",AS:"X"};
+const LAB={CU:"Chiusure",AS:"Assenza giustificata",MSV:"Mattina a Settimo Vittone",PSV:"Pomeriggio a Settimo Vittone",BD:"Badge dimenticato",CM:"Congedo matrimoniale",SV:"Giornata stabilimento SV",CO:"Corso",TR:"Trasferta",M:"Mattina",P:"Pomeriggio",N:"Notte",G:"Giornata",R:"Riposo",RC:"Riposo compensativo",MA:"Mutua",L:"104",F:"Ferie",SW:"Smart working",DS:"Donazione sangue"};
+const TXT={CU:"CHI",L:"104",AS:"X"};
 let TIPI={CO:"Corso",TR:"Trasferta",F:"Ferie / permesso",L:"Permesso 104",EA:"Ingresso anticipato",UA:"Uscita anticipata",SW:"Smart working",DS:"Donazione sangue",ST:"Straordinario"};
 let FULL=["SW","DS","CO","TR"];
 const TIPI0=Object.assign({},TIPI,{BD:"Badge dimenticato",NR:"Non reperibilità"}),FULL0=[...FULL,"BD","NR"];
 const WHO={all:"Tutti",resp:"Solo responsabili",off:"Disattivata"};
 function syncTipi(){if(!S)return;if(!Array.isArray(S.tipi))S.tipi=Object.entries(TIPI0).map(([k,n])=>({k,name:n,full:FULL0.includes(k),who:k==="BD"?"resp":"all",base:true,fest:k==="NR"}));
  if(!S.tipi.some(t=>t.k==="NR"||t.fest!==undefined)){const u=S.tipi.find(t=>/reperib/i.test(t.name));if(u){u.fest=true;u.full=true}else S.tipi.push({k:"NR",name:"Non reperibilità",full:true,who:"all",base:true,fest:true})}
- TIPI=Object.fromEntries(S.tipi.map(t=>[t.k,t.name]));FULL=S.tipi.filter(t=>t.full).map(t=>t.k);TIPI.A="Assenza giustificata"}
+ TIPI=Object.fromEntries(S.tipi.map(t=>[t.k,t.name]));FULL=S.tipi.filter(t=>t.full).map(t=>t.k);TIPI.A="Assenza giustificata";if(!TIPI.CH)TIPI.CH="Cambio orario"}
 const canTipo=(t,p)=>t.who==="all"||(t.who==="resp"&&p&&lvl(p)>=2);
 // Giorno "festivo" per una persona: festività in calendario oppure giorno di riposo (sabato/domenica a riposo)
 const festDay=(p,day)=>S.fest.includes(day)||shift(p,day)==="R";
 // Voci richiedibili per i giorni scelti: quelle "solo festivi" nei festivi, le altre nei giorni di lavoro
-function okTipi(p,days){syncTipi();return S.tipi.filter(t=>canTipo(t,p)&&(t.k!=="SW"||p.sw)&&days.every(d=>!!t.fest===festDay(p,d)))}
+function okTipi(p,days){syncTipi();const L=S.tipi.some(t=>t.k==="CH")?S.tipi:S.tipi.concat([{k:"CH",name:"Cambio orario",full:false,who:"all",base:true}]);const allF=days.length&&days.every(d=>festDay(p,d));return L.filter(t=>canTipo(t,p)&&(t.k!=="SW"||p.sw)&&(t.k==="CH"||days.every(d=>!!t.fest===festDay(p,d)))).map(t=>t.k==="CH"&&allF?{...t,name:"Presenza (dalle… alle…)"}:t)}
 const hasFestTipo=p=>{syncTipi();return S.tipi.some(t=>t.fest&&canTipo(t,p))};
 const todayIso=(()=>{const t=new Date();return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0")})();
 const REAL={"people":[{"id":1,"name":"Mattia Ambrosia","prof":"standard","off":0,"rep":1,"acc":{"user":"mattia.ambrosia","must":true,"tmp":"123"}},{"id":2,"name":"Aldo Grosso","prof":"dn","off":4,"rep":1,"acc":{"user":"aldo.grosso","must":true,"tmp":"123"}},{"id":3,"name":"Ayoub Hifdi","prof":"standard","off":1,"rep":1,"acc":{"user":"ayoub.hifdi","must":true,"tmp":"123"}},{"id":4,"name":"Hamza Rahhali","prof":"standard","off":6,"rep":1,"acc":{"user":"hamza.rahhali","must":true,"tmp":"123"}},{"id":5,"name":"Loris Peretto","prof":"standard","off":2,"rep":1,"acc":{"user":"loris.peretto","must":true,"tmp":"123"}},{"id":6,"name":"Matteo Giuffria","prof":"standard","off":5,"rep":1,"acc":{"user":"matteo.giuffria","must":true,"tmp":"123"}},{"id":7,"name":"Luigi Zaccagnino","prof":"standard","off":3,"rep":1,"acc":{"user":"luigi.zaccagnino","must":true,"tmp":"123"}},{"id":8,"name":"Alberto Banino","prof":"giornata","off":0,"rep":1,"acc":{"user":"alberto.banino","must":true,"tmp":"123"}},{"id":9,"name":"Enrico Gianotti","prof":"giornataSV","off":0,"rep":1,"acc":{"user":"enrico.gianotti","must":true,"tmp":"123"}},{"id":10,"name":"Graziano Volpe","prof":"giornata","off":0,"rep":1,"acc":{"user":"graziano.volpe","must":true,"tmp":"123"}},{"id":11,"name":"Alessandro Bellavia","prof":"giornata","off":0,"rep":2,"acc":{"user":"alessandro.bellavia","must":true,"tmp":"123"}},{"id":12,"name":"Teodoro Casalatina","prof":"giornata","off":0,"rep":2,"acc":{"user":"teodoro.casalatina","must":true,"tmp":"123"}},{"id":13,"name":"Chenhan Mao","prof":"giornata","off":0,"rep":2,"acc":{"user":"chenhan.mao","must":true,"tmp":"123"}},{"id":14,"name":"Fabrizio Merlo","prof":"giornata","off":0,"rep":2,"acc":{"user":"fabrizio.merlo","must":true,"tmp":"123"}},{"id":15,"name":"Danilo Querio","prof":"giornata","off":0,"rep":2,"acc":{"user":"danilo.querio","must":true,"tmp":"123"}},{"id":16,"name":"Alisia Tonelli","prof":"giornata","off":0,"rep":2,"acc":{"user":"alisia.tonelli","must":true,"tmp":"123"}},{"id":17,"name":"Dario Zaccagnino","prof":"giornata","off":0,"rep":2,"acc":{"user":"dario.zaccagnino","must":true,"tmp":"123"}}],"ov":{"1|2026-01-03":"R","1|2026-01-04":"R","1|2026-01-24":"R","1|2026-02-21":"R","1|2026-02-22":"R","1|2026-03-14":"R","1|2026-04-11":"R","1|2026-04-12":"R","1|2026-05-02":"R","1|2026-05-30":"R","1|2026-05-31":"R","1|2026-06-20":"R","1|2026-07-18":"R","1|2026-07-19":"R","1|2026-07-24":"RC","1|2026-07-25":"M","1|2026-07-26":"G","1|2026-07-27":"M","1|2026-07-30":"RC","1|2026-08-03":"N","1|2026-08-04":"N","1|2026-08-05":"N","1|2026-08-06":"N","1|2026-08-07":"N","1|2026-08-08":"R","1|2026-08-10":"P","1|2026-08-11":"P","1|2026-08-12":"P","1|2026-08-13":"P","1|2026-08-14":"P","1|2026-08-17":"M","1|2026-08-18":"M","1|2026-08-19":"M","1|2026-08-20":"M","1|2026-08-21":"M","1|2026-09-07":"N","1|2026-09-08":"N","1|2026-09-09":"N","1|2026-09-10":"N","1|2026-09-11":"N","1|2026-09-14":"P","1|2026-09-15":"P","1|2026-09-16":"P","1|2026-09-17":"P","1|2026-09-18":"P","1|2026-09-24":"RC","1|2026-09-25":"P","1|2026-10-24":"M","1|2026-10-30":"G","1|2026-11-16":"G","1|2026-11-17":"G","1|2026-11-18":"G","1|2026-11-19":"G","1|2026-11-20":"G","1|2026-12-11":"M","1|2026-12-12":"M","1|2027-01-02":"R","1|2027-01-30":"R","1|2027-01-31":"R","2|2026-07-20":"G","2|2026-07-21":"G","2|2026-07-22":"G","2|2026-07-23":"G","2|2026-07-24":"G","2|2026-07-31":"RC","2|2026-08-01":"G","2|2026-08-02":"G","2|2026-08-04":"M","2|2026-08-05":"M","2|2026-08-06":"M","2|2026-08-07":"M","2|2026-08-17":"M","2|2026-08-18":"M","2|2026-08-19":"M","2|2026-08-20":"M","2|2026-08-31":"M","2|2026-09-01":"M","2|2026-09-02":"M","2|2026-09-03":"M","2|2026-09-07":"G","2|2026-09-08":"G","2|2026-09-09":"G","2|2026-09-10":"G","2|2026-09-11":"RC","2|2026-09-12":"G","2|2026-09-13":"G","2|2026-10-16":"RC","2|2026-10-17":"P","2|2026-11-13":"RC","2|2026-11-14":"M","2|2026-11-15":"G","2|2026-12-03":"RC","2|2026-12-05":"P","2|2026-12-08":"G","2|2026-12-04":"G","3|2026-01-17":"R","3|2026-02-14":"R","3|2026-02-15":"R","3|2026-03-07":"R","3|2026-04-04":"R","3|2026-05-23":"R","3|2026-05-24":"R","3|2026-06-13":"R","3|2026-07-11":"R","3|2026-07-12":"R","3|2026-07-20":"RC","3|2026-07-21":"P","3|2026-07-22":"P","3|2026-07-23":"RC","3|2026-07-24":"P","3|2026-07-25":"P","3|2026-07-27":"M","3|2026-07-28":"M","3|2026-07-29":"M","3|2026-07-30":"M","3|2026-07-31":"M","3|2026-08-01":"R","3|2026-08-07":"RC","3|2026-08-08":"G","3|2026-08-09":"G","3|2026-08-11":"P","3|2026-08-12":"P","3|2026-08-13":"P","3|2026-08-25":"G","3|2026-08-26":"G","3|2026-08-27":"G","3|2026-08-29":"M","3|2026-09-07":"P","3|2026-09-08":"P","3|2026-09-09":"P","3|2026-09-10":"P","3|2026-09-11":"P","3|2026-09-14":"M","3|2026-09-15":"SV","3|2026-09-16":"SV","3|2026-09-17":"M","3|2026-09-18":"M","3|2026-09-19":"R","3|2026-09-21":"SV","3|2026-09-22":"SV","3|2026-09-23":"SV","3|2026-09-24":"SV","3|2026-09-25":"SV","3|2026-10-12":"G","3|2026-10-17":"M","3|2026-10-19":"P","3|2026-10-20":"RC","3|2026-10-30":"G","3|2026-11-05":"RC","3|2026-11-06":"P","3|2026-12-05":"M","3|2026-12-08":"P","3|2027-01-23":"R","3|2027-01-24":"R","4|2026-01-10":"R","4|2026-01-11":"R","4|2026-01-31":"R","4|2026-02-28":"R","4|2026-03-01":"R","4|2026-03-21":"R","4|2026-04-18":"R","4|2026-04-19":"R","4|2026-05-09":"R","4|2026-06-06":"R","4|2026-06-07":"R","4|2026-06-27":"R","4|2026-07-24":"M","4|2026-07-25":"R","4|2026-07-26":"R","4|2026-07-30":"RC","4|2026-08-01":"P","4|2026-08-03":"G","4|2026-08-04":"G","4|2026-08-05":"G","4|2026-08-06":"G","4|2026-08-07":"G","4|2026-08-10":"N","4|2026-08-11":"N","4|2026-08-12":"N","4|2026-08-13":"N","4|2026-08-24":"M","4|2026-08-25":"M","4|2026-08-26":"M","4|2026-08-27":"M","4|2026-08-28":"M","4|2026-08-31":"G","4|2026-09-01":"G","4|2026-09-02":"RC","4|2026-09-03":"G","4|2026-09-04":"M","4|2026-09-05":"G","4|2026-09-06":"G","4|2026-09-08":"P","4|2026-09-09":"P","4|2026-09-10":"P","4|2026-09-11":"P","4|2026-09-12":"R","4|2026-09-13":"R","4|2026-09-14":"M","4|2026-09-15":"M","4|2026-09-16":"M","4|2026-09-17":"M","4|2026-09-18":"M","4|2026-09-21":"P","4|2026-09-22":"P","4|2026-09-23":"P","4|2026-09-24":"P","4|2026-09-25":"RC","4|2026-09-26":"M","4|2026-09-27":"G","4|2026-09-29":"M","4|2026-09-30":"M","4|2026-10-01":"M","4|2026-10-02":"M","4|2026-10-03":"R","4|2026-10-30":"G","4|2026-10-31":"R","4|2026-11-19":"RC","4|2026-11-20":"P","4|2026-12-08":"P","4|2026-12-19":"M","4|2027-01-09":"R","4|2026-07-31":"P","5|2026-01-10":"R","5|2026-02-07":"R","5|2026-02-08":"R","5|2026-02-28":"R","5|2026-03-28":"R","5|2026-03-29":"R","5|2026-04-18":"R","5|2026-05-16":"R","5|2026-05-17":"R","5|2026-06-06":"R","5|2026-07-04":"R","5|2026-07-05":"R","5|2026-07-25":"R","5|2026-07-27":"CM","5|2026-07-28":"CM","5|2026-07-29":"CM","5|2026-07-30":"CM","5|2026-07-31":"CM","5|2026-08-03":"CM","5|2026-08-04":"CM","5|2026-08-05":"CM","5|2026-08-06":"CM","5|2026-08-07":"CM","5|2026-08-10":"N","5|2026-08-11":"N","5|2026-08-12":"N","5|2026-08-13":"N","5|2026-08-21":"M","5|2026-08-22":"R","5|2026-08-23":"R","5|2026-08-24":"M","5|2026-08-25":"M","5|2026-08-26":"M","5|2026-08-27":"M","5|2026-08-28":"RC","5|2026-08-29":"P","5|2026-08-31":"N","5|2026-09-01":"N","5|2026-09-02":"N","5|2026-09-03":"N","5|2026-09-04":"N","5|2026-09-07":"M","5|2026-09-08":"M","5|2026-09-09":"M","5|2026-09-10":"M","5|2026-09-11":"M","5|2026-09-12":"R","5|2026-09-14":"P","5|2026-09-15":"P","5|2026-09-16":"P","5|2026-09-17":"P","5|2026-09-18":"P","5|2026-10-10":"M","5|2026-10-31":"R","5|2026-11-26":"RC","5|2026-11-27":"M","5|2026-11-28":"M","5|2026-12-08":"M","5|2027-01-16":"R","5|2027-01-17":"R","6|2026-01-17":"R","6|2026-01-18":"R","6|2026-02-07":"R","6|2026-03-07":"R","6|2026-03-08":"R","6|2026-03-28":"R","6|2026-04-26":"R","6|2026-05-16":"R","6|2026-06-13":"R","6|2026-06-14":"R","6|2026-07-04":"R","6|2026-07-20":"N","6|2026-07-21":"N","6|2026-07-22":"N","6|2026-07-23":"N","6|2026-07-24":"N","6|2026-07-27":"P","6|2026-07-28":"P","6|2026-07-29":"P","6|2026-07-30":"P","6|2026-07-31":"P","6|2026-08-01":"R","6|2026-08-02":"R","6|2026-08-17":"M","6|2026-08-18":"M","6|2026-08-19":"M","6|2026-08-20":"M","6|2026-08-21":"M","6|2026-08-22":"R","6|2026-08-24":"N","6|2026-08-25":"N","6|2026-08-26":"N","6|2026-08-27":"N","6|2026-08-28":"N","6|2026-08-31":"P","6|2026-09-01":"P","6|2026-09-02":"P","6|2026-09-03":"RC","6|2026-09-04":"P","6|2026-09-17":"G","6|2026-09-18":"G","6|2026-09-22":"M","6|2026-09-23":"M","6|2026-09-24":"M","6|2026-09-25":"M","6|2026-09-28":"P","6|2026-09-29":"P","6|2026-09-30":"P","6|2026-10-01":"P","6|2026-10-02":"P","6|2026-10-30":"G","6|2026-11-07":"M","6|2026-11-09":"P","6|2026-11-10":"RC","6|2026-12-08":"N","6|2026-12-27":"R","6|2027-01-16":"R","7|2026-01-03":"R","7|2026-01-31":"R","7|2026-02-01":"R","7|2026-02-21":"R","7|2026-03-21":"R","7|2026-03-22":"R","7|2026-04-11":"R","7|2026-05-09":"R","7|2026-05-10":"R","7|2026-05-30":"R","7|2026-06-27":"R","7|2026-06-28":"R","7|2026-07-18":"R","7|2026-08-17":"M","7|2026-08-18":"M","7|2026-08-19":"M","7|2026-08-20":"M","7|2026-08-21":"M","7|2026-08-24":"P","7|2026-08-25":"P","7|2026-08-26":"P","7|2026-08-27":"P","7|2026-08-28":"P","7|2026-10-30":"G","7|2026-11-21":"M","7|2026-12-08":"P","7|2027-01-09":"R","7|2027-01-10":"R","7|2027-01-30":"R","8|2026-08-17":"M","8|2026-08-18":"M","8|2026-08-19":"M","8|2026-08-20":"M","8|2026-08-21":"M","8|2026-09-05":"G","8|2026-09-04":"G","9|2026-08-17":"M","9|2026-08-18":"M","9|2026-08-19":"M","9|2026-08-20":"M","9|2026-08-21":"M","9|2026-10-30":"G","9|2026-12-08":"SV","10|2026-08-17":"M","10|2026-08-18":"M","10|2026-08-19":"M","10|2026-08-20":"M","10|2026-08-21":"M","11|2026-03-16":"BD","11|2026-10-15":"TR","11|2026-10-16":"TR","11|2026-10-20":"TR","11|2026-10-21":"TR","11|2026-10-22":"TR","12|2026-06-10":"TR","12|2026-07-03":"BD","13|2026-06-08":"TR","13|2026-06-09":"TR","13|2026-06-10":"TR","13|2026-06-11":"TR","13|2026-06-12":"TR","14|2026-03-09":"CO","14|2026-03-10":"CO","15|2026-01-26":"MA","15|2026-01-27":"MA","15|2026-01-28":"MA","15|2026-04-14":"CO","15|2026-04-24":"CO","15|2026-05-05":"CO","15|2026-05-07":"CO","15|2026-05-12":"CO","15|2026-05-14":"CO","15|2026-05-19":"CO","15|2026-05-21":"CO","15|2026-05-29":"CO","15|2026-06-17":"CO","15|2026-07-02":"CO","15|2026-07-16":"CO","15|2026-10-12":"MA","15|2026-10-13":"MA","15|2026-10-14":"MA","15|2026-10-15":"MA","15|2026-10-16":"MA","16|2026-01-14":"MA","16|2026-01-15":"MA","16|2026-01-16":"MA","16|2026-01-19":"MA","16|2026-01-20":"MA","16|2026-01-21":"MA","16|2026-01-22":"MA","16|2026-01-23":"MA","16|2026-03-09":"MA","16|2026-03-10":"MA","16|2026-03-11":"MA","16|2026-04-28":"MA","16|2026-04-29":"MA","16|2026-05-25":"TR","16|2026-05-26":"TR","16|2026-05-27":"TR","16|2026-05-28":"TR","16|2026-05-29":"TR","16|2026-07-14":"CO","16|2026-08-10":"CO","16|2026-08-20":"CO","16|2026-08-28":"CO","16|2026-10-05":"MA","16|2026-10-06":"MA","16|2026-10-07":"MA","16|2026-10-08":"MA","16|2026-10-09":"MA","16|2026-10-12":"TR","16|2026-10-13":"TR","16|2026-10-14":"TR","16|2026-10-15":"TR","16|2026-10-16":"TR","17|2026-01-26":"DS","17|2026-02-06":"SW","17|2026-02-24":"SW","17|2026-02-25":"SW","17|2026-02-26":"SW","17|2026-02-27":"SW","17|2026-03-17":"SW","17|2026-03-18":"SW","17|2026-03-19":"SW","17|2026-03-24":"SW","17|2026-04-07":"SW","17|2026-04-08":"SW","17|2026-04-09":"SW","17|2026-04-28":"SW","17|2026-04-29":"SW","17|2026-04-30":"SW","17|2026-05-19":"SW","17|2026-05-20":"SW","17|2026-05-21":"SW","17|2026-05-25":"DS","17|2026-06-09":"SW","17|2026-06-10":"SW","17|2026-06-11":"SW","17|2026-07-02":"SW","17|2026-07-23":"SW","17|2026-08-13":"SW","17|2026-08-20":"SW","17|2026-09-22":"SW","17|2026-09-23":"SW","17|2026-09-24":"SW","17|2026-10-13":"SW","17|2026-10-14":"SW","17|2026-10-15":"SW"},"reqs":[{"id":1,"pid":1,"days":["2026-06-26","2026-06-29","2026-06-30","2026-07-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":2,"pid":1,"days":["2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":3,"pid":1,"days":["2026-11-06","2026-11-09"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":4,"pid":1,"days":["2026-12-07","2026-12-09"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":5,"pid":2,"days":["2026-06-25"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":6,"pid":2,"days":["2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":7,"pid":2,"days":["2026-09-04"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":8,"pid":2,"days":["2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":9,"pid":2,"days":["2026-10-30"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":10,"pid":2,"days":["2026-11-04"],"h":4,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":11,"pid":2,"days":["2026-11-20","2026-11-23"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":12,"pid":3,"days":["2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":13,"pid":4,"days":["2026-08-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":14,"pid":4,"days":["2026-10-19"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":15,"pid":5,"days":["2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":16,"pid":5,"days":["2026-08-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":17,"pid":5,"days":["2026-10-30"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":18,"pid":5,"days":["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":19,"pid":6,"days":["2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":20,"pid":7,"days":["2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":21,"pid":7,"days":["2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":22,"pid":7,"days":["2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":23,"pid":7,"days":["2026-11-23","2026-11-24","2026-11-25","2026-11-26","2026-11-27","2026-11-30","2026-12-01","2026-12-02","2026-12-03","2026-12-04"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":24,"pid":7,"days":["2026-12-24"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":25,"pid":8,"days":["2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":26,"pid":8,"days":["2026-09-02"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":27,"pid":8,"days":["2026-09-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":28,"pid":8,"days":["2026-10-01","2026-10-02","2026-10-05","2026-10-06","2026-10-07","2026-10-08","2026-10-09"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":29,"pid":8,"days":["2026-12-10","2026-12-11","2026-12-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":30,"pid":9,"days":["2026-09-15","2026-09-16"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":31,"pid":9,"days":["2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-25"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":32,"pid":10,"days":["2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":33,"pid":10,"days":["2026-08-31"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":34,"pid":11,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":35,"pid":11,"days":["2026-02-06"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":36,"pid":11,"days":["2026-03-05"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":37,"pid":11,"days":["2026-06-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":38,"pid":11,"days":["2026-06-11","2026-06-12","2026-06-15"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":39,"pid":11,"days":["2026-07-23"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":40,"pid":11,"days":["2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":41,"pid":11,"days":["2026-08-21"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":42,"pid":11,"days":["2026-09-02"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":43,"pid":11,"days":["2026-09-04"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":44,"pid":11,"days":["2026-10-02"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":45,"pid":11,"days":["2026-11-05"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":46,"pid":11,"days":["2026-12-07"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":47,"pid":11,"days":["2026-12-28","2026-12-29","2026-12-30","2026-12-31"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":48,"pid":12,"days":["2026-01-02"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":49,"pid":12,"days":["2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":50,"pid":12,"days":["2026-01-26"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":51,"pid":12,"days":["2026-04-17"],"h":3.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":52,"pid":12,"days":["2026-05-05"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":53,"pid":12,"days":["2026-05-15"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":54,"pid":12,"days":["2026-05-26"],"h":3.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":55,"pid":12,"days":["2026-05-29"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":56,"pid":12,"days":["2026-06-01","2026-06-03","2026-06-04","2026-06-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":57,"pid":12,"days":["2026-06-08"],"h":3.5,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":58,"pid":12,"days":["2026-08-24"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":59,"pid":12,"days":["2026-09-01"],"h":0.5,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":60,"pid":12,"days":["2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":61,"pid":12,"days":["2026-12-07"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":62,"pid":13,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":63,"pid":13,"days":["2026-01-16"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":64,"pid":13,"days":["2026-04-03"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":65,"pid":13,"days":["2026-04-07"],"h":3.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":66,"pid":13,"days":["2026-04-08"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":67,"pid":13,"days":["2026-04-09"],"h":1.5,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":68,"pid":13,"days":["2026-04-30"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":69,"pid":13,"days":["2026-05-15"],"h":3.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":70,"pid":13,"days":["2026-05-25","2026-05-26","2026-05-27","2026-05-28","2026-05-29","2026-06-01","2026-06-03","2026-06-04","2026-06-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":71,"pid":13,"days":["2026-07-09"],"h":0.3,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":72,"pid":13,"days":["2026-07-28"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":73,"pid":13,"days":["2026-08-19","2026-08-20","2026-08-21"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":74,"pid":14,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":75,"pid":14,"days":["2026-01-21"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":76,"pid":14,"days":["2026-01-22"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":77,"pid":14,"days":["2026-02-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":78,"pid":14,"days":["2026-06-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":79,"pid":14,"days":["2026-06-04"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":80,"pid":14,"days":["2026-06-26"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":81,"pid":14,"days":["2026-07-22"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":82,"pid":14,"days":["2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":83,"pid":15,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":84,"pid":15,"days":["2026-01-14"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":85,"pid":15,"days":["2026-01-16"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":86,"pid":15,"days":["2026-02-16","2026-02-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":87,"pid":15,"days":["2026-03-04"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":88,"pid":15,"days":["2026-03-26"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":89,"pid":15,"days":["2026-04-17","2026-04-20"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":90,"pid":15,"days":["2026-04-28"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":91,"pid":15,"days":["2026-04-30"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":92,"pid":15,"days":["2026-05-13"],"h":0.5,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":93,"pid":15,"days":["2026-05-25"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":94,"pid":15,"days":["2026-06-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":95,"pid":15,"days":["2026-06-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":96,"pid":15,"days":["2026-06-11"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":97,"pid":15,"days":["2026-06-26"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":98,"pid":15,"days":["2026-07-07"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":99,"pid":15,"days":["2026-07-10"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":100,"pid":15,"days":["2026-07-13"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":101,"pid":15,"days":["2026-07-27"],"h":3.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":102,"pid":15,"days":["2026-08-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":103,"pid":15,"days":["2026-08-21"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":104,"pid":15,"days":["2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":105,"pid":15,"days":["2026-10-26"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":106,"pid":15,"days":["2026-12-07"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":107,"pid":16,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":108,"pid":16,"days":["2026-02-02"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":109,"pid":16,"days":["2026-02-13"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":110,"pid":16,"days":["2026-03-06"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":111,"pid":16,"days":["2026-03-12","2026-03-13"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":112,"pid":16,"days":["2026-03-19"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":113,"pid":16,"days":["2026-03-23","2026-03-24","2026-03-25"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":114,"pid":16,"days":["2026-03-27"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":115,"pid":16,"days":["2026-05-19"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":116,"pid":16,"days":["2026-06-01","2026-06-03","2026-06-04","2026-06-05","2026-06-08","2026-06-09","2026-06-10","2026-06-11","2026-06-12","2026-06-15","2026-06-16","2026-06-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":117,"pid":16,"days":["2026-07-03"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":118,"pid":16,"days":["2026-07-06"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":119,"pid":16,"days":["2026-07-24"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":120,"pid":16,"days":["2026-08-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":121,"pid":16,"days":["2026-10-26","2026-10-27","2026-10-28"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":122,"pid":17,"days":["2026-01-02","2026-01-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":123,"pid":17,"days":["2026-01-08"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":124,"pid":17,"days":["2026-01-15"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":125,"pid":17,"days":["2026-01-21"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":126,"pid":17,"days":["2026-01-22"],"h":2.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":127,"pid":17,"days":["2026-01-27"],"h":4.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":128,"pid":17,"days":["2026-01-30","2026-02-02"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":129,"pid":17,"days":["2026-02-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":130,"pid":17,"days":["2026-04-21"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":131,"pid":17,"days":["2026-04-23"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":132,"pid":17,"days":["2026-05-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":133,"pid":17,"days":["2026-06-01"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":134,"pid":17,"days":["2026-06-12"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":135,"pid":17,"days":["2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":136,"pid":17,"days":["2026-07-21"],"h":1.0,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":137,"pid":17,"days":["2026-08-17"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":138,"pid":17,"days":["2026-08-21"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":139,"pid":17,"days":["2026-09-11"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":140,"pid":17,"days":["2026-10-05"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"},{"id":141,"pid":17,"days":["2026-10-09","2026-10-12"],"h":8,"tipo":"F","st":"ok","appr":"2026-10-27"}],"fest":["2026-01-01","2026-01-06","2026-04-05","2026-04-06","2026-04-25","2026-05-01","2026-06-02","2026-08-15","2026-11-01","2026-12-08","2026-12-25","2026-12-26","2027-01-01","2027-01-06","2027-03-28","2027-03-29","2027-04-25","2027-05-01","2027-06-02","2027-08-15","2027-11-01","2027-12-08","2027-12-25","2027-12-26"],"mv":[{"from":"2026-01-05","weeks":[{"t":"P","sab":"","dom":""},{"t":"M","sab":"","dom":""},{"t":"P","sab":"P","dom":""},{"t":"M","sab":"","dom":""},{"t":"N","sab":"","dom":""},{"t":"P","sab":"","dom":""},{"t":"M","sab":"G","dom":"G"}]}]};
@@ -517,10 +530,26 @@ function tfStatus(){const e=document.getElementById("dsub");if(e)e.textContent=t
 function mSaveCfg(){if(TFD.fb)TFD.fb.db.doc(MCFGD).set(MCFG).catch(e=>toast("Impostazione non salvata: "+(e.code||e.message)));save();toast("Salvato")}
 const save=()=>{clrPC();if(typeof fixCodes==="function")fixCodes(true);if(FBM&&LOGGED==="a"&&S.admOk&&!FBS&&fbPending())setTimeout(()=>fbSync(),1500);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(TFD.kind!=="local")tfQueue()};
 function tfQueue(){TFD.dirty=true;TFD.err="";tfStatus();if(!TFD.ready){TFD.pend=true;return}clearTimeout(TFD.timer);TFD.timer=setTimeout(tfFlush,500)}
+// Riepilogo turni per Ergo Plan: un documento per reparto (ergoplan/rep_<id>) con i turni già calcolati dei reparti
+// di ingegneria e manutenzione, da 7 giorni fa a 6 mesi avanti. Lo scrive, al salvataggio, l'admin o un responsabile
+// (livello 2+, solo i reparti che segue) o un direttore (livello 3+, i reparti che vede), solo per i reparti caricati.
+// Solo scrittura: l'app non lo rilegge, se fallisce non tocca i dati dei turni.
+let EPS_T=null;const EPS_L={};
+function epSnap(){clearTimeout(EPS_T);EPS_T=setTimeout(async()=>{try{if(!TFD.fb||!TFD.fb.db||!TFD.fb.auth.currentUser)return;
+  const adm=!!(TFD.who&&TFD.who.user==="admin"),x=!adm&&me?person(me):null;if(!adm&&(!x||lvl(x)<2))return;
+  const can=adm?null:new Set(lvl(x)>=3?[...seeOf(x),...segue(x)]:segue(x));
+  const reps=(S.reparti||[]).filter(r=>/ingegn|manutenz/i.test(r.name||"")&&(adm||can.has(r.id)&&(!TFD.reps||TFD.reps.includes(r.id))));if(!reps.length)return;
+  const da=add(todayIso,-7),N=190,days=[];for(let i=0;i<N;i++)days.push(add(da,i));
+  {const ys=[...new Set(days.map(d=>+d.slice(0,4)))].filter(y=>isArc(y)||isOut(y));if(ys.length)await Promise.all(ys.map(ensureYear))}
+  for(const r of reps){const p={};(S.people||[]).filter(q=>q.rep===r.id).forEach(q=>{const s=[],t=[];days.forEach(d=>{let c={s:"",txt:""};try{c=cellOf(q,d)}catch(e){}s.push(c.s||"");t.push((c.txt==="·"?"":c.txt||"")+(c.r&&c.r.st==="wait"?"?":""))});
+    p["p"+q.id]={n:q.name,rep:r.name,s:s.join(","),t:t.join(",")}});
+   const doc={da,n:N,rep:r.name,p},k=JSON.stringify(doc);if(EPS_L[r.id]===k)continue;
+   await TFD.fb.db.doc("ergoplan/rep_"+r.id).set(Object.assign({agg:new Date().toISOString(),rev:APP_REV,da_chi:adm?"admin":x.name},doc));EPS_L[r.id]=k}
+ }catch(e){console.warn("Riepilogo Ergo Plan non salvato",e&&e.message)}},3000)}
 async function tfFlush(){
  if(TFD.busy){TFD.again=true;return}
  TFD.busy=true;TFD.again=false;
- try{if(TFD.kind==="firebase")await fbWrite(S);else if(TFD.kind==="python")await pyWrite(S);TFD.err=""}
+ try{if(TFD.kind==="firebase"){await fbWrite(S);epSnap()}else if(TFD.kind==="python")await pyWrite(S);TFD.err=""}
  catch(e){TFD.err="salvataggio non riuscito: "+(e&&e.message||e);toast("Salvataggio non riuscito: "+(e&&e.message||e))}
  finally{TFD.busy=false}
  if(TFD.again)return tfFlush();
@@ -568,7 +597,8 @@ function fbKey(){const w=TFD.who;if(w){if(w.user==="admin")return "a";if(w.pid&&
 function fbGate(){const k=fbKey();$("accb").hidden=!(k&&k!=="a");
  if(!k){const c=$("lgc");c.hidden=false;c.innerHTML=`<div class="box"><strong>Accesso non collegato</strong><span class="muted">Questo utente non corrisponde a nessuna persona dell'app. Chiedi all'amministratore.</span><button id="lgout">Esci</button></div>`;$("lgout").onclick=()=>doLogout();return}
  applyLogin(k);
- {const em=TFD.fb.auth.currentUser.email||"";if(k[0]==="p"&&!em.endsWith("@"+FB_DOM)){const p=person(+k.slice(1));if(p.acc.email!==em){p.acc.email=em;save()}}}
+ {const em=TFD.fb.auth.currentUser.email||"";if(k[0]==="p"&&!em.endsWith("@"+FB_DOM)){const p=person(+k.slice(1));if(p.acc.email!==em){p.acc.email=em;save()}}
+  if(k[0]==="v"&&em&&!em.endsWith("@"+FB_DOM)){const v=S.viewers.find(x=>x.id===+k.slice(1));if(v&&v.email!==em){v.email=em;save()}}}
  if(k==="a"){if(!S.admOk)fbPwSheet("a");else fbSync()}
  else if(k[0]==="v"){const v=S.viewers.find(x=>x.id===ro);if(v&&v.must)fbPwSheet(k)}}
 function fbPwSheet(k){if(k){return}const s=$("sheet"),adm=k==="a",nm=adm?"Amministratore":k[0]==="p"?person(+k.slice(1)).name.split(" ")[0]:(S.viewers.find(v=>v.id===+k.slice(1))||{}).name;
@@ -652,7 +682,7 @@ function applyLogin(k){LOGGED=k;sel=[];SCRT=true;GX.a=GX.b=0;cur.y=new Date().ge
  if(k==="a"){me=0;ro=false}else if(k[0]==="p"){me=+k.slice(1);ro=false}else{me=0;ro=+k.slice(1)}
  const adm=k==="a";$("whol").hidden=!adm;$("whoname").hidden=adm;
  $("whoname").textContent=adm?"":(k[0]==="p"?person(me).name:(S.viewers.find(v=>v.id===ro)||{}).name||"");
- if(!canSet()&&(tab==="imp"||tab==="turni"))tab="persone";
+ if((tab==="imp"&&!canImp())||(tab==="turni"&&!canSet())||(tab==="hr"&&!hrTab()))tab="persone";
  $("lgc").hidden=true;fillWho();render();
  if(me&&person(me).acc&&person(me).acc.must&&!person(me).acc.nopw)pwSheet()}
 function doLogout(){try{localStorage.removeItem("tf-login")}catch(e){}if(FBM&&TFD.fb){TFD.fb.auth.signOut().finally(()=>location.reload());return}LOGGED=null;me=0;ro=false;closeSheet();showLogin()}
@@ -661,7 +691,7 @@ function validKey(k){if(k==="a")return true;if(!k)return false;
  if(k[0]==="v")return S.viewers.some(v=>v.id===+k.slice(1));return false}
 const w3=t=>(t||"").toLowerCase().normalize("NFD").replace(/[^a-z]/g,"").slice(0,3);
 function defUser(p){const w=p.name.trim().split(/\s+/),c=w3(w[0])+w3(w.slice(1).join(""));let k=c,n=2;
- while(k==="admin"||S.people.some(x=>x!==p&&x.acc&&x.acc.user===k))k=c+n++;return k}
+ while(k==="admin"||S.people.some(x=>x!==p&&x.acc&&x.acc.user===k)||(S.viewers||[]).some(v=>v.user===k||v.fbu===k))k=c+n++;return k}
 function fixCodes(nosave){let ch=false;
  S.people.forEach(p=>{const a=p.acc;if(!a)return;
   if(a.nopw){delete a.nopw;a.must=true;ch=true}
@@ -718,14 +748,14 @@ let WQ=winQ(),OUTA=new Set();
 const GX={b:0,a:0},GMAX=12,gMons=()=>{const n=8+GX.b+GX.a,s0=cur.m-1-GX.b,out=[];for(let k=0;k<n;k++){const t=s0+k,yy=cur.y+Math.floor(t/12),mm=((t%12)+12)%12;if(!beforeApp(yy,mm))out.push([yy,mm])}return out};
 const outOf=(st,y)=>{const a=arcOf(st,y);a.reqs=a.reqs.filter(r=>!WQ.includes(qOf(ymOf(r.days&&r.days[0]))));a.ov=Object.fromEntries(Object.entries(a.ov).filter(([k])=>!WQ.includes(qOf(k.slice(k.indexOf("|")+1)))));return a};
 const FPth=f=>new firebase.firestore.FieldPath(...f);
-const MCOL="motivi",MCFGD="motivi_cfg/c",OVRIS=["MA","L","F","DS","CM"];let MCFG={ris:["F","L","DS"],vmot:[]};
+const MCOL="motivi",MCFGD="motivi_cfg/c",OVRIS=["MA","L","F","DS","CM"];let MCFG={ris:["F","L","DS"],vmot:[],pmot:[]};
 // Chi legge i motivi di una persona: lei stessa, tutti i livelli sopra che seguono o vedono il suo reparto, i visualizzatori con la spunta
 function mSan(t){if(typeof t!=="string")return t;const w=new Set();MCFG.ris.forEach(k=>{if(TIPI[k])w.add(TIPI[k]);if(k==="F")["Ferie / permesso","ferie/permesso","ferie","permesso"].forEach(x=>w.add(x));if(k==="L")["permesso 104","104"].forEach(x=>w.add(x))});
  OVRIS.forEach(k=>{if(LAB[k])w.add(LAB[k])});const L=[...w].filter(Boolean).sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\\/]/g,"\\$&"));
  return L.length?t.replace(new RegExp("(^|[^\\wàèéìòù])("+L.join("|")+")(?![\\wàèéìòù])","gi"),"$1assenza"):t}
 function mLet(st,pid,rep){const P=st.people||[],q=P.find(x=>x.id===pid),L=q&&q.lvl||1,u=new Set();if(q&&q.acc&&q.acc.uid)u.add(q.acc.uid);
  P.forEach(x=>{if(x.id===pid||!(x.acc&&x.acc.uid)||(x.lvl||1)<=L)return;const sg=[x.rep,...(x.reps||[])],sv=x.see||sg;if(sg.includes(rep)||sv.includes(rep))u.add(x.acc.uid)});
- const R=(st.reparti||[]).find(r=>r.id===rep);if(!(R&&R.noVw))(st.viewers||[]).forEach(v=>{if(v.uid&&MCFG.vmot.includes(v.id))u.add(v.uid)});return [...u].sort()}
+ const R=(st.reparti||[]).find(r=>r.id===rep);if(!(R&&R.noVw)){(st.viewers||[]).forEach(v=>{if(v.uid&&MCFG.vmot.includes(v.id))u.add(v.uid)});P.forEach(x=>{if(x.acc&&x.acc.uid&&(MCFG.pmot||[]).includes(x.id))u.add(x.acc.uid)})}return [...u].sort()}
 function mPrevUid(){if(!(TFD.who&&TFD.who.user==="admin")||!S)return null;if(me){const q=(S.people||[]).find(x=>x.id===me);return q&&q.acc&&q.acc.uid||""}if(ro){const v=(S.viewers||[]).find(x=>x.id===ro);return v&&v.uid||""}return null}
 // Motivi: un ascolto per trimestre della finestra; se manca un indice si ripiega su una sola ricerca filtrata qui
 function mQs(aqs,adm){const db=TFD.fb.db,u=TFD.fb.auth.currentUser.uid;return aqs.map(q=>adm?db.collection(MCOL).where("aq","==",q):db.collection(MCOL).where("let","array-contains",u).where("aq","==",q))}
@@ -770,7 +800,6 @@ async function fbWrite(st){
  Object.keys(ARC).forEach(y=>{ARC[y]=arcOf(st,+y)});Object.keys(OUT).forEach(y=>{if(OUTA.has(y))OUT[y]=outOf(st,+y)});
 }
 const arcOf=(st,y)=>({reqs:(st.reqs||[]).filter(r=>+ymOf(r.days&&r.days[0]).slice(0,4)===y),ov:Object.fromEntries(Object.entries(st.ov||{}).filter(([k])=>+k.slice(k.indexOf("|")+1,k.indexOf("|")+5)===y))});
-const ATTR_TEST={"rep":{"id":900,"name":"Attrezzeria","aree":[{"id":1,"name":"BN","col":"#2563eb"},{"id":2,"name":"CN","col":"#d97706"},{"id":3,"name":"EF","col":"#059669"},{"id":4,"name":"ET","col":"#db2777"},{"id":5,"name":"RT","col":"#7c3aed"},{"id":6,"name":"SLM","col":"#0891b2"},{"id":7,"name":"PROTEK","col":"#65a30d"},{"id":8,"name":"TN","col":"#dc2626"}],"versions":[{"from":"2026-11-02","weeks":[{"t":"M","sab":"","dom":""},{"t":"P","sab":"","dom":""}]}]},"people":[{"id":901,"name":"Alessandro Zoratto","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","off":0},{"id":902,"name":"Fabio Gotta","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","off":0},{"id":903,"name":"Simone Ion","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":1,"off":0},{"id":904,"name":"Ivan Juglair","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":1,"off":0},{"id":905,"name":"Andrea Stellato","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":2,"off":1},{"id":906,"name":"Matteo Bello","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":2,"off":0},{"id":907,"name":"Fabrizio Botalla Gnacco","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":2,"off":0},{"id":908,"name":"Riccardo Danesi","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":2,"off":0},{"id":909,"name":"Giuliano Enrietti","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":2,"off":1},{"id":910,"name":"Mirko Rotella","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":2,"off":0},{"id":911,"name":"Antonio Foglino","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":3,"off":1},{"id":912,"name":"Enrico Todeschini","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":4,"off":0},{"id":913,"name":"Loris Giovanetto","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":3,"off":0},{"id":914,"name":"Alessandro Rosa","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":5,"off":0},{"id":915,"name":"Silvio Bicutri","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":6,"off":0},{"id":916,"name":"Riccardo Alberti","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":6,"off":0},{"id":917,"name":"Edoardo Scorza","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":7,"off":1},{"id":918,"name":"Domenico Laplaca","rep":900,"lvl":1,"prof":"standard","in":"2026-11-01","area":7,"off":0},{"id":919,"name":"Denis Vairos","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":7,"off":0},{"id":920,"name":"Matteo Roccia","rep":900,"lvl":1,"prof":"giornata","in":"2026-11-01","area":8,"off":0}],"ov":{},"hist":{"904|2026-11-12":"M","904|2026-11-19":"M","904|2026-11-24":"M","904|2026-12-03":"M","904|2026-12-10":"M"}};
 function fbAssemble(){const st=JSON.parse(JSON.stringify(C.cfg||{}));
  st.people=Object.values(C.per).flatMap(d=>Object.values(d.p||{})).map(p=>{delete p._o;return p}).sort(pOrd);
  st.reqs=Object.values(C.an).flatMap(d=>Object.values(d.r||{}));st.ov={};Object.values(C.an).forEach(d=>Object.assign(st.ov,d.o||{}));
@@ -781,7 +810,6 @@ function fbAssemble(){const st=JSON.parse(JSON.stringify(C.cfg||{}));
   st.reqs=st.reqs.map(r=>{const x=M.r[r.id];return r.tipo==="A"&&x?Object.assign({},r,{tipo:x.tipo},x.note?{note:x.note}:{}):r});
   Object.keys(st.ov).forEach(k=>{if(st.ov[k]==="AS"&&M.o[k])st.ov[k]=M.o[k]})}
  st.ruleSets=Object.values(C.reg).map(d=>d.d).filter(Boolean).sort((a,b)=>a.id-b.id);
- {const A=ATTR_TEST;st.reparti=st.reparti||[];if(!st.reparti.some(r=>r.id===A.rep.id))st.reparti.push(JSON.parse(JSON.stringify(A.rep)));st.people=st.people||[];A.people.forEach(q=>{if(!st.people.some(x=>x.id===q.id))st.people.push(JSON.parse(JSON.stringify(q)))});st.ov=st.ov||{};Object.entries(A.ov).forEach(([k,v])=>{if(!(k in st.ov))st.ov[k]=v});st.hist=st.hist||{};Object.entries(A.hist||{}).forEach(([k,v])=>{if(!(k in st.hist))st.hist[k]=v})}
  st.log=Object.values(C.rg).flatMap(d=>Object.values(d&&d.e||{})).concat(LOGQ.map(x=>x.e)).sort((a,b)=>String(a.at).localeCompare(String(b.at)));
  return st}
 async function fbWho(){const u=TFD.fb.auth.currentUser;if(!u)return null;
@@ -847,7 +875,7 @@ async function fbStart(){const db=TFD.fb.db;TFD.who=await fbWho();trackViewer();
  if(adm)try{const q0=APP0Y*10+Math.floor(APP0M/3)+1,om=await db.collection(MCOL).where("aq",">",0).where("aq","<",q0).get();for(let i=0;i<om.docs.length;i+=400){const w=db.batch();om.docs.slice(i,i+400).forEach(d=>w.delete(d.ref));await w.commit()}}catch(e){console.warn("pulizia motivi",e)}
  TFD.reps=fbReps();WQ=winQ();FBL.an=fbListenAn(C.an,TFD.reps);
  await FBL.an.ready;
- try{const c=await db.doc(MCFGD).get();if(c.exists)MCFG=Object.assign({ris:[],vmot:[]},c.data())}catch(e){}
+ try{const c=await db.doc(MCFGD).get();if(c.exists)MCFG=Object.assign({ris:[],vmot:[],pmot:[]},c.data())}catch(e){}
  FBL.mot=mListen(WQ,adm);
  await FBL.mot.ready;
  // registro: copia una tantum del vecchio log della configurazione (solo admin)
@@ -866,19 +894,23 @@ function fbApplySoon(){if(!TFD.live)return;clearTimeout(FBA);FBA=setTimeout(fbAp
 function fbApply(){if(!TFD.live)return;if(TFD.dirty||TFD.busy){TFD.needApply=true;return}TFD.needApply=false;
  const st=fbAssemble();if(!Array.isArray(st.reparti)||!Array.isArray(st.people))return;
  TFD.sig=fbSigOf(st);S=st;OUTA=new Set(Object.keys(OUT));const mg=normS();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
- const nr=fbReps();if(JSON.stringify(nr)!==JSON.stringify(TFD.reps)){TFD.reps=nr;FBL.an.off();Object.keys(C.an).forEach(i=>delete C.an[i]);Object.keys(OUT).forEach(y=>delete OUT[y]);FBL.an=fbListenAn(C.an,nr)}
+ const nr=fbReps();if(JSON.stringify(nr)!==JSON.stringify(TFD.reps)){TFD.reps=nr;FBL.an.off();Object.keys(C.an).forEach(i=>delete C.an[i]);Object.keys(OUT).forEach(y=>delete OUT[y]);FBL.an=fbListenAn(C.an,nr);FBL.an.ready.then(fbApplySoon)}
  if(LOGGED&&!validKey(LOGGED)){doLogout();return}
  fillWho();render();if(mg)save()}
 // Anni archiviati: non caricati all'apertura, scaricati quando servono
 // Chi legge i motivi di q (stessa logica di mLet): admin, q stessa, i livelli sopra che seguono o vedono il suo reparto, visualizzatori con la spunta
-const canReadM=q=>{if(!me&&!ro)return true;if(me){const x=person(me);if(!x)return false;if(x.id===q.id)return true;return lvl(x)>lvl(q)&&([x.rep,...(x.reps||[])].includes(q.rep)||(x.see||segue(x)).includes(q.rep))}
+const canReadM=q=>{if(!me&&!ro)return true;if(me){const x=person(me);if(!x)return false;if(x.id===q.id)return true;if(pVw(x)){const R=S.reparti.find(r=>r.id===q.rep);if(!(R&&R.noVw))return true}return lvl(x)>lvl(q)&&([x.rep,...(x.reps||[])].includes(q.rep)||(x.see||segue(x)).includes(q.rep))}
  const R=S.reparti.find(r=>r.id===q.rep);return MCFG.vmot.includes(ro)&&!(R&&R.noVw)};
 const oreAll=()=>(S.oreSee||[]).includes(me?"p"+me:"v"+ro);
+// Ore di altri: le persone vedono solo i reparti che seguono (proprio + "Responsabile anche di"), mai quelli solo in "Può vedere"
+// Monte ferie: lo inserisce l'admin, il responsabile (livello superiore) per le persone del proprio ente, e ogni responsabile (livello 2+) per sé
+const edMp=q=>{if(!me)return false;const x=person(me);if(!x)return false;if(x.id===q.id)return lvl(x)>=2;return segue(x).includes(q.rep)&&lvl(x)>lvl(q)};
+const oreCan=q=>{if(!me)return oreAll()||canReadM(q);const x=person(me);if(!x)return false;if(x.id===q.id)return true;if(pVw(x))return canReadM(q);if(!segue(x).includes(q.rep))return false;return oreAll()||lvl(x)>lvl(q)};
 const oreOk=()=>{if(!me&&!ro)return true;if(me&&person(me))return true;return oreAll()||MCFG.vmot.includes(ro)};
 // Le persone non abilitate in Impostazioni → Pagina Ore vedono solo le proprie ore
 // La scheda Anno non serve agli operatori (livello 1), salvo i pianificatori
 const annoOk=()=>!me||lvl(person(me))>=2||!!planR();
-const oreOwn=()=>!!me&&!oreAll()&&!S.people.some(q=>q.id!==me&&inGrid(q)&&canReadM(q));
+const oreOwn=()=>!!me&&!S.people.some(q=>q.id!==me&&inGrid(q)&&oreCan(q));
 const isArc=y=>FBM&&TFD.kind==="firebase"&&(S.archivi||[]).includes(+y);
 const outQ=y=>[1,2,3,4].map(q=>+y*10+q).filter(aq=>!WQ.includes(aq));
 const isOut=y=>FBM&&TFD.kind==="firebase"&&!!TFD.live&&+y>0&&!isArc(y)&&outQ(y).length>0;
@@ -915,15 +947,17 @@ async function tfBoot(){
  tfStatus();render();loginGate();
 }
 let oy=new Date().getFullYear();
+function scalaF(k){if(k==="F")return true;const t=(S.tipi||[]).find(x=>x.k===k);return t&&t.sf!=null?!!t.sf:(k==="EA"||k==="UA")}
 function totals(p,Y){
   const o={lav:0,fer:0,mal:0,l104:0,rc:0,pend:0,ea:0,st:0,sw:0,ds:0,co:0,tr:0,cm:0,ag:0};
   for(let d=iso(Y,0,1)<APP0?APP0:iso(Y,0,1),e=iso(Y+1,0,1);d<e;d=add(d,1)){
     const s=shift(p,d),r=reqOf(p.id,d),nof=isWe(d)||S.fest.includes(d);
     if(nof&&(s==="F"||(r&&r.tipo==="F")))continue; // ferie su sabato, domenica o festivo: non contano
     if(s==="AS")o.ag+=8;else if(s==="MA")o.mal+=1;else if(s==="L")o.l104+=8;else if(s==="F")o.fer+=8;else if(s==="DS")o.ds++;else if(s==="SW")o.sw++;else if(s==="CO")o.co++;else if(s==="TR")o.tr++;else if(s==="CM")o.cm++;
+    else if(s==="R"&&r&&r.st==="ok"&&r.tipo==="CH"){const m=/(\d\d):(\d\d)–(\d\d):(\d\d)/.exec(r.note||"");if(m)o.lav+=((+m[3]*60+ +m[4])-(+m[1]*60+ +m[2]))/60}
     else if(s!=="R"){
-      if(r&&r.st==="ok"){const t=r.tipo;if(t==="L")o.l104+=r.h;else if(t==="F")o.fer+=r.h;else if(t==="ST")o.st+=r.h;else if(t==="SW")o.sw++;else if(t==="DS")o.ds++;else if(t==="CO")o.co++;else if(t==="TR")o.tr++;else if(t==="A")o.ag+=r.h;else o.ea+=r.h}
-      else{o.lav+=8;if(r&&r.st==="wait"&&r.tipo==="F")o.pend+=r.h}
+      if(r&&r.st==="ok"){const t=r.tipo;if(t!=="F"&&t!=="ST"&&t!=="CH"&&scalaF(t))o.fer+=r.h;if(!FULL.includes(t)&&t!=="ST"&&t!=="CH"&&r.h<8)o.lav+=8-r.h;if(t==="L")o.l104+=r.h;else if(t==="F")o.fer+=r.h;else if(t==="ST")o.st+=r.h;else if(t==="SW")o.sw++;else if(t==="DS")o.ds++;else if(t==="CO")o.co++;else if(t==="TR")o.tr++;else if(t==="A")o.ag+=r.h;else if(t==="CH")o.lav+=8;else o.ea+=r.h}
+      else{o.lav+=8;if(r&&r.st==="wait"&&r.tipo!=="ST"&&r.tipo!=="CH"&&scalaF(r.tipo))o.pend+=r.h}
     }
   }
   return o;
@@ -943,15 +977,15 @@ const monday=s=>{const x=D(s);return add(s,-((x.getDay()+6)%7))};
 function chgAt(p,day){const c=p.chg;if(!c||!c.length)return null;let r=null;for(const x of c)if(x.from<=day&&(!r||x.from>r.from))r=x;return r}
 function profAt(p,day){if(!day)return p.prof;const c=chgAt(p,day);return c&&c.prof?c.prof:p.prof}
 const wkIx=(v,day)=>Math.floor(Math.round((D(monday(day))-D(monday(v.a||v.from)))/864e5)/7);
-function offAt(p,v,day){let c=null;if(day)for(const x of p.chg||[])if(x.s!=null&&x.from<=day&&(!c||x.from>c.from))c=x;if(c&&c.s!=null&&!v.uni&&!v.auto&&(v.weeks||[]).length&&c.from>=v.from){const L=v.weeks.length;return(((c.s-wkIx(v,c.from))%L)+L)%L}return oo(v,p)}
+function offAt(p,v,day){let c=null;if(day)for(const x of p.chg||[])if(x.s!=null&&x.from<=day&&(!c||x.from>c.from))c=x;if(c&&c.s!=null&&!v.uni&&!v.auto&&(v.weeks||[]).length&&c.from>=v.from&&!(v.offx&&v.offx[p.id]&&c.from<=v.offx[p.id])){const L=v.weeks.length;return(((c.s-wkIx(v,c.from))%L)+L)%L}return oo(v,p)}
 // Settimana del giro (indice) che fa la persona nella settimana di "day"
 function giroIx(p,day){const v=verOf(versOf(p),day);if(!v||v.uni||v.auto||!(v.weeks||[]).length)return null;const L=v.weeks.length;return(((wkIx(v,day)+offAt(p,v,day))%L)+L)%L}
 function expW(p,w,dow,day){const pf=profAt(p,day),end=dow===6?(w.sab||"R"):dow===0?(w.dom||"R"):null;
-  if(pf==="giornata")return end?"R":"G";if(pf==="giornataSV")return end?"R":"SV";if(pf==="standard")return end||w.t;
+  if(pf==="giornata")return end?"R":"G";if(pf==="giornataSV")return end?"R":"SV";if(pf==="standard")return (w.d&&w.d[dow])||end||w.t;
   if(!end)return w.t==="N"?"N":w.t==="SV"?"SV":"G";return pf==="dnw"?end:"R"}
 // Settimana del giro da cui ripartire il "dal" f: riconosce dai turni reali (comprese le modifiche a mano)
 // delle 6 settimane prima quale settimana del giro stava facendo la persona, e riparte dalla successiva
-function contIdx(p,v,f){const W=v.weeks,L=W.length,m0=monday(f),T=["M","P","N","G","SV","R"];
+function contIdx(p,v,f){const W=v.weeks,L=W.length,m0=monday(f),T=["M","P","N","G","SV","R","CU"];
   const prev=verOf(versOf(p),add(m0,-1)),base=(()=>{if(!prev||prev.auto||prev.uni||!(prev.weeks||[]).length||prev.weeks.length!==L)return 0;
     const wk=Math.floor(Math.round((D(m0)-D(monday(prev.a||prev.from)))/864e5)/7);return((wk+oo(prev,p))%L+L)%L})();
   let best=base,bs=-1;
@@ -969,21 +1003,26 @@ const myR=()=>planOnly()?planR():me?[...new Set([...segue(person(me)),...(planR(
 const RP=()=>S.reparti.filter(r=>myR().includes(r.id));
 const versOf=p=>!p.rep?S.versions:(S.reparti.find(r=>r.id===p.rep)||{}).versions||S.versions;
 const DOWN=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"];
-const RULC={M:"Mattina",P:"Pomeriggio",MSV:"Mattina a Settimo Vittone",PSV:"Pomeriggio a Settimo Vittone",N:"Notte",G:"Giornata",SV:"Giornata SV",SW:"Smart working",R:"Riposo"};
-function applyRules(p,day,s){const rs=p.rules;if(!rs||!rs.length)return s;const dow=D(day).getDay();
- for(const r of rs){if(r.dow!==dow||(r.from&&day<r.from)||(r.to&&day>r.to))continue;if(!r.always&&s==="R")continue;if(r.every>1){const k=Math.round((D(monday(day))-D(monday(r.from||"2026-01-05")))/6048e5);if(((k%r.every)+r.every)%r.every)continue}return r.code}return s}
+const RULC={CU:"Chiusure",M:"Mattina",P:"Pomeriggio",MSV:"Mattina a Settimo Vittone",PSV:"Pomeriggio a Settimo Vittone",N:"Notte",G:"Giornata",SV:"Giornata SV",SW:"Smart working",R:"Riposo"};
+function ruleHit(p,day,s){const rs=p.rules;if(!rs||!rs.length)return null;const dow=D(day).getDay();
+ for(const r of rs){if(r.dow!==dow||(r.from&&day<r.from)||(r.to&&day>r.to))continue;if(!r.always&&s==="R")continue;if(r.every>1){const k=Math.round((D(monday(day))-D(monday(r.from||"2026-01-05")))/6048e5);if(((k%r.every)+r.every)%r.every)continue}return r}return null}
+function applyRules(p,day,s){const r=ruleHit(p,day,s);return r?r.code:s}
 const P0C=new Map();const clrPC=()=>P0C.clear();
 function plan0(p,day){const ck=p.id+"|"+day;let v=P0C.get(ck);if(v===undefined){v=plan0x(p,day);P0C.set(ck,v)}return v}
 function plan0x(p,day){const s0=plan0b(p,day);return (profAt(p,day)==="none"||!p.rep||(p.in&&day<p.in)||S.fest.includes(day))?s0:applyRules(p,day,s0)}
+function pgAt(p,day){const a=p.pg;if(!a||!a.length)return null;let r=null;for(const g of a)if(g.from<=day&&(!g.to||day<=g.to)&&(!r||g.from>r.from))r=g;return r}
+function pgCode(g,day){const L=g.w.length,k=Math.floor(Math.round((D(monday(day))-D(monday(g.from)))/864e5)/7);return g.w[(((k+g.s)%L)+L)%L][(D(day).getDay()+6)%7]||"R"}
 function plan0b(p,day){
   const pf=profAt(p,day);
   if(pf==="none"||!p.rep||(p.in&&day<p.in))return "R";
   if(S.fest.includes(day))return "R";
+  {const g=pgAt(p,day);if(g)return pgCode(g,day)}
   const v=verOf(versOf(p),day),dow=D(day).getDay();
   if(v.auto)return "R";
   if(v.uni)return dow===6?(v.sab||"R"):dow===0?(v.dom||"R"):v.t;
   const wk=wkIx(v,day);
   const L=v.weeks.length,w=v.weeks[((wk+offAt(p,v,day))%L+L)%L];
+  if(pf==="standard"&&w.d&&w.d[dow])return w.d[dow];
   const end=dow===6?(w.sab||"R"):dow===0?(w.dom||"R"):null;
   if(pf==="giornata")return end?"R":"G";
   if(pf==="giornataSV")return end?"R":"SV";
@@ -991,10 +1030,22 @@ function plan0b(p,day){
   if(!end)return w.t==="N"?"N":w.t==="SV"?"SV":"G";
   return pf==="dnw"?end:"R";
 }
+const CUS=()=>S.reparti.some(r=>r.chiu)?["CU"]:[];
+// Nota del giro (es. orario) per il giorno: solo se il turno viene dal giro, senza modifiche a mano
+function giroNote(p,day){if(p&&p.dn&&p.dn[day]!=null)return p.dn[day];if(!p||!p.rep||S.ov[p.id+"|"+day]||(p.in&&day<p.in)||S.fest.includes(day))return "";if(pgAt(p,day)){const rh=ruleHit(p,day,plan0b(p,day));return rh&&rh.nt||""}if(profAt(p,day)!=="standard")return "";
+ const rh=ruleHit(p,day,plan0b(p,day));if(rh)return rh.nt||"";const v=verOf(versOf(p),day);if(!v||v.auto||v.uni||!(v.weeks||[]).length)return "";const L=v.weeks.length,w=v.weeks[((wkIx(v,day)+offAt(p,v,day))%L+L)%L];
+ return (w&&w.nt&&w.nt[D(day).getDay()])||""}
+const canNote=p=>!ro&&p&&(!me||me===p.id||isAppr(p.id));
+function noteBlock(p,day){if(!canNote(p))return "";const own=p.dn&&p.dn[day]!=null;
+ return `<div class="req" style="border-top:1px solid var(--line);padding-top:10px"><strong>Nota orario del giorno</strong><span class="muted"> · la vedono tutti passando sulla casella</span><div class="row"><input id="dnv" maxlength="80" style="flex:1;min-width:160px" value="${esc(giroNote(p,day))}" placeholder="es. 13:00-17:00 + chiusura 20:00-22:00"><button data-dns="${p.id}|${day}" style="align-self:flex-end">Salva nota</button>${own?`<button data-dnr="${p.id}|${day}" style="align-self:flex-end">Nota del giro</button>`:""}</div></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-dns],[data-dnr]");if(!b)return;const [id,day]=(b.dataset.dns||b.dataset.dnr).split("|"),p=person(+id);if(!canNote(p))return;
+ if(b.dataset.dns!=null){p.dn=p.dn||{};p.dn[day]=($("dnv").value||"").trim().slice(0,80);logIt(p.id,"nota orario "+fmt(day)+": "+(p.dn[day]||"tolta"));toast("Nota salvata")}
+ else{if(p.dn)delete p.dn[day];if(p.dn&&!Object.keys(p.dn).length)delete p.dn;logIt(p.id,"nota orario "+fmt(day)+" riportata a quella del giro");toast("Ripristinata la nota del giro")}
+ save();closeSheet();GPATCH={pid:p.id,days:[day]};render()});
 const OFFC=["R","MA","L","F","DS","CM","AS"];
 // Riposo compensativo: sabato lavorato -> venerdì prima; domenica lavorata -> lunedì dopo
 function rcDay(p,day){
-  const dow=D(day).getDay();if(dow!==5&&dow!==1)return false;
+  const dow=D(day).getDay();if(dow!==5&&dow!==1)return false;if(pgAt(p,day)||pgAt(p,add(day,dow===5?1:-1)))return false;{const vv=p.rep&&verOf(versOf(p),day);if(vv&&vv.norc)return false}
   if(OFFC.includes(plan0(p,day)))return false;
   const we=add(day,dow===5?1:-1),o=S.ov[p.id+"|"+we],ws=o==="RC"?"R":o||plan0(p,we);
   return !OFFC.includes(ws)&&ws!=="RC";
@@ -1005,7 +1056,7 @@ const shift=(p,day)=>{if(day<APP0)return "";const k=p.id+"|"+day,o=S.ov[k]||hOf(
 // Niente effetti sul passato: prima di una modifica alla pianificazione (giro, profilo, regole) salva in S.hist
 // i turni dei giorni passati (da inizio anno precedente a ieri) che la modifica cambierebbe
 // Annulla: prima di ogni modifica su una sola persona salvo com'era (piano, giro, regole, cambi, storico dei giorni passati)
-const UNDO={},GUNDO={},UF=["prof","off","rules","chg","in","rep"];
+const UNDO={},GUNDO={},UF=["prof","off","rules","chg","in","rep","pg"];
 function snapP(p){const pre=p.id+"|",h={};for(const k in S.hist)if(k.startsWith(pre))h[k]=S.hist[k];(UNDO[p.id]=UNDO[p.id]||[]).push({f:JSON.parse(JSON.stringify(UF.reduce((o,k)=>(o[k]=p[k],o),{}))),h,t:Date.now()});if(UNDO[p.id].length>10)UNDO[p.id].shift()}
 function undoP(id){const p=person(id),st=UNDO[id];if(!p||!st||!st.length)return;const u=st.pop(),pre=id+"|";
  UF.forEach(k=>{if(u.f[k]===undefined)delete p[k];else p[k]=u.f[k]});for(const k of Object.keys(S.hist))if(k.startsWith(pre)&&!(k in u.h))delete S.hist[k];Object.assign(S.hist,u.h);clrPC();
@@ -1022,18 +1073,57 @@ const absent=(p,day)=>{const s=shift(p,day),r=reqOf(p.id,day);return ["MA","L","
 const FMTF=new Intl.DateTimeFormat("it-IT",{day:"numeric",month:"short"}),FMTC=new Map();
 const fmt=d=>{let v=FMTC.get(d);if(v===undefined){v=FMTF.format(D(d));FMTC.set(d,v)}return v};
 const isWe=day=>D(day).getDay()%6===0||S.fest.includes(day);
-function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,2200)}
+function toast(t,ms){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(e._t);e._t=setTimeout(()=>e.hidden=true,ms||2200)}
 const opt=(v,o)=>Object.entries(o).map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("");
 const person=id=>S.people.find(p=>p.id===id);
 const lvl=p=>p&&p.lvl||1,lvName=p=>S.levels[lvl(p)-1]||"Livello "+lvl(p);
 const segue=p=>[...new Set([p.rep,...(p.reps||[])])].filter(Boolean);
 const inGrid=p=>p.prof!=="none"&&!!p.rep;
-const seeOf=p=>p.see||segue(p);
+const pVw=x=>!!x&&(MCFG.pmot||[]).includes(x.id);
+const seeOf=p=>pVw(p)?S.reparti.map(r=>r.id):(p.see||segue(p));
 const vwr=()=>ro?S.viewers.find(v=>v.id===ro):null;
 const pianOf=x=>{if(!x||!x.pian)return null;const a=(x.pianR&&x.pianR.length?x.pianR:[x.rep]).filter(id=>id&&S.reparti.some(r=>r.id===id));return a.length?a:null};
 const planR=()=>me?pianOf(person(me)):pianOf(vwr());
 const planOnly=()=>!!planR()&&(!!ro||lvl(person(me))<2);
 const canSet=()=>(!ro&&(!me||lvl(person(me))>=2))||!!planR();
+// HR: spunta su persone e visualizzatori (vedono tutti gli enti e i parametri); l'admin vede sempre.
+// I responsabili (livello 2+) vedono la scheda HR solo per i propri enti: conferma del piano e stato.
+const hrFlag=()=>me?!!(person(me)||{}).hr:ro?!!(vwr()||{}).hr:false;
+const hrOk=()=>(!me&&!ro)||hrFlag();
+const hrMine=()=>me&&lvl(person(me))>=2?segue(person(me)):[];
+const hrTab=()=>hrOk()||hrMine().length>0;
+const HRP0={pctMat:100,pctArr:10,minGg:10,gDal:"01-01",gAl:"12-31",toll:0,scad:"03-31"};
+const hrP=()=>{const p=Object.assign({},HRP0,S.hrp||{});if(S.hrp&&S.hrp.minPct!=null&&S.hrp.pctMat==null)p.pctMat=S.hrp.minPct;return p};
+const pfK=(rep,Y)=>rep+"_"+Y;
+const pfOf=(rep,Y)=>(S.pf||{})[pfK(rep,Y)]||null;
+const pfPeople=rep=>S.people.filter(p=>inGrid(p)&&p.rep===rep);
+const pfOre=(p,Y)=>{const t=totals(p,Y);return +((t.fer||0)+(t.pend||0)).toFixed(2)};
+const arrOf=(p,Y)=>(p.arr||{})[Y];
+const pfFull=(p,d)=>{const r=reqOf(p.id,d);return shift(p,d)==="F"||(r&&r.tipo==="F"&&r.h===8&&r.st!=="no")};
+const pfResp=rep=>{const c=S.people.filter(x=>lvl(x)>=2&&segue(x).includes(rep));if(!c.length)return[];const mn=Math.min(...c.map(lvl));return c.filter(x=>lvl(x)===mn)};
+const pfCanConf=rep=>!ro&&(!me||(lvl(person(me))>=2&&segue(person(me)).includes(rep)));
+const pfLate=(rep,Y)=>{const P=hrP();return !pfOf(rep,Y)&&!!P.scad&&todayIso>Y+"-"+P.scad};
+const h1=x=>(+(+x).toFixed(1)).toLocaleString("it-IT");
+// Controllo dei parametri HR sul piano di un ente: elenco di anomalie
+function pfCheck(rep,Y){const P=hrP(),out=[];
+ for(const p of pfPeople(rep)){const mo=(p.monte||{})[Y],ar=arrOf(p,Y)||0,o=pfOre(p,Y);
+  if(mo==null){out.push(p.name+": ferie maturate "+Y+" non inserite");continue}
+  const need=mo*P.pctMat/100+ar*P.pctArr/100;
+  if(need>0&&o<need-0.001)out.push(`${p.name}: pianificate ${h1(o)} h, servono ${h1(need)} h (${P.pctMat}% di ${h1(mo)} h maturate${ar?` + ${P.pctArr}% di ${h1(ar)} h arretrate`:""})`);
+  if(P.minGg>0){let run=0,best=0;for(let d=Y+"-"+P.gDal,e=Y+"-"+P.gAl;d<=e;d=add(d,1)){if(festDay(p,d)||isWe(d))continue;if(pfFull(p,d)){run++;best=Math.max(best,run)}else run=0}
+   if(best<P.minGg)out.push(`${p.name}: ferie consecutive ${best} gg (minimo ${P.minGg} gg lavorativi tra ${fmt(Y+"-"+P.gDal)} e ${fmt(Y+"-"+P.gAl)})`)}}
+ return out}
+// Dopo la conferma: confronto delle ore con quelle del piano confermato
+function pfDiff(rep,Y){const c=pfOf(rep,Y);if(!c)return null;const P=hrP(),out=[],L=pfPeople(rep);
+ for(const p of L){const was=c.tot[p.id],now=pfOre(p,Y);if(was==null){if(now)out.push(p.name+" +"+h1(now)+" h");continue}
+  const d=+(now-was).toFixed(2);if(Math.abs(d)>P.toll)out.push(`${p.name} ${d>0?"+":"−"}${h1(Math.abs(d))} h`)}
+ Object.keys(c.tot).forEach(id=>{if(!L.some(p=>p.id===+id)){const q=person(+id);out.push((q?q.name:"Persona "+id)+" −"+h1(c.tot[id])+" h")}});
+ return out}
+function pfConfirm(rep,Y){const an=pfCheck(rep,Y);if(an.length){const L=[...new Set(an.map(x=>x.split(":")[0]))];toast("Piano non confermabile. Non rispettano i parametri HR: "+L.join(", "),8000);return}
+ S.pf=S.pf||{};S.pf[pfK(rep,Y)]={at:todayIso,by:me&&person(me)?person(me).name:"admin",tot:Object.fromEntries(pfPeople(rep).map(p=>[p.id,pfOre(p,Y)]))};save();toast("Piano ferie "+Y+" confermato");render()}
+const feFlag=()=>me?!!(person(me)||{}).fe:ro?!!(vwr()||{}).fe:false;
+const festOnly=()=>!canSet()&&feFlag();
+const canImp=()=>canSet()||feFlag();
 let yrSel=null;
 // chi approva: il primo livello sopra, nei reparti in comune; se manca sale al successivo
 function approvers(q){const c=S.people.filter(x=>x.id!==q.id&&lvl(x)>lvl(q)&&segue(x).some(r=>segue(q).includes(r)));if(!c.length)return[];const mn=Math.min(...c.map(lvl));return c.filter(x=>lvl(x)===mn)}
@@ -1042,6 +1132,63 @@ const PW0="123";
 const genPw=()=>"Turni-"+String(Math.floor(1000+Math.random()*9000));
 const userOf=n=>n.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,".").replace(/^\.|\.$/g,"");
 function giroOpts(p,day){const v=verOf(versOf(p),day);return v&&!v.uni&&!v.auto?(v.weeks||[]).map((w,i)=>[i,"S"+(i+1)+" · "+(LAB[w.t]||w.t)+(w.sab||w.dom?" + WE":"")]):[]}
+const GEN_G=["G","G","G","G","G","R","R"],GDN=["Lun","Mar","Mer","Gio","Ven","Sab","Dom"];
+function pgHtml(p){if(!inGrid(p))return "";const g=pgAt(p,todayIso),nx=(p.pg||[]).filter(x=>x.from>todayIso).sort((a,b)=>a.from<b.from?-1:1)[0];
+ const t=x=>`<strong>${esc(x.n||"Schema")}</strong> dal ${fmt(x.from)}${x.to?" al "+fmt(x.to):""}${x.w.length>1?" · parte da S"+(x.s+1):""}`;
+ return `<div class="acc"><span class="cl">Turni</span><span>${g?"Ora: "+t(g):'<span class="muted">Segue il giro del reparto.</span>'}</span>${nx?`<span>Poi: ${t(nx)}</span>`:""}<span class="muted">Si cambiano da Turni &gt; Genera turni.</span></div>`}
+let GEN=null;
+function genCodes(r){const c=["G","M","P","N","SV","MSV","PSV"];if(r&&r.chiu)c.push("CU");c.push("R");return c}
+function genRender(){const box=$("genb");if(!box)return;const reps=RP().filter(r=>!isAutoRep(r));if(!reps.length){box.innerHTML='<p class="muted">Nessun reparto da pianificare.</p>';return}
+ if(!GEN||!reps.some(r=>r.id===GEN.rep)){const nm=add(monday(todayIso),7);GEN={rep:(reps.find(r=>r.id===giroRep)||reps[0]).id,sch:"",n:"",w:[GEN_G.slice()],sel:[],st:{},from:nm,to:"",pw:0}}
+ const R=S.reparti.find(r=>r.id===GEN.rep),SC=R.schemi||[],CO=genCodes(R),L=GEN.w.length;
+ const ppl=S.people.filter(p=>p.rep===R.id&&inGrid(p)).sort(pOrd);GEN.sel=GEN.sel.filter(id=>ppl.some(p=>p.id===id));
+ const sel=GEN.sel.map(person),f0=monday(GEN.from),nw=Math.min(26,GEN.pw||Math.max(4,L)),days=[];for(let i=0;i<nw*7;i++)days.push(add(f0,i));
+ const newC=(p,day)=>{if(GEN.to&&day>GEN.to)return null;if(S.fest.includes(day)||(p.in&&day<p.in))return "R";const k=Math.floor(Math.round((D(monday(day))-D(f0))/864e5)/7);return GEN.w[((k+(GEN.st[p.id]||0))%L+L)%L][(D(day).getDay()+6)%7]||"R"};
+ const cell=c=>`<td class="c ${c}">${TXT[c]||(c==="R"?"·":c)}</td>`;
+ const act=S.people.filter(p=>p.rep===R.id&&(p.pg||[]).some(g=>!g.to||g.to>=todayIso));
+ box.innerHTML=`<p class="muted" style="margin-top:-6px">Crea uno schema di settimane, scegli le persone e da quale settimana parte ognuna, guarda l'anteprima e applica. Chi ha turni generati non segue il giro del reparto. I giorni passati, le ferie e le modifiche fatte a mano sulla griglia restano.</p>
+ <div class="row"><label>Reparto<select id="gnrep">${opt(String(R.id),Object.fromEntries(reps.map(r=>[r.id,r.name])))}</select></label>
+ <label>Schema<select id="gnsch"><option value="">— nuovo schema —</option>${SC.map(x=>`<option value="${x.id}"${String(x.id)===String(GEN.sch)?" selected":""}>${esc(x.n)} (${x.w.length} sett.)</option>`).join("")}</select></label></div>
+ <div class="row"><label style="flex:1">Nome schema<input id="gnn" maxlength="40" value="${esc(GEN.n)}" placeholder="es. 3 turni con weekend"></label><label>Settimane<input type="number" id="gnl" min="1" max="52" value="${L}" style="width:80px"></label></div>
+ <div class="scroll"><table class="gck"><tr><th></th>${GDN.map(x=>`<th>${x}</th>`).join("")}<th></th></tr>${GEN.w.map((w,i)=>`<tr><td class="name">S${i+1}</td>${w.map((c,j)=>`<td class="c ${c}" style="padding:2px"><select data-gw="${i}_${j}" style="min-width:52px;padding:2px;background:transparent;color:inherit;border:0;font:inherit">${CO.map(k=>`<option value="${k}"${k===c?" selected":""}>${k==="R"?"Riposo":k}</option>`).join("")}</select></td>`).join("")}<td><select data-gf="${i}" aria-label="Riempi lun–ven S${i+1}" style="padding:2px"><option value="">lun–ven…</option>${CO.filter(k=>k!=="R").map(k=>`<option value="${k}">${LAB[k]||k}</option>`).join("")}</select></td></tr>`).join("")}</table></div>
+ <div class="row" style="margin-top:6px"><button id="gnsave">${GEN.sch?"Salva modifiche allo schema":"Salva schema"}</button>${GEN.sch?'<button id="gnsnew">Salva come nuovo</button><button id="gndel">Elimina schema</button>':""}</div>
+ <div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><strong>Persone</strong> <button class="ghost" id="gnall">${sel.length===ppl.length?"Togli tutti":"Seleziona tutti"}</button>${L>1&&sel.length>1?' <button class="ghost" id="gnsca">Sfalsa (S1, S2, S3…)</button>':""}
+ <div class="chips" style="margin-top:6px">${ppl.map(p=>`<label class="chip"><input type="checkbox" data-gp="${p.id}"${GEN.sel.includes(p.id)?" checked":""}>${esc(p.name)}</label>`).join("")||'<span class="muted">Nessuna persona.</span>'}</div>
+ ${L>1&&sel.length?`<div class="pf" style="margin-top:8px">${sel.map(p=>`<label>${esc(p.name)} parte da<select data-gs="${p.id}">${GEN.w.map((_,i)=>`<option value="${i}"${(GEN.st[p.id]||0)===i?" selected":""}>S${i+1}</option>`).join("")}</select></label>`).join("")}</div>`:""}</div>
+ <div class="row" style="margin-top:10px"><label>Dal (lunedì)<input type="date" id="gnf" value="${f0}"></label><label>Fino al<input type="date" id="gnt" value="${GEN.to}"></label><label>Settimane di anteprima<input type="number" id="gnpw" min="1" max="26" value="${nw}" style="width:80px"></label></div><span class="muted">Fino al vuoto = da lì in poi. Con una data di fine, dopo torna a valere quello che c'era prima.</span>
+ ${sel.length?`<div style="margin-top:12px"><strong>Anteprima</strong> <span class="muted">dal ${fmt(f0)} al ${fmt(days[days.length-1])} · i festivi sono a riposo; il bordo rosso indica un turno diverso da quello di adesso</span>
+ <div class="scroll" style="margin-top:6px"><table class="gck"><tr><th class="name"></th>${days.map(d=>`<th${D(d).getDay()===1?' style="border-left:2px solid var(--line)"':""}>${"DLMMGVS"[D(d).getDay()]}<br>${+d.slice(8)}</th>`).join("")}</tr>${sel.map(p=>`<tr><td class="name">${esc(p.name)}</td>${days.map(d=>{const c=newC(p,d),o=plan(p,d);if(c==null)return cell(o);return `<td class="c ${c}${c!==o?" bad":""}" title="${fmt(d)} · nuovo: ${LAB[c]||c} · adesso: ${LAB[o]||o}">${TXT[c]||(c==="R"?"·":c)}</td>`}).join("")}</tr>`).join("")}</table></div>
+ <div class="row" style="margin-top:8px"><button class="pri" id="gnapp">Applica a ${sel.length} ${sel.length===1?"persona":"persone"}</button></div></div>`:""}
+ ${act.length?`<div style="margin-top:14px;border-top:1px solid var(--line);padding-top:10px"><strong>Turni generati in ${esc(R.name)}</strong>${act.map(p=>(p.pg||[]).map((g,i)=>[g,i]).filter(([g])=>!g.to||g.to>=todayIso).map(([g,i])=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>${esc(p.name)} · <strong>${esc(g.n||"Schema")}</strong> dal ${fmt(g.from)}${g.to?" al "+fmt(g.to):""}${g.w.length>1?" · S"+(g.s+1):""}</span><button class="ghost" data-gx="${p.id}_${i}" aria-label="Togli">✕</button></div>`).join("")).join("")}<span class="muted">Togliendo una riga la persona torna al giro del reparto da quella data (i giorni passati restano).</span></div>`:""}`;
+ const re=()=>genRender(),q=x=>box.querySelector(x),qa=x=>box.querySelectorAll(x);
+ q("#gnrep").onchange=e=>{GEN.rep=+e.target.value;GEN.sel=[];GEN.st={};GEN.sch="";re()};
+ q("#gnsch").onchange=e=>{const x=SC.find(z=>String(z.id)===e.target.value);GEN.sch=x?x.id:"";GEN.n=x?x.n:"";GEN.w=x?JSON.parse(JSON.stringify(x.w)):[GEN_G.slice()];GEN.st={};re()};
+ q("#gnn").oninput=e=>{GEN.n=e.target.value};
+ q("#gnl").onchange=e=>{const n=Math.max(1,Math.min(52,+e.target.value||1));while(GEN.w.length<n)GEN.w.push(GEN_G.slice());GEN.w.length=n;for(const k in GEN.st)if(GEN.st[k]>=n)GEN.st[k]=0;re()};
+ qa("[data-gw]").forEach(x=>x.onchange=()=>{const [i,j]=x.dataset.gw.split("_").map(Number);GEN.w[i][j]=x.value;re()});
+ qa("[data-gf]").forEach(x=>x.onchange=()=>{if(!x.value)return;const i=+x.dataset.gf;for(let j=0;j<5;j++)GEN.w[i][j]=x.value;re()});
+ const keep=asNew=>{const n=(GEN.n||"").trim();if(!n)return toast("Dai un nome allo schema");R.schemi=R.schemi||[];let x=!asNew&&R.schemi.find(z=>z.id===GEN.sch);if(!x){x={id:Math.max(0,...R.schemi.map(z=>z.id))+1};R.schemi.push(x)}x.n=n;x.w=JSON.parse(JSON.stringify(GEN.w));GEN.sch=x.id;save();toast("Schema salvato in "+R.name);re()};
+ q("#gnsave").onclick=()=>keep(false);if(q("#gnsnew"))q("#gnsnew").onclick=()=>keep(true);
+ if(q("#gndel"))q("#gndel").onclick=()=>confirm2(q("#gndel"),()=>{R.schemi=(R.schemi||[]).filter(z=>z.id!==GEN.sch);GEN.sch="";save();toast("Schema eliminato (i turni già applicati restano)");re()});
+ q("#gnall").onclick=()=>{GEN.sel=sel.length===ppl.length?[]:ppl.map(p=>p.id);re()};
+ if(q("#gnsca"))q("#gnsca").onclick=()=>{GEN.sel.forEach((id,k)=>GEN.st[id]=k%L);re()};
+ qa("[data-gp]").forEach(c=>c.onchange=()=>{const id=+c.dataset.gp;GEN.sel=GEN.sel.filter(x=>x!==id);if(c.checked)GEN.sel.push(id);re()});
+ qa("[data-gs]").forEach(x=>x.onchange=()=>{GEN.st[+x.dataset.gs]=+x.value;re()});
+ q("#gnf").onchange=e=>{if(!e.target.value)return;const m=monday(e.target.value);if(m<monday(todayIso)){toast("Si parte al massimo da questa settimana");return re()}GEN.from=m;if(GEN.to&&GEN.to<m)GEN.to="";re()};
+ q("#gnt").onchange=e=>{const t=e.target.value;if(t&&t<f0){toast("La fine è prima dell'inizio");return re()}GEN.to=t;re()};
+ q("#gnpw").onchange=e=>{GEN.pw=Math.max(1,Math.min(26,+e.target.value||4));re()};
+ if(q("#gnapp"))q("#gnapp").onclick=()=>confirm2(q("#gnapp"),()=>{const nm=(GEN.n||"").trim()||(SC.find(z=>z.id===GEN.sch)||{}).n||"Schema",to=GEN.to||null;
+   freezePast(sel,()=>{for(const p of sel){const old=(p.pg||[]).map(g=>Object.assign({},g)),out=[];
+     for(const g of old){if(g.to&&g.to<f0){out.push(g);continue}
+       if(g.from<f0)out.push(Object.assign({},g,{to:add(f0,-1)}));
+       if(to&&(!g.to||g.to>to)){const nf=add(to,1)>g.from?add(to,1):g.from,L2=g.w.length,k=Math.floor(Math.round((D(monday(nf))-D(monday(g.from)))/864e5)/7);const t=Object.assign({},g,{from:nf,s:(((g.s+k)%L2)+L2)%L2});if(monday(nf)!==nf){t.from=nf}out.push(t)}}
+     out.push(Object.assign({from:f0,w:JSON.parse(JSON.stringify(GEN.w)),s:GEN.st[p.id]||0,n:nm},to?{to}:{}));
+     p.pg=out.sort((a,b)=>a.from<b.from?-1:1);if(p.prof==="none")p.prof="giornata"}});
+   for(const p of sel)logIt(p.id,`turni "${nm}" dal ${fmt(f0)}${to?" al "+fmt(to):""}${L>1?", parte da S"+((GEN.st[p.id]||0)+1):""}`);
+   save();toast("Turni applicati a "+sel.length+(sel.length===1?" persona":" persone"));render()});
+ qa("[data-gx]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const [id,i]=b.dataset.gx.split("_").map(Number),p=person(id),g=p.pg[i];
+   freezePast([p],()=>{if(g.from<todayIso)g.to=add(todayIso,-1);else p.pg.splice(i,1);if(!p.pg.length)delete p.pg});logIt(id,`turni "${g.n||"schema"}" tolti`);save();toast("Tolto: "+p.name.split(" ")[0]+" torna al giro del reparto");render()}));
+}
 function chgHtml(p){if(!p.rep||lvl(p)>=3&&profAt(p,todayIso)==="none"&&!(p.chg||[]).length)return "";const f=d=>D(d).toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"numeric"}),cs=[...(p.chg||[])].sort((a,b)=>a.from<b.from?-1:1);
  const d0=(window._chd||{})[p.id]||todayIso,go=giroOpts(p,d0),cur=giroIx(p,d0),col=S.people.filter(q=>q.id!==p.id&&q.rep===p.rep&&inGrid(q)&&giroIx(q,d0)!=null);
  return `<div class="acc"><span class="cl">Cambio giro / piano da una data (solo questa persona)</span>${cs.length?cs.map(c=>`<div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span>Dal <strong>${f(c.from)}</strong>${c.ingr?" (ingresso)":""}${c.prof?" · "+(PROF[c.prof]||PROF0[c.prof]||c.prof):""}${c.s!=null?" · giro S"+(c.s+1):""}${c.seg?` <span class="muted">come ${esc(c.seg)}</span>`:""}</span><button class="ghost" data-cd="${p.id}" data-cf="${c.from}" aria-label="Togli cambio">✕</button></div>`).join(""):'<span class="muted">Nessun cambio programmato. Il giro e il piano valgono come impostati sopra.</span>'}${p.in?`<span class="muted">In forza dal ${f(p.in)}.</span>`:""}
@@ -1055,6 +1202,10 @@ function ruleHtml(p){if(!inGrid(p))return "";const rs=p.rules||[],f=d=>D(d).toLo
  <div class="pf"><label>Giorno<select id="rgd${p.id}">${[1,2,3,4,5,6,0].map(k=>`<option value="${k}">${DOWN[k]}</option>`).join("")}</select></label><label>Turno<select id="rgc${p.id}">${Object.entries(RULC).map(([k,l])=>`<option value="${k}">${l}</option>`).join("")}</select></label>
  <label>Ogni<select id="rge${p.id}"><option value="1">settimana</option><option value="2">2 settimane</option><option value="3">3 settimane</option><option value="4">4 settimane</option></select></label><label>Dal<input type="date" id="rgf${p.id}" value="${todayIso}"></label><label>Al (vuoto = in poi)<input type="date" id="rgt${p.id}"></label>
  <label class="chk wide"><input type="checkbox" id="rga${p.id}"> Vale anche nei giorni di riposo del giro</label></div><button data-ra2="${p.id}">Aggiungi regola</button></div>`}
+function vAccHtml(v){const u=v.fbu||v.user||"";const st=FBM&&!v.uid?'<span class="pill">Da attivare</span>':v.must?'<span class="pill">Primo accesso da fare</span>':'<span class="pill ok">Attivo</span>';
+ return `<div class="acc" style="margin:0 0 6px"><div class="row" style="justify-content:space-between"><span>Utente <strong>${u||"—"}</strong>${v.email?` · ${v.email}`:""}</span>${st}</div>`
+  +(v.must?`<span class="muted">Password iniziale <code>123</code>: al primo accesso dovrà sceglierne una nuova.</span>`:"")
+  +`<div class="row"><button data-vrs="${v.id}">Reimposta password</button><label class="chk"><input type="checkbox" data-vos="v${v.id}"${(S.oreSee||[]).includes("v"+v.id)?" checked":""}> Vede la pagina Ore</label></div></div>`}
 function accHtml(p){const a=p.acc;
  if(!a)return `<div class="acc"><span class="cl">Accesso all'app</span><div class="pf"><input type="hidden" id="pu${p.id}" value="${p.id}x"><label>Email (facoltativa)<input id="pe${p.id}" type="email" placeholder="per il recupero da sola"></label></div><label class="chk"><input type="checkbox" id="pnp${p.id}"> Entra senza password (basta il nome utente)</label><button class="pri" data-mk="${p.id}">Crea accesso</button></div>`;
  return `<div class="acc"><div class="row" style="justify-content:space-between"><span>Utente <strong>${a.user}</strong>${a.email?` · ${a.email}`:""}</span>${a.nopw?'<span class="pill no">Senza password</span>':a.must?'<span class="pill">Primo accesso da fare</span>':'<span class="pill ok">Attivo</span>'}</div>
@@ -1093,11 +1244,42 @@ function runs(p,days){
   }
   return out;
 }
+// Orari dei turni (per ingresso/uscita anticipati)
+const ORA={CU:[20,22],M:[6,14],P:[14,22],N:[22,30],G:[8,17],SV:[8,17],MSV:[6,14],PSV:[14,22]};
+const tmin=v=>{const m=/^(\d{1,2}):(\d{2})$/.exec(v||"");return m?+m[1]*60+ +m[2]:null};
+const hh=x=>String(Math.floor(x/60)%24).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+const FAS=["F","L","CH"],ORA1=["EA","UA"];
+// Dalle/Alle solo per assenze a ore (non giornata intera) e per il cambio orario
+const fasOn=t=>FAS.includes(t)&&(t==="CH"||hrs!==8);
+const xHrs=()=>{const t=($("tipo")||{}).value||tipo;if($("fasl"))$("fasl").hidden=!fasOn(t);if($("ppl"))$("ppl").hidden=t==="CH"};
+// Campi in fondo al riquadro richiesta: fascia (Dalle/Alle), ora di ingresso/uscita, nota
+const xFields=t=>`<span id="fasl" class="row"${fasOn(t)?"":" hidden"} style="gap:8px"><label>Dalle<input type="time" id="t1"></label><label>Alle<input type="time" id="t2"></label><label class="chk" id="ppl"${t==="CH"?" hidden":""}><input type="checkbox" id="pp"> include pausa pranzo</label></span>
+  <label id="ora1l"${ORA1.includes(t)?"":" hidden"}><span id="ora1t">${t==="UA"?"Ora di uscita":"Ora di ingresso"}</span><input type="time" id="ora1"></label>
+  <label id="notel" style="flex:1;min-width:160px"><span id="notet">${t==="ST"?"Motivo":"Nota (facoltativa)"}</span><input id="note" maxlength="60" placeholder="${t==="ST"?"es. consegna urgente":t==="TR"?"es. trasferta a Schaeffler":""}"></label>`;
+const xTipo=t=>{if($("hrsl"))$("hrsl").hidden=FULL.includes(t)||ORA1.includes(t)||t==="CH";$("fasl").hidden=!fasOn(t);if($("ppl"))$("ppl").hidden=t==="CH";$("ora1l").hidden=!ORA1.includes(t);$("ora1t").textContent=t==="UA"?"Ora di uscita":"Ora di ingresso";$("notet").textContent=t==="ST"?"Motivo":"Nota (facoltativa)";$("note").placeholder=t==="ST"?"es. consegna urgente":t==="TR"?"es. trasferta a Schaeffler":""};
+// Legge i campi: {h, note} oppure {err}
+function xRead(t,p,day){const v=id=>($(id)||{}).value||"",n=v("note").trim().slice(0,60);let h=FULL.includes(t)?8:hrs,pre="";
+  if(fasOn(t)){const a=tmin(v("t1")),b=tmin(v("t2"));
+    if(a!=null||b!=null){if(a==null||b==null||b<=a)return{err:"Controlla l'orario: «Alle» deve essere dopo «Dalle»"};pre=(t==="CH"?"orario ":"dalle ")+hh(a)+(t==="CH"?"–":" alle ")+hh(b);
+      if(t!=="CH"&&h!==8){const span=b-a,want=Math.round(h*60),pp=!!($("pp")||{}).checked,diff=span-want,hs=x=>{const o=Math.floor(x/60),m=x%60;return(o?o+" h":"")+(o&&m?" ":"")+(m?m+" min":"")||"0 min"},hx=String(h).replace(".",",")+" h";
+        if(diff<0)return{err:"Orario incongruente: dalle "+hh(a)+" alle "+hh(b)+" sono "+hs(span)+", ma hai chiesto "+hx};
+        if(!pp&&diff>0)return{err:diff<=60?"Orario incongruente: dalle "+hh(a)+" alle "+hh(b)+" sono "+hs(span)+", ma hai chiesto "+hx+". Se in mezzo c'è la pausa pranzo spunta «include pausa pranzo»":"Orario incongruente: dalle "+hh(a)+" alle "+hh(b)+" sono "+hs(span)+", ma hai chiesto "+hx};
+        if(pp&&diff===0)return{err:"Hai spuntato la pausa pranzo, ma la fascia è esattamente di "+hx+": togli la spunta o correggi l'orario"};
+        if(pp&&diff>60)return{err:"Anomalia: la fascia supera "+hx+" di "+hs(diff)+", ma la pausa pranzo dura al massimo 1 ora"};
+        if(pp)pre+=" (pausa pranzo "+hs(diff)+")"}}
+    else if(t==="CH")return{err:"Indica l'orario: dalle… alle…"}}
+  if(t==="CH")h=0;
+  if(ORA1.includes(t)){const a=tmin(v("ora1"));if(a==null)return{err:t==="UA"?"Indica l'ora di uscita":"Indica l'ora di ingresso"};
+    const sh=shift(p,day),o=ORA[sh];if(!o)return{err:"Quel giorno non hai un turno con orario"};
+    const d=t==="EA"?o[0]*60-a:o[1]*60-a;if(d<=0)return{err:t==="EA"?"L'ora di ingresso deve essere prima dell'inizio turno ("+hh(o[0]*60)+")":"L'ora di uscita deve essere prima della fine turno ("+hh(o[1]*60)+")"};
+    {h=Math.min(8,Math.max(.5,Math.round(d/30)/2));if(h>7)h=8};pre=(t==="UA"?"uscita ":"ingresso ")+hh(a)}
+  if(t==="ST"&&!n)return{err:"Scrivi il motivo dello straordinario"};
+  return{h,note:[pre,n].filter(Boolean).join(" · ")}}
 function sendReq(){
   const p=person(me);
-  const h=FULL.includes(tipo)?8:hrs,note=tipo==="ST"?($("note")||{}).value||"":"";
+  const xr=xRead(tipo,p,sel[0]);if(xr.err)return toast(xr.err);const h=xr.h,note=xr.note;
   if(tipo==="SW"&&!p.sw)return toast("Smart working non abilitato per te");
-  const same=S.reqs.filter(r=>r.pid===me&&r.st==="wait"&&r.tipo===tipo&&r.h===h&&tipo!=="ST");
+  const same=S.reqs.filter(r=>r.pid===me&&r.st==="wait"&&r.tipo===tipo&&r.h===h&&tipo!=="ST"&&!note&&!r.note);
   S.reqs=S.reqs.filter(r=>!same.includes(r));
   const all=same.flatMap(r=>r.days).concat(sel),groups=runs(p,all);
   groups.forEach((g,i)=>S.reqs.push({id:Date.now()+i,pid:me,days:g,h,tipo,st:"wait",note}));
@@ -1131,7 +1313,7 @@ $("accb").onclick=()=>{const u=TFD.fb&&TFD.fb.auth.currentUser;if(!u)return;cons
  ap();$("themeb").onclick=()=>{th=nx[th];try{localStorage.setItem("tf-theme",th)}catch(e){}ap()}}
 fillWho();
 function confirm2(b,fn){if(b.dataset.c){fn()}else{b.dataset.c=1;const t=b.textContent;b.textContent="Conferma?";setTimeout(()=>{if(b.isConnected){delete b.dataset.c;b.textContent=t}},3000)}}
-$("who").onchange=e=>{const v=e.target.value;me=v[0]==="p"?+v.slice(1):0;ro=v[0]==="v"?+v.slice(1):false;sel=[];if(TFD.live&&TFD.kind==="firebase")fbApply();if(!canSet()&&(tab==="imp"||tab==="turni"))tab="persone";closeSheet();render()};
+$("who").onchange=e=>{const v=e.target.value;me=v[0]==="p"?+v.slice(1):0;ro=v[0]==="v"?+v.slice(1):false;sel=[];MSEL.clear();MON=false;if(TFD.live&&TFD.kind==="firebase")fbApply();if((tab==="imp"&&!canImp())||(tab==="turni"&&!canSet())||(tab==="hr"&&!hrTab()))tab="persone";closeSheet();render()};
 $("prev").onclick=()=>{if(!beforeApp(cur.y,cur.m)&&beforeApp(cur.y+(cur.m===0?-1:0),(cur.m+11)%12))return toast("L'app parte da ottobre "+APP0Y);GX.a=GX.b=0;cur.m--;if(cur.m<0){cur.m=11;cur.y--}if(!me)closeSheet();render()};
 $("next").onclick=()=>{GX.a=GX.b=0;cur.m++;if(cur.m>11){cur.m=0;cur.y++}if(!me)closeSheet();render()};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;if(tab==="ore"||tab==="mese")repsOn();closeSheet();render()});
@@ -1139,15 +1321,19 @@ function closeSheet(){$("sheet").hidden=true}
 
 function editCell(p,day){
   const s=$("sheet"),o=S.ov[p.id+"|"+day],r=reqOf(p.id,day),we=isWe(day);
-  const codes=["M","P","MSV","PSV","N","G","SV","CO","TR","CM","BD","R","RC","F","MA","L","SW","DS"];
+  const codes=["M","P","MSV","PSV","N","G","SV",...CUS(),"CO","TR","CM","BD","R","RC","F","MA","L","SW","DS"];
   s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>${p.name} · ${D(day).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</strong><button id="xs">Chiudi</button></div>
-  <span class="muted">Da giro turni: ${LAB[plan(p,day)]}${o?" · ora: "+LAB[o]:""}${r?` · richiesta ${r.tipo==="L"?"104":"ferie"} ${r.h}h (${r.st==="ok"?"approvata":"in attesa"})`:""}</span>
+  <span class="muted">Da giro turni: ${LAB[plan(p,day)]}${o?" · ora: "+LAB[o]:""}${r?` · richiesta ${r.tipo==="L"?"104":"ferie"} ${r.h}h (${r.st==="ok"?"approvata":"in attesa"})`:""}</span>${noteBlock(p,day)}
   <div class="row opts">${codes.map(k=>`<button class="${k}" data-k="${k}" title="${LAB[k]}">${TXT[k]||k}</button>`).join("")}${o?'<button data-k="">Ripristina giro</button>':""}</div>`;
   if(r){const what=r.tipo==="F"?(r.h===8?"Ferie":"Permesso"):TIPI[r.tipo],per=fmt(r.days[0])+(r.days.length>1?" – "+fmt(r.days[r.days.length-1]):"");
-   s.insertAdjacentHTML("beforeend",`<div class="req" style="border-top:1px solid var(--line);padding-top:10px"><strong>${what}${FULL.includes(r.tipo)?"":" · "+r.h+" h"} <span class="muted">${r.st==="ok"?"approvata":"in attesa"} · ${per}${r.note?" · "+r.note:""}</span></strong>
+   s.insertAdjacentHTML("beforeend",`<div class="req" style="border-top:1px solid var(--line);padding-top:10px"><strong>${what}${FULL.includes(r.tipo)||r.tipo==="CH"?"":" · "+r.h+" h"} <span class="muted">${r.st==="ok"?"approvata":"in attesa"} · ${per}${r.note?" · "+r.note:""}</span></strong>
     <div class="row">${FULL.includes(r.tipo)?"":`<label>Ore in questo giorno<select id="rqh">${Array.from({length:16},(_,i)=>(i+1)/2).map(h=>`<option value="${h}"${h===r.h?" selected":""}>${String(h).replace(".",",")}</option>`).join("")}</select></label>`}
     <button id="rqday" style="align-self:flex-end">Togli questo giorno</button>${r.days.length>1?`<button id="rqall" style="align-self:flex-end">Revoca tutta la richiesta</button>`:""}${r.tipo==="ST"&&r.st==="ok"?'<button id="rqpdf" style="align-self:flex-end">Scarica PDF</button>':""}</div></div>`);}
+  if(!r&&(ORA[shift(p,day)]||shift(p,day)==="R"))s.insertAdjacentHTML("beforeend",`<div class="req" style="border-top:1px solid var(--line);padding-top:10px"><strong>${shift(p,day)==="R"?"Presenza in questo giorno (festivo/riposo)":"Orario diverso in questo giorno"}</strong><div class="row"><label>Dalle<input type="time" id="ch1"></label><label>Alle<input type="time" id="ch2"></label><label style="flex:1;min-width:160px">Nota (facoltativa)<input id="chn" maxlength="60"></label><button id="chok" style="align-self:flex-end">Salva orario</button></div></div>`);
   s.hidden=false;$("xs").onclick=closeSheet;
+  if($("chok"))$("chok").onclick=()=>{const a=tmin($("ch1").value),b=tmin($("ch2").value);if(a==null||b==null||b<=a)return toast("Controlla l'orario: «Alle» deve essere dopo «Dalle»");
+   const note=["orario "+hh(a)+"–"+hh(b),$("chn").value.trim().slice(0,60)].filter(Boolean).join(" · ");
+   S.reqs.push({id:Date.now(),pid:p.id,days:[day],h:0,tipo:"CH",st:"ok",note,appr:todayIso,...(me&&person(me)?{apprBy:person(me).name}:{})});logIt(p.id,`${shift(p,day)==="R"?"presenza":"cambio orario"} ${fmt(day)}`);save();closeSheet();toast("Orario salvato");GPATCH={pid:p.id,days:[day]};render()};
   if(r){const lg=t=>logIt(p.id,`${r.tipo==="F"?"ferie/permesso":TIPI[r.tipo].toLowerCase()} ${t}`);
    const cut=()=>{r.days=r.days.filter(x=>x!==day);if(!r.days.length)S.reqs=S.reqs.filter(x=>x!==r)};
    $("rqday").onclick=()=>confirm2($("rqday"),()=>{cut();lg(`${fmt(day)} revocata`);save();closeSheet();toast("Giorno revocato");render()});
@@ -1161,32 +1347,33 @@ function reqSheet(){
   const g=runs(person(me),sel);
   s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>${sel.length} giorni · ${g.length===1?"1 periodo":g.length+" periodi"}</strong><button id="xs">Annulla</button></div>
   <span class="muted">${g.map(x=>fmt(x[0])+(x.length>1?" – "+fmt(x[x.length-1]):"")).join(" · ")}</span>
+  ${sel.length===1?noteBlock(person(me),sel[0]):""}
   ${(()=>{const c=conflicts(me,sel);return c.length?`<div class="warn">⚠ In questi giorni qualcuno ha già ferie approvate — ${c.join(" · ")}</div>`:""})()}
   ${(()=>{const ok=okTipi(person(me),sel);return ok.length?"":`<div class="warn">${sel.some(d=>festDay(person(me),d))&&sel.some(d=>!festDay(person(me),d))?"Hai scelto sia festivi sia giorni di lavoro: invia due richieste separate.":"Nessuna voce disponibile per questi giorni."}</div>`})()}
   <div class="row"><label>Tipo<select id="tipo">${(()=>{const ok=okTipi(person(me),sel);if(!ok.some(t=>t.k===tipo)&&ok.length)tipo=ok[0].k;return opt(tipo,Object.fromEntries(ok.map(t=>[t.k,t.name])))})()}</select></label>
-  <label id="hrsl"${FULL.includes(tipo)?" hidden":""}>Ore al giorno<select id="hrs">${Array.from({length:16},(_,i)=>(i+1)/2).map(h=>`<option value="${h}"${h===hrs?" selected":""}>${String(h).replace(".",",")}</option>`).join("")}</select></label>
-  <label id="notel"${tipo==="ST"?"":" hidden"} style="flex:1;min-width:160px">Motivo<input id="note" placeholder="es. consegna urgente"></label>
+  <label id="hrsl"${FULL.includes(tipo)||ORA1.includes(tipo)||tipo==="CH"?" hidden":""}>Ore al giorno<select id="hrs">${Array.from({length:14},(_,i)=>(i+1)/2).concat([8]).map(h=>`<option value="${h}"${h===hrs?" selected":""}>${h===8?"giornata intera (8)":String(h).replace(".",",")}</option>`).join("")}</select></label>
+  ${xFields(tipo)}
   <button class="pri" id="send" style="align-self:flex-end">Invia richiesta</button></div>`;
   s.hidden=false;
-  $("xs").onclick=()=>{sel=[];closeSheet();render()};$("hrs").onchange=e=>hrs=+e.target.value;$("tipo").onchange=e=>{tipo=e.target.value;$("hrsl").hidden=FULL.includes(tipo);$("notel").hidden=tipo!=="ST"};
+  $("xs").onclick=()=>{sel=[];closeSheet();render()};$("hrs").onchange=e=>{hrs=+e.target.value;xHrs()};$("tipo").onchange=e=>{tipo=e.target.value;xTipo(tipo)};
   $("send").onclick=()=>{if(!okTipi(person(me),sel).some(t=>t.k===tipo))return toast("Voce non disponibile per i giorni scelti");sendReq()};
 }
 // Modifica di un giorno già richiesto (approvato o in attesa): la voce precedente si elimina e parte una nuova richiesta
 function modSheet(r,day){
-  const s=$("sheet"),p=person(me),ok=okTipi(p,[day]),what=r.tipo==="F"?(r.h===8?"Ferie":"Permesso "+r.h+" h"):(TIPI[r.tipo]||r.tipo)+(FULL.includes(r.tipo)?"":" "+r.h+" h");
+  const s=$("sheet"),p=person(me),ok=okTipi(p,[day]),what=r.tipo==="F"?(r.h===8?"Ferie":"Permesso "+r.h+" h"):(TIPI[r.tipo]||r.tipo)+(FULL.includes(r.tipo)||r.tipo==="CH"?"":" "+r.h+" h");
   if(!ok.some(t=>t.k===tipo)&&ok.length)tipo=ok[0].k;
   s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>Modifica · ${D(day).toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"})}</strong><button id="xs">Chiudi</button></div>
-  <span class="muted">Ora: ${what} (${r.st==="ok"?"approvata":"in attesa"}). Inviando la modifica questa voce viene eliminata e parte una nuova richiesta da approvare.</span>
+  <span class="muted">Ora: ${what}${r.note?" · "+esc(r.note):""} (${r.st==="ok"?"approvata":"in attesa"}). Inviando la modifica questa voce viene eliminata e parte una nuova richiesta da approvare.</span>
   <div class="row"><label>Nuovo tipo<select id="tipo">${opt(tipo,Object.fromEntries(ok.map(t=>[t.k,t.name])))}</select></label>
-  <label id="hrsl"${FULL.includes(tipo)?" hidden":""}>Ore<select id="hrs">${Array.from({length:16},(_,i)=>(i+1)/2).map(h=>`<option value="${h}"${h===hrs?" selected":""}>${String(h).replace(".",",")}</option>`).join("")}</select></label>
-  <label id="notel"${tipo==="ST"?"":" hidden"} style="flex:1;min-width:160px">Motivo<input id="note" placeholder="es. consegna urgente"></label>
+  <label id="hrsl"${FULL.includes(tipo)||ORA1.includes(tipo)||tipo==="CH"?" hidden":""}>Ore<select id="hrs">${Array.from({length:14},(_,i)=>(i+1)/2).concat([8]).map(h=>`<option value="${h}"${h===hrs?" selected":""}>${h===8?"giornata intera (8)":String(h).replace(".",",")}</option>`).join("")}</select></label>
+  ${xFields(tipo)}
   <button class="pri" id="send" style="align-self:flex-end">Invia modifica</button><button id="mdel" style="align-self:flex-end">Elimina questo giorno</button></div>`;
   s.hidden=false;$("xs").onclick=closeSheet;
-  $("hrs").onchange=e=>hrs=+e.target.value;$("tipo").onchange=e=>{tipo=e.target.value;$("hrsl").hidden=FULL.includes(tipo);$("notel").hidden=tipo!=="ST"};
+  $("hrs").onchange=e=>{hrs=+e.target.value;xHrs()};$("tipo").onchange=e=>{tipo=e.target.value;xTipo(tipo)};
   const cut=()=>{r.days=r.days.filter(x=>x!==day);if(!r.days.length)S.reqs=S.reqs.filter(x=>x!==r)};
   $("mdel").onclick=()=>confirm2($("mdel"),()=>{cut();logIt(me,`${what.toLowerCase()} ${fmt(day)} eliminata dalla persona`);save();closeSheet();toast("Giorno eliminato");render()});
   $("send").onclick=()=>{if(!ok.some(t=>t.k===tipo))return toast("Nessuna voce disponibile per questo giorno");
-    const nh=FULL.includes(tipo)?8:hrs;if(tipo===r.tipo&&nh===r.h&&tipo!=="ST")return toast("È uguale alla voce attuale");
+    const xr=xRead(tipo,p,day);if(xr.err)return toast(xr.err);const nh=xr.h;if(tipo===r.tipo&&nh===r.h&&tipo!=="ST"&&(xr.note||"")===(r.note||""))return toast("È uguale alla voce attuale");
     cut();logIt(me,`${what.toLowerCase()} ${fmt(day)} modificata → ${(TIPI[tipo]||tipo).toLowerCase()}${FULL.includes(tipo)?"":" "+nh+" h"} (da approvare)`);
     sel=[day];sendReq();toast("Modifica inviata: nuova richiesta da approvare")};
 }
@@ -1225,7 +1412,8 @@ function cellOf(p,day){
   const hk=p.id+"|"+day,ho=S.ov[hk]||hOf(hk),isRC=s==="R"&&!S.fest.includes(day)&&(ho==="RC"||(!ho&&rcDay(p,day)));
   let cls="c "+(isRC?"RC":s),txt=isRC?"RC":s==="R"?"·":(TXT[s]||s);
   if(r&&!["MA","RC"].includes(s)){
-    if(r.tipo==="L"){cls="c L";txt=r.h===8?"104":r.h+"h"}
+    if(r.tipo==="CH"){if(s==="R"){cls="c G";txt="✓*"}else txt=(TXT[s]||s)+"*"}
+    else if(r.tipo==="L"){cls="c L";txt=r.h===8?"104":r.h+"h"}
     else if(FULL.includes(r.tipo)){cls="c "+r.tipo;txt=r.tipo}
     else if(r.tipo!=="F"&&r.tipo!=="A"){cls+=" X";txt=r.tipo==="ST"?"+"+r.h:r.tipo+r.h}
     else if(r.h===8){if(r.tipo==="A"){cls="c AS";txt="X"}else{if(r.st==="ok")cls="c F";txt="F"}}
@@ -1233,6 +1421,7 @@ function cellOf(p,day){
     if(r.st==="wait")cls+=" Q";
   }
   if(S.ov[p.id+"|"+day])cls+=" ov";
+  if((r&&r.note)||(!r&&giroNote(p,day)))cls+=" nt";
   return{cls,txt,s,r};
 }
 
@@ -1270,7 +1459,7 @@ function expDays(){let a,b;if(EX.per==="mese"){const[y,m]=EX.mon.split("-").map(
 function expPeople(){const ids=+EX.rep?[+EX.rep]:expReps().map(r=>r.id);return S.people.filter(p=>inGrid(p)&&ids.includes(p.rep)).sort((a,b)=>ids.indexOf(a.rep)-ids.indexOf(b.rep)||a.name.localeCompare(b.name))}
 const ASSK=["MA","L","F","SW","DS","CO","TR","CM","AS"];
 function assRows(P,days){const out=[];for(const p of P)for(const d of days){const c=cellOf(p,d),r=c.r;
- if(r)out.push([p.name,repName(p.rep),d,r.tipo==="F"?(r.h===8?"Ferie":"Permesso"):TIPI[r.tipo],FULL.includes(r.tipo)?"":r.h,r.st==="ok"?"Approvata":"In attesa"]);
+ if(r)out.push([p.name,repName(p.rep),d,r.tipo==="F"?(r.h===8?"Ferie":"Permesso"):TIPI[r.tipo],FULL.includes(r.tipo)||r.tipo==="CH"?"":r.h,r.st==="ok"?"Approvata":"In attesa"]);
  else if(ASSK.includes(c.s))out.push([p.name,repName(p.rep),d,LAB[c.s],c.s==="MA"?"":8,"Inserita a mano"])}return out}
 const dIt=d=>D(d).toLocaleDateString("it-IT",{weekday:"short",day:"2-digit",month:"2-digit",year:"numeric"});
 const PCOL={M:[207,226,251],P:[251,224,176],N:[217,208,247],G:[201,234,214],SV:[205,238,233],CO:[255,240,194],TR:[230,233,239],BD:[255,236,179],CM:[251,227,239],F:[36,82,158],MA:[253,228,225],RC:[227,231,226],L:[223,241,243],SW:[232,240,214],DS:[251,227,239]};
@@ -1327,7 +1516,50 @@ async function checkUpdate(){if(!/^https?:$/.test(location.protocol))return;try{
 checkUpdate();setInterval(checkUpdate,15*60*1000);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkUpdate()});
 let SCRT=true;
 function scrollToday(){const th=$("tdh"),sc=$("grid")&&$("grid").parentElement;if(!th||!sc||tab!=="persone")return false;const nm=$("grid").querySelector("th.name");sc.scrollLeft=Math.max(0,th.offsetLeft-(nm?nm.offsetWidth:0)-4);return true}
-let GPATCH=null,gRef=null,gChk=null; // gRef: data scelta per la vista del giro per persona
+let MSEL=new Set(),MON=false; // selezione multipla responsabile: "pid|giorno"
+const mCan=()=>!ro&&(!me||S.people.some(q=>q.id!==me&&isAppr(q.id)));
+function mBar(){const b=$("mbar");if(!b)return;b.hidden=!mCan();if(b.hidden){MON=false;MSEL.clear();return}
+ const ps=new Set([...MSEL].map(k=>k.split("|")[0]));$("mtog").classList.toggle("on",MON);
+ $("minfo").textContent=MON?(MSEL.size?MSEL.size+" giorni · "+ps.size+(ps.size===1?" persona":" persone"):"Tocca le caselle (anche di persone diverse), poi «Assegna causale»"):"";
+ $("mgo").hidden=$("mclr").hidden=!MON||!MSEL.size}
+function mPaint(){$("grid").querySelectorAll("td.msel").forEach(x=>x.classList.remove("msel"));if(!MON)return;MSEL.forEach(k=>{const[p,d]=k.split("|");const td=$("grid").querySelector(`td[data-p="${p}"][data-d="${d}"]`);if(td)td.classList.add("msel")})}
+function mSheet(){
+  const s=$("sheet"),keys=[...MSEL].sort(),by={};keys.forEach(k=>{const[p,d]=k.split("|");(by[p]=by[p]||[]).push(d)});
+  const P=Object.keys(by).map(Number).map(person).filter(Boolean),allD=keys.map(k=>k.split("|")[1]);
+  const ok=S.tipi.length?okTipi(P[0],[...new Set(by[P[0].id])]).filter(t=>P.every(p=>okTipi(p,by[p.id]).some(x=>x.k===t.k))):[];
+  if(!ok.some(t=>t.k===tipo)&&ok.length)tipo=ok[0].k;
+  const busy=keys.filter(k=>{const[p,d]=k.split("|");return reqOf(+p,d)});
+  s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>Causale unica · ${keys.length} giorni · ${P.length} ${P.length===1?"persona":"persone"}</strong><button id="xs">Chiudi</button></div>
+  <span class="muted">${P.map(p=>esc(p.name)+": "+runs(p,by[p.id]).map(x=>fmt(x[0])+(x.length>1?"–"+fmt(x[x.length-1]):"")).join(", ")).join(" · ")}</span>
+  <div class="row opts">${["M","P","MSV","PSV","N","G","SV",...CUS(),"CO","TR","CM","BD","R","RC","F","MA","L","SW","DS"].map(k=>`<button class="${k}" data-mk="${k}" title="${LAB[k]}">${TXT[k]||k}</button>`).join("")}<button data-mk="">Ripristina giro</button></div>
+  <div style="border-top:1px solid var(--line);padding-top:8px"><strong>Oppure una causale (richiesta già approvata)</strong></div>
+  ${busy.length?`<div class="warn">⚠ ${busy.length} ${busy.length===1?"giorno ha":"giorni hanno"} già una richiesta: ${busy.length===1?"verrà sostituito":"verranno sostituiti"} dalla nuova causale.</div>`:""}
+  ${ok.length?"":`<div class="warn">Nessuna causale valida per tutti i giorni scelti (es. festivi e giorni di lavoro insieme): dividi la selezione.</div>`}
+  <div class="row"><label>Causale<select id="tipo">${opt(tipo,Object.fromEntries(ok.map(t=>[t.k,t.name])))}</select></label>
+  <label id="hrsl"${FULL.includes(tipo)||ORA1.includes(tipo)||tipo==="CH"?" hidden":""}>Ore al giorno<select id="hrs">${Array.from({length:14},(_,i)=>(i+1)/2).concat([8]).map(h=>`<option value="${h}"${h===hrs?" selected":""}>${h===8?"giornata intera (8)":String(h).replace(".",",")}</option>`).join("")}</select></label>
+  ${xFields(tipo)}
+  <button class="pri" id="mok" style="align-self:flex-end">Salva come approvate</button></div>`;
+  s.hidden=false;$("xs").onclick=closeSheet;$("hrs").onchange=e=>{hrs=+e.target.value;xHrs()};$("tipo").onchange=e=>{tipo=e.target.value;xTipo(tipo)};
+  s.querySelectorAll("[data-mk]").forEach(b=>b.onclick=()=>{const v=b.dataset.mk;
+    for(const p of P){for(const d of by[p.id]){const k=p.id+"|"+d;if(v)S.ov[k]=v;else delete S.ov[k]}
+      logIt(p.id,`turno → ${v?LAB[v]:"come da giro"}: ${runs(p,by[p.id]).map(x=>fmt(x[0])+(x.length>1?"–"+fmt(x[x.length-1]):"")).join(", ")}`)}
+    save();MSEL.clear();closeSheet();toast((v?LAB[v]+" impostato":"Ripristinato dal giro")+` · ${keys.length} giorni`);render()});
+  $("mok").onclick=()=>{if(!ok.some(t=>t.k===tipo))return toast("Causale non disponibile per i giorni scelti");
+    for(const p of P)for(const d of by[p.id]){const xr=xRead(tipo,p,d);if(xr.err)return toast(p.name+" "+fmt(d)+": "+xr.err)}
+    const who=me&&person(me)?{apprBy:person(me).name}:{};let n=0,id=Date.now();
+    for(const p of P){
+      // togli i giorni dalle richieste esistenti
+      for(const d of by[p.id]){const r=reqOf(p.id,d);if(r){r.days=r.days.filter(x=>x!==d);if(!r.days.length)S.reqs=S.reqs.filter(x=>x!==r)}}
+      // raggruppa per periodo e per ore/nota uguali (EA/UA possono variare per turno)
+      const grp={};for(const d of by[p.id]){const xr=xRead(tipo,p,d),k=xr.h+"|"+xr.note;(grp[k]=grp[k]||{h:xr.h,note:xr.note,days:[]}).days.push(d)}
+      for(const g of Object.values(grp))for(const ds of runs(p,g.days)){S.reqs.push({id:id++,pid:p.id,days:ds,h:g.h,tipo,st:"ok",note:g.note,appr:todayIso,...who});n++}
+      logIt(p.id,`${tipo==="F"?"ferie/permesso":(TIPI[tipo]||tipo).toLowerCase()} inserita dal responsabile: ${runs(p,by[p.id]).map(x=>fmt(x[0])+(x.length>1?"–"+fmt(x[x.length-1]):"")).join(", ")}`)}
+    save();MSEL.clear();closeSheet();toast(`Salvato: ${keys.length} giorni per ${P.length} ${P.length===1?"persona":"persone"}`);render()};
+}
+$("mtog").onclick=()=>{MON=!MON;if(!MON)MSEL.clear();closeSheet();mBar();mPaint()};
+$("mclr").onclick=()=>{MSEL.clear();closeSheet();mBar();mPaint()};
+$("mgo").onclick=()=>{if(MSEL.size)mSheet()};
+let GPATCH=null,gRef=null,gChk=null;const GDO=new Set(); // gRef: data scelta per la vista del giro per persona
 // Mese sempre visibile nella colonna Persona: quello del primo giorno visibile a sinistra
 function gMon(){const g=$("grid"),el=$("gmon");if(!g||!el)return;const sc=g.parentElement,nm=g.querySelector("th.name"),x=sc.scrollLeft+(nm?nm.offsetWidth:0)+2;
  let d=null;for(const th of g.querySelectorAll("th[data-hd]")){d=th.dataset.hd;if(th.offsetLeft+th.offsetWidth>x)break}
@@ -1335,7 +1567,7 @@ function gMon(){const g=$("grid"),el=$("gmon");if(!g||!el)return;const sc=g.pare
 const gms=day=>day.endsWith("-01")?" ms":"";
 function gcell(p,day){const c=cellOf(p,day),mine=p.id===me;
   let cls=c.cls+gms(day)+(c.s==="R"&&isWe(day)?" we":"");if(sel.includes(day)&&mine)cls+=" sel";
-  cls+=ro?"":me?(mine?(c.r||(!["R","RC","MA"].includes(c.s))||(c.s==="R"&&!/\bRC\b/.test(c.cls)&&hasFestTipo(p))?" click":""):isAppr(p.id)?" click":" lock"):" click";return [cls,c.txt]}
+  cls+=ro?"":me?(mine?(c.r||(!["R","RC","MA"].includes(c.s))||(c.s==="R"&&!/\bRC\b/.test(c.cls))?" click":""):isAppr(p.id)?" click":" lock"):" click";return [cls,c.txt]}
 const gtot=(grp,k,day)=>grp.filter(p=>{const x=shift(p,day);return (x===k||(k==="SV"&&(x==="MSV"||x==="PSV")))&&!absent(p,day)}).length;
 // Aggiorna solo le celle toccate (persona, giorni vicini) e i totali del suo reparto, senza ridisegnare tutta la griglia
 function gridPatch({pid,days}){const p=person(pid),g=$("grid");if(!p||!g)return;
@@ -1357,9 +1589,9 @@ function migMSV(){if(S.migMSV)return false;const p=S.people.find(x=>/gianotti/i.
  logIt(p.id,"regola: ogni lunedì Mattina a Settimo Vittone (MSV) invece di Mattina");return true}
 function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TFD.live)&&migMSV()){save();clrPC()}if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TFD.live)&&!S.g2027&&mig2027()){save();toast("Giro Manutenzione esteso al 2027 in continuità con novembre e dicembre")}syncTipi();if(!oreOk()&&tab==="ore")tab="persone";if(!annoOk()&&tab==="mese")tab="persone";if(SCRT&&LOGGED)setTimeout(()=>{if(SCRT&&scrollToday())SCRT=false},0);{const ys=arcYearsNeeded(),b=$("arcban");if(b){const ay=(tab==="ore"?oy:cur.y);b.hidden=!isArc(ay);b.textContent=isArc(ay)?(ARC[ay]?"📦 Anno "+ay+" archiviato":"📦 Anno "+ay+" archiviato · caricamento…"):""}ys.forEach(y=>{if(!ARC[y])ensureYear(y)})}
   const{y,m}=cur,n=new Date(y,m+1,0).getDate();
-  $("tabimp").hidden=$("tabturni").hidden=!canSet();document.querySelector('.tabs button[data-t="ore"]').hidden=!oreOk();document.querySelector('.tabs button[data-t="mese"]').hidden=!annoOk();$("repl").hidden=!!me;$("expb").hidden=!canExp();
+  $("tabimp").hidden=!canImp();$("tabturni").hidden=!canSet();document.querySelector('.tabs button[data-t="ore"]').hidden=!oreOk();document.querySelector('.tabs button[data-t="mese"]').hidden=!annoOk();$("repl").hidden=!!me;$("expb").hidden=!canExp();
   document.querySelectorAll(".tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tab));
-  ["persone","mese","ore","imp","turni"].forEach(t=>$("v-"+t).hidden=t!==tab);
+  ["persone","mese","ore","imp","turni","hr"].forEach(t=>$("v-"+t).hidden=t!==tab);$("tabhr").hidden=!hrTab();
   $("mlabel").textContent=new Date(y,m,1).toLocaleDateString("it-IT",{month:"long",year:"numeric"});
   $("gtitle").textContent=me?`${lvName(person(me))}${inGrid(person(me))?" · tocca i giorni sulla tua riga per chiedere ferie o permessi":" · senza piano turni"}${approvers(person(me)).length?"":""}${S.people.some(q=>q.id!==me&&isAppr(q.id))?"; tocca la riga di chi gestisci per cambiargli il turno":""}`:ro?"Sola lettura: puoi vedere tutto ma non modificare":"Tocca le celle per la modifica manuale";
 
@@ -1394,19 +1626,20 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
       }
       h+="</tr>";
     }
-    (rp.tot!==false?["M","P","G","SV","N"]:[]).forEach((k,i)=>{
+    (rp.tot!==false?["M","P","G","SV","N"].concat(rp.chiu?["CU"]:[]):[]).forEach((k,i)=>{
       h+=`<tr class="tot${i?"":" first"}" data-r="${rp.id}" data-k="${k}"><td class="name"><span class="nf">Totale ${LAB[k]}</span><span class="ns">Tot. ${k}</span></td>`;
       for(const day of days){const c=gtot(grpA,k,day);h+=`<td class="${c?k:""}${ms(day)}">${c||""}</td>`}
       h+="</tr>";
     });
     }
-    const sc=$("grid").parentElement,keep=sc.scrollLeft;$("grid").innerHTML=h;sc.scrollLeft=keep;sc.onscroll=gMon;gMon();
+    const sc=$("grid").parentElement,keep=sc.scrollLeft;$("grid").innerHTML=h;sc.scrollLeft=keep;sc.onscroll=gMon;gMon();mBar();mPaint();
     $("grid").querySelectorAll("[data-gx]").forEach(bt=>bt.onclick=e=>{e.stopPropagation();const k=bt.dataset.gx,f=$("grid").querySelector("th[data-hd]"),d0=f&&f.dataset.hd;
      if(gMons().length>=GMAX)return;GX[k]++;render();
      if(k==="b"&&d0){const th=$("grid").querySelector(`th[data-hd="${d0}"]`),nm=$("grid").querySelector("th.name");if(th)sc.scrollLeft=Math.max(0,th.offsetLeft-(nm?nm.offsetWidth:0)-4)}})}
-    $("grid").onmouseover=ev=>{const td=ev.target.closest("td[data-d]");if(!td||td.title)return;const p=person(+td.dataset.p);if(p)td.title=`${p.name} · ${fmt(td.dataset.d)} · ${LAB[shift(p,td.dataset.d)]||""}`};
-    $("grid").onclick=ev=>{const td=ev.target.closest("td.click");if(!td)return;
+    $("grid").onmouseover=ev=>{const td=ev.target.closest("td[data-d]");if(!td||td.title)return;const p=person(+td.dataset.p);if(p){const r=reqOf(p.id,td.dataset.d),w=r?(r.tipo==="F"?(r.h===8?"Ferie":"Permesso "+r.h+" h"):(TIPI[r.tipo]||r.tipo)):"";td.title=`${p.name} · ${fmt(td.dataset.d)} · ${LAB[shift(p,td.dataset.d)]||""}${w?" · "+w+(r.st==="wait"?" (in attesa)":""):""}${r&&r.note?"\n"+r.note:""}${!r&&giroNote(p,td.dataset.d)?"\nOrario: "+giroNote(p,td.dataset.d):""}`}};
+    $("grid").onclick=ev=>{{const tn=ev.target.closest("td.nt");if(tn&&!tn.classList.contains("click")){const p=person(+tn.dataset.p),r=p&&reqOf(p.id,tn.dataset.d);if(r&&r.note)toast((TIPI[r.tipo]||"Nota")+": "+r.note);else if(p&&giroNote(p,tn.dataset.d))toast("Orario: "+giroNote(p,tn.dataset.d));return}}const td=ev.target.closest("td.click");if(!td)return;
       const p=person(+td.dataset.p),day=td.dataset.d;
+      if(MON&&p.id!==me){const k=p.id+"|"+day;if(MSEL.has(k))MSEL.delete(k);else MSEL.add(k);td.classList.toggle("msel",MSEL.has(k));mBar();if(!$("sheet").hidden&&$("mok"))mSheet();return}
       if(me&&p.id===me){const r0=reqOf(me,day);if(r0){sel=[];$("grid").querySelectorAll("td.sel").forEach(x=>x.classList.remove("sel"));return modSheet(r0,day)}sel=sel.includes(day)?sel.filter(x=>x!==day):[...sel,day];td.classList.toggle("sel",sel.includes(day));reqSheet()}else editCell(p,day);
     };
     const vids=V.map(p=>p.id),list=(me?S.reqs.filter(r=>r.pid===me||isAppr(r.pid)):S.reqs.filter(r=>vids.includes(r.pid))).filter(r=>r.st==="wait"),ord={wait:0,ok:1,no:2};
@@ -1418,7 +1651,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
       const pdf=r.tipo==="ST"&&r.st==="ok"?A("pdf","Scarica PDF"):"";
       const btn=ro?(pdf?`<div class="row">${pdf}</div>`:""):me&&r.pid===me?`<div class="row">${pdf}${A("del","Ritira richiesta")}</div>`:`<div class="row">${r.st!=="ok"?A("ok","Approva",1):""}${r.st!=="no"?A("no",r.st==="ok"?"Revoca":"Rifiuta"):""}${r.st!=="wait"?A("wait","Rimetti in attesa"):""}${pdf}${A("del","Elimina")}</div>`;
       const what=r.tipo==="F"?(r.h===8?"ferie":"permesso"):TIPI[r.tipo].toLowerCase()+(r.note?" · "+r.note:"");
-      return `<div class="req"><div class="row" style="justify-content:space-between"><strong>${p.id===me?"Tu":p.name}${p.id===me?"":` <span class="muted">${repName(p.rep)}</span>`}</strong>${lab}</div><div class="muted">${fmt(d[0])}${d.length>1?" – "+fmt(d[d.length-1]):""} · ${d.length} gg${FULL.includes(r.tipo)?"":" × "+r.h+"h"} · ${what}</div>${(()=>{if(r.st==="no")return "";const c=conflicts(r.pid,d);return c.length?`<div class="warn">⚠ Sovrapposizione con ferie approvate — ${c.join(" · ")}</div>`:""})()}${btn}</div>`
+      return `<div class="req"><div class="row" style="justify-content:space-between"><strong>${p.id===me?"Tu":p.name}${p.id===me?"":` <span class="muted">${repName(p.rep)}</span>`}</strong>${lab}</div><div class="muted">${fmt(d[0])}${d.length>1?" – "+fmt(d[d.length-1]):""} · ${d.length} gg${FULL.includes(r.tipo)||r.tipo==="CH"?"":" × "+r.h+"h"} · ${what}</div>${(()=>{if(r.st==="no")return "";const c=conflicts(r.pid,d);return c.length?`<div class="warn">⚠ Sovrapposizione con ferie approvate — ${c.join(" · ")}</div>`:""})()}${btn}</div>`
     }).join(""):'<p class="muted">Nessuna richiesta in attesa. Quelle approvate restano sulla griglia: per revocarle o modificarle tocca la cella del giorno.</p>';
     $("reqs").querySelectorAll("button[data-a]").forEach(b=>b.onclick=()=>{const r=S.reqs.find(x=>x.id==b.dataset.r),a=b.dataset.a;
       if(a==="pdf")return makePdf(r);
@@ -1466,16 +1699,38 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("year").innerHTML=out;
   }
 
+  if(tab==="hr"){const Y=oy,P=hrP(),full=hrOk(),mine=hrMine();$("hylab").textContent=Y;
+    $("hyprev").onclick=()=>{if(oy<=APP0Y)return;oy--;render()};$("hynext").onclick=()=>{oy++;render()};
+    $("hrtit").textContent=full?"Piani ferie":"Piano ferie dei miei enti";
+    $("hrinfo").textContent=`Ore da pianificare: ${P.pctMat}% delle ferie maturate nell'anno + ${P.pctArr}% del residuo anni precedenti`+(P.minGg?` · almeno ${P.minGg} gg lavorativi consecutivi tra ${fmt(Y+"-"+P.gDal)} e ${fmt(Y+"-"+P.gAl)}`:"")+(P.scad?` · conferma entro il ${fmt(Y+"-"+P.scad)}`:"")+".";
+    const reps=S.reparti.filter(r=>!isAutoRep(r)&&pfPeople(r.id).length&&(full||mine.includes(r.id)));
+    $("hrt").innerHTML=`<tr><th class="name">Ente</th>${full?'<th class="name">Responsabile</th>':""}<th class="name">Piano confermato</th><th class="name">Rispetto del piano</th></tr>`+(reps.length?reps.map(r=>{const c=pfOf(r.id,Y),d=pfDiff(r.id,Y),rs=pfResp(r.id).map(x=>x.name).join(", ")||"–",can=pfCanConf(r.id),late=pfLate(r.id,Y);
+      let conf;
+      if(c)conf=`<span class="hrok">✓</span> <span class="muted">${fmt(c.at)} · ${c.by}</span>${P.scad&&c.at>Y+"-"+P.scad?` <span class="hrlate">confermato in ritardo</span>`:""}${can?` <button class="ghost" data-pfr="${r.id}">Annulla</button>`:""}`;
+      else conf=`<span class="hrno">✕</span> Piano non confermato`+(can?` <button data-pfc="${r.id}" style="margin-left:8px">Conferma piano ferie ${Y}</button>`:"");
+      const ris=!c?'<span class="muted">–</span>':d.length?`<div class="hrbad"><strong>Piano non rispettato</strong>${full&&rs!=="–"?" · responsabile: "+rs:""}<ul>${d.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:'<span class="hrgood">Piano rispettato</span>';
+      return `<tr><td class="name">${r.name}</td>${full?`<td class="name" style="font-weight:400">${rs}</td>`:""}<td class="name" style="font-weight:400;white-space:normal">${conf}</td><td class="name" style="font-weight:400;white-space:normal">${ris}</td></tr>`}).join(""):`<tr><td colspan="4" class="muted">Nessun ente con persone.</td></tr>`);
+    $("hrt").querySelectorAll("[data-pfc]").forEach(b=>b.onclick=()=>pfConfirm(+b.dataset.pfc,Y));
+    $("hrt").querySelectorAll("[data-pfr]").forEach(b=>b.onclick=()=>confirm2(b,()=>{delete S.pf[pfK(+b.dataset.pfr,Y)];save();toast("Conferma annullata");render()}));
+    $("hrpd").hidden=!full;
+    if(full){const n=(k,l,u,x)=>`<label>${l}<input type="number" min="0" ${x||""} data-hp="${k}" value="${P[k]}"> ${u}</label>`,md=v=>{const[m,d]=v.split("-");return d+"/"+m},dt=(k,l)=>`<label>${l}<input type="text" data-hd="${k}" value="${P[k]?md(P[k]):""}" size="5" placeholder="gg/mm"></label>`;
+    $("hrp").innerHTML=`<p class="muted" style="margin-top:-6px">Il responsabile può confermare il piano del proprio ente solo se questi parametri sono rispettati. Ore pianificate = ferie e permessi approvati + in approvazione. 0 = controllo spento. Le ferie consecutive si contano nel periodo indicato (di serie tutto l'anno).</p>
+     <div class="row" style="gap:14px;flex-wrap:wrap">${n("pctMat","Da pianificare","% delle ferie maturate nell'anno",'max="100"')}${n("pctArr","+","% del residuo anni precedenti",'max="100"')}</div>
+     <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:8px">${n("minGg","Ferie consecutive minime","giorni lavorativi")}${dt("gDal","dal")}${dt("gAl","al")}</div>
+     <div class="row" style="gap:14px;flex-wrap:wrap;margin-top:8px">${dt("scad","Conferma del piano entro il")}${n("toll","Scostamento ammesso dopo la conferma","ore a persona",'step="0.5"')}</div>`;
+    $("hrp").querySelectorAll("[data-hp]").forEach(i=>i.onchange=()=>{S.hrp=Object.assign(hrP(),{[i.dataset.hp]:+i.value||0});delete S.hrp.minPct;delete S.hrp.maxAss;save();toast("Parametro salvato");render()});
+    $("hrp").querySelectorAll("[data-hd]").forEach(i=>i.onchange=()=>{const v=i.value.trim();if(!v&&i.dataset.hd==="scad"){S.hrp=Object.assign(hrP(),{scad:""});save();return render()}const m=/^(\d{1,2})\/(\d{1,2})$/.exec(v);if(!m)return toast("Scrivi la data come gg/mm");S.hrp=Object.assign(hrP(),{[i.dataset.hd]:m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0")});save();toast("Parametro salvato");render()})}
+  }
   if(tab==="ore"){
     const Y=oy;$("ylab").textContent=Y;
     $("yprev").onclick=()=>{if(oy<=APP0Y)return toast("L'app parte da ottobre "+APP0Y);oy--;render()};$("ynext").onclick=()=>{oy++;render()};
     if(oreOwn()){const p=person(me),t=totals(p,Y),f=v=>v?(+v.toFixed(2)).toLocaleString("it-IT"):"–",K=["fer","pend","mal","l104","ea","st","sw","ds","co","tr","cm"];
       $("otitle").textContent="Le mie ore";$("orereps").innerHTML="";
-      $("ore").innerHTML=`<tr><th class="name">Persona</th><th>Ferie e permessi (h)</th><th>In approvazione (h)</th><th>Malattia (gg)</th><th>104 (h)</th><th>Ingr./usc. anticipati (h)</th><th>Straordinari (h)</th><th>Smart working (gg)</th><th>Donazioni (gg)</th><th>Corsi (gg)</th><th>Trasferte (gg)</th><th>Congedo matr. (gg)</th><th>Monte ferie (h)</th><th>Residuo (h)</th></tr><tr><td class="name">${p.name}</td>${K.map(k=>`<td>${f(t[k])}</td>`).join("")}${(()=>{const mo=(p.monte||{})[Y],res=mo==null||t.ag?null:mo-t.fer;return `<td>${mo??"–"}</td><td class="${res<0?"neg":""}">${res==null?"–":res.toLocaleString("it-IT")}</td>`})()}</tr>`;
-      $("onote").textContent="Ferie e permessi approvati nell'anno, quelli ancora da approvare, giorni di malattia, ore di 104 e le altre voci. Residuo = monte ferie dell'anno meno ferie e permessi approvati. Le ferie su sabato, domenica e festivi non sono conteggiate.";
+      $("ore").innerHTML=`<tr><th class="name">Persona</th><th>Ferie e permessi (h)</th><th>In approvazione (h)</th><th>Malattia (gg)</th><th>104 (h)</th><th>Ingr./usc. anticipati (h)</th><th>Straordinari (h)</th><th>Smart working (gg)</th><th>Donazioni (gg)</th><th>Corsi (gg)</th><th>Trasferte (gg)</th><th>Congedo matr. (gg)</th><th>Ferie maturate anno (h)</th><th>Residuo anni prec. (h)</th><th>Residuo (h)</th></tr><tr><td class="name">${p.name}</td>${K.map(k=>`<td>${f(t[k])}</td>`).join("")}${(()=>{const mo=(p.monte||{})[Y],ar=arrOf(p,Y),res=mo==null||t.ag?null:mo+(ar||0)-t.fer;return `<td>${mo??"–"}</td><td>${ar??"–"}</td><td class="${res<0?"neg":""}">${res==null?"–":res.toLocaleString("it-IT")}</td>`})()}</tr>`;
+      $("onote").textContent="Ferie e permessi approvati nell'anno, quelli ancora da approvare, giorni di malattia, ore di 104 e le altre voci. Residuo = ferie maturate nell'anno + residuo anni precedenti − ferie e permessi approvati. Le ferie su sabato, domenica e festivi non sono conteggiate.";
     }else{
     $("otitle").textContent="Ore dell'anno per reparto";
-    const all=(me||ro?vis().filter(q=>oreAll()||canReadM(q)):S.people.filter(inGrid)),rps=repsOf(all);
+    const all=(me||ro?vis().filter(oreCan):S.people.filter(inGrid)),rps=repsOf(all);
     let OR=null;try{OR=JSON.parse(localStorage.getItem("tf-orereps")||"null")}catch(e){}
     const selR=rps.filter(r=>!OR||OR.includes(r.id)).map(r=>r.id);
     $("orereps").innerHTML=rps.map(r=>`<label class="chk"><input type="checkbox" data-orr="${r.id}"${selR.includes(r.id)?" checked":""}> ${r.name}</label>`).join("")+(rps.length>1?`<button class="ghost" id="orall">Tutti</button><button class="ghost" id="ornone">Nessuno</button>`:"");
@@ -1483,26 +1738,28 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("orereps").querySelectorAll("[data-orr]").forEach(c=>c.onchange=()=>setR([...$("orereps").querySelectorAll("[data-orr]:checked")].map(x=>+x.dataset.orr)));
     if($("orall")){$("orall").onclick=()=>setR(rps.map(r=>r.id));$("ornone").onclick=()=>setR([])}
     const f=v=>v?(+v.toFixed(2)).toLocaleString("it-IT"):"–",K=["fer","pend","mal","l104","ea","st","sw","ds","co","tr","cm"],showM=true,edM=!me&&!ro;
-    let h=`<tr><th class="name">Persona</th><th>Ferie e permessi (h)</th><th>In approvazione (h)</th><th>Malattia (gg)</th><th>104 (h)</th><th>Ingr./usc. anticipati (h)</th><th>Straordinari (h)</th><th>Smart working (gg)</th><th>Donazioni (gg)</th><th>Corsi (gg)</th><th>Trasferte (gg)</th><th>Congedo matr. (gg)</th><th>Monte ferie (h)</th><th>Residuo (h)</th></tr>`;
-    const zero=()=>Object.fromEntries([...K,"mo","res"].map(k=>[k,0])),addT=(a,t,mo,res)=>{K.forEach(k=>a[k]+=t[k]||0);if(mo!=null){a.mo+=mo;a.res+=res}};
-    const trow=(lab,a,cls)=>`<tr class="${cls}"><td class="name"><strong>${lab}</strong></td>${K.map(k=>`<td><strong>${f(a[k])}</strong></td>`).join("")}<td><strong>${f(a.mo)}</strong></td><td class="${a.res<0?"neg":""}"><strong>${a.mo?a.res.toLocaleString("it-IT"):"–"}</strong></td></tr>`;
+    let h=`<tr><th class="name">Persona</th><th>Ferie e permessi (h)</th><th>In approvazione (h)</th><th>Malattia (gg)</th><th>104 (h)</th><th>Ingr./usc. anticipati (h)</th><th>Straordinari (h)</th><th>Smart working (gg)</th><th>Donazioni (gg)</th><th>Corsi (gg)</th><th>Trasferte (gg)</th><th>Congedo matr. (gg)</th><th>Ferie maturate anno (h)</th><th>Residuo anni prec. (h)</th><th>Residuo (h)</th></tr>`;
+    const zero=()=>Object.fromEntries([...K,"mo","ar","res"].map(k=>[k,0])),addT=(a,t,mo,res,ar)=>{K.forEach(k=>a[k]+=t[k]||0);if(mo!=null){a.mo+=mo;a.ar+=ar||0;a.res+=res}};
+    const trow=(lab,a,cls)=>`<tr class="${cls}"><td class="name"><strong>${lab}</strong></td>${K.map(k=>`<td><strong>${f(a[k])}</strong></td>`).join("")}<td><strong>${f(a.mo)}</strong></td><td><strong>${f(a.ar)}</strong></td><td class="${a.res<0?"neg":""}"><strong>${a.mo?a.res.toLocaleString("it-IT"):"–"}</strong></td></tr>`;
     const G=zero();let nR=0;
     for(const r of rps.filter(r=>selR.includes(r.id))){const T=zero();nR++;
-      h+=`<tr class="rep"><td colspan="14"><span class="repn">${r.name}</span></td></tr>`;
+      h+=`<tr class="rep"><td colspan="15"><span class="repn">${r.name}</span></td></tr>`;
       for(const p of sortP(all.filter(p=>(S.reparti.some(x=>x.id===p.rep)?p.rep:-1)===r.id))){
-        const t=totals(p,Y),mo=(p.monte||{})[Y],res=mo==null||t.ag?null:mo-t.fer;addT(T,t,mo,res);addT(G,t,mo,res);
-        h+=`<tr><td class="name">${p.name}</td>${K.map(k=>`<td>${f(t[k])}</td>`).join("")}<td>${edM?`<input type="number" min="0" step="1" id="mo${p.id}" data-mo="${p.id}" value="${mo??""}" placeholder="ore" aria-label="Monte ferie ${p.name}">`:(mo??"–")}</td><td class="${res<0?"neg":""}">${res==null?"–":res.toLocaleString("it-IT")}</td></tr>`}
+        const t=totals(p,Y),mo=(p.monte||{})[Y],ar=arrOf(p,Y),res=mo==null||t.ag?null:mo+(ar||0)-t.fer;addT(T,t,mo,res,ar);addT(G,t,mo,res,ar);
+        h+=`<tr><td class="name">${p.name}</td>${K.map(k=>`<td>${f(t[k])}</td>`).join("")}<td>${edM||edMp(p)?`<input type="number" min="0" step="1" id="mo${p.id}" data-mo="${p.id}" value="${mo??""}" placeholder="ore" aria-label="Ferie maturate ${p.name}">`:(mo??"–")}</td><td>${edM||edMp(p)?`<input type="number" min="0" step="1" id="ar${p.id}" data-ar="${p.id}" value="${ar??""}" placeholder="ore" aria-label="Residuo anni precedenti ${p.name}">`:(ar??"–")}</td><td class="${res<0?"neg":""}">${res==null?"–":res.toLocaleString("it-IT")}</td></tr>`}
       h+=trow("Totale "+r.name,T,"otot")}
     if(nR>1)h+=trow("Totale reparti selezionati",G,"otot ogt");
-    if(!nR)h+=`<tr><td colspan="14" class="muted">Scegli almeno un reparto.</td></tr>`;
+    if(!nR)h+=`<tr><td colspan="15" class="muted">Scegli almeno un reparto.</td></tr>`;
     $("ore").innerHTML=h;
-    $("ore").querySelectorAll("[data-mo]").forEach(i=>i.onchange=()=>{const p=person(+i.dataset.mo);p.monte=p.monte||{};if(i.value==="")delete p.monte[Y];else p.monte[Y]=+i.value;save();toast("Monte ferie salvato");render()});
-    $("onote").textContent="Residuo = monte ferie dell'anno meno ferie e permessi approvati. Le persone non indicate in Impostazioni → Pagina Ore vedono solo le proprie ore.";
+    $("ore").querySelectorAll("[data-mo]").forEach(i=>i.onchange=()=>{const p=person(+i.dataset.mo);p.monte=p.monte||{};if(i.value==="")delete p.monte[Y];else p.monte[Y]=+i.value;save();toast("Ferie maturate salvate");render()});
+    $("ore").querySelectorAll("[data-ar]").forEach(i=>i.onchange=()=>{const p=person(+i.dataset.ar);p.arr=p.arr||{};if(i.value==="")delete p.arr[Y];else p.arr[Y]=+i.value;save();toast("Residuo anni precedenti salvato");render()});
+    $("onote").textContent="Residuo = ferie maturate nell'anno + residuo anni precedenti − ferie e permessi approvati. Maturate e residuo anni precedenti li inserisce il responsabile delle persone del proprio ente. Le persone non indicate in Impostazioni → Pagina Ore vedono solo le proprie ore.";
     }
   }
 
   if(tab==="imp"||tab==="turni"){
-    document.querySelectorAll(".adm").forEach(e=>e.hidden=(!!me||!!ro)&&!(e.classList.contains("pfest")&&planR()));$("impnote").hidden=!(me||ro);$("impnote").textContent=(me||ro)?(planR()?"Pianificatore · ":"")+"Puoi modificare giro, turno default, regole e persone solo di: "+RP().map(r=>r.name).join(", ")+".":"";
+    document.querySelectorAll(".adm").forEach(e=>e.hidden=(!!me||!!ro)&&!(e.classList.contains("pfest")&&feFlag()));if(festOnly())document.querySelectorAll("#v-imp > details:not(#fdfest)").forEach(e=>e.hidden=true);$("impnote").hidden=!(me||ro);$("impnote").textContent=(me||ro)?(festOnly()?"Puoi modificare solo i giorni festivi.":(planR()?"Pianificatore · ":"")+"Puoi modificare giro, turno default, regole e persone solo di: "+RP().map(r=>r.name).join(", ")+"."):"";
+    if(tab==="turni"&&$("acgen").open)genRender();
     if(!RP().some(r=>r.id===giroRep))giroRep=(RP()[0]||{}).id;
     const GR=S.reparti.find(r=>r.id===giroRep);
     $("grep").innerHTML=RP().map(r=>`<option value="${r.id}">${r.name}${S.drafts[r.id]&&JSON.stringify(S.drafts[r.id])!==JSON.stringify(r.versions)?" (modifiche in bozza)":""}</option>`).join("");$("grep").value=String(giroRep);
@@ -1525,20 +1782,30 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("vers").querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{vi=+b.dataset.v;gRef=null;render()});
     $("vfrom").value=v.from;$("vfrom").onchange=e=>{if(!e.target.value)return;v.from=e.target.value;gRef=v.from;save();toast("Data modificata: premi Rendi operativo");render()};
     const edV=()=>{if(v.from>=todayIso)return v;if(v.to&&v.to<todayIso){toast("Versione già conclusa: crea una nuova versione");render();return null}
-      let n=DV.find(x=>x.from===todayIso);if(n)return n;n=JSON.parse(JSON.stringify(v));n.from=todayIso;n.a=v.a||v.from;v.to=add(todayIso,-1);DV.push(n);DV.sort((a,b)=>a.from<b.from?-1:1);vi=DV.indexOf(n);return n};
+      let n=DV.find(x=>x.from===todayIso);if(n)return n;n=JSON.parse(JSON.stringify(v));n.from=todayIso;n.a=v.a||v.from;if(!v.uni&&!v.auto&&(v.weeks||[]).length){n.off=n.off||{};for(const q of S.people.filter(q=>q.rep===giroRep))n.off[q.id]=offAt(q,v,todayIso)}v.to=add(todayIso,-1);DV.push(n);DV.sort((a,b)=>a.from<b.from?-1:1);vi=DV.indexOf(n);return n};
     $("vto").value=v.to||"";$("vto").onchange=e=>{const t=e.target.value;if(t&&t<v.from){toast("La fine non può essere prima dell'inizio");return render()}if(t)v.to=t;else delete v.to;save();toast(t?"Fine impostata: premi Rendi operativo":"Vale da qui in poi");render()};
     $("vtoclr").hidden=!v.to;$("vtoclr").onclick=()=>{delete v.to;save();toast("Vale da qui in poi: premi Rendi operativo");render()};
     $("vtype").value=v.auto?"auto":v.uni?"uni":"giro";$("vtype").onchange=e=>{const V=edV();if(!V)return;const tv=e.target.value;if(tv==="auto"){V.auto=true;V.local=true;delete V.uni}else{delete V.auto;delete V.local;if(!V.weeks||!V.weeks.length)V.weeks=[{t:"M",sab:"",dom:""}];if(tv==="uni"){V.uni=true;V.t=V.t||"G";if(V.sab==null)V.sab="";if(V.dom==null)V.dom=""}else delete V.uni}save();toast((V===v?"":"Modifica valida da oggi · ")+"premi Rendi operativo");render()};
     $("weeks").hidden=$("addwk").hidden=$("gpplw").hidden=!!(v.uni||v.auto);
     $("vdel").hidden=vs.length<2;$("vdel").onclick=()=>{DV.splice(vi,1);vi=0;save();toast("Versione eliminata");render()};
     const T={M:"Mattina",P:"Pomeriggio",G:"Giornata",SV:"Giornata SV",N:"Notte"},SA={"":"Nessuno",M:"Mattina",P:"Pomeriggio",G:"Giornata",SV:"Giornata SV"},DO={"":"Nessuno",M:"Mattina",P:"Pomeriggio",G:"Giornata",SV:"Giornata SV",N:"Notte"};
-    $("weeks").innerHTML=(v.weeks||[]).map((w,i)=>`<div class="wkrow"><span class="n">S${i+1}</span>
+    if(GR.chiu){T.CU=SA.CU=DO.CU="Chiusure"}
+    const DD=Object.assign({"":"Come settimana"},{M:"Mattina",P:"Pomeriggio",N:"Notte",G:"Giornata",SV:"Giornata SV"},GR.chiu?{CU:"Chiusure"}:{},{R:"Riposo"}),GGN=["Dom","Lun","Mar","Mer","Gio","Ven","Sab"];
+    const gdOpen=(w,i)=>GDO.has(giroRep+"|"+i)||(w.d&&Object.keys(w.d).length)||(w.nt&&Object.keys(w.nt).length);
+    $("weeks").innerHTML=`<label style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:4px 0 10px;text-align:left"><input type="checkbox" id="gchiu" style="width:auto"${GR.chiu?" checked":""}><span>Turno <b>Chiusure</b> (20:00–22:00) disponibile in questo ente</span></label><label style="display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:8px;padding:0 0 10px;text-align:left"><input type="checkbox" id="gnorc" style="width:auto"${v.norc?"":" checked"}><span>Riposo compensativo automatico dopo il weekend lavorato (vale per questa versione del giro)</span></label>`+(v.weeks||[]).map((w,i)=>`<div class="wkrow"><span class="n">S${i+1}</span>
       <label>Lun–Ven<select id="wt${i}" data-i="${i}" data-f="t">${opt(w.t,T)}</select></label>
       <label>Sabato<select id="ws${i}" data-i="${i}" data-f="sab">${opt(w.sab,SA)}</select></label>
       <label>Domenica<select id="wd${i}" data-i="${i}" data-f="dom">${opt(w.dom,DO)}</select></label>
-      ${(v.weeks||[]).length>1?`<button data-del="${i}" aria-label="Elimina settimana ${i+1}">✕</button>`:""}</div>`).join("");
+      <span class="wkb"><button data-gd="${i}" title="Turno e nota orario per ogni giorno">${gdOpen(w,i)?"Chiudi giorni":"Giorno per giorno"}</button>${(v.weeks||[]).length>1?`<button data-del="${i}" aria-label="Elimina settimana ${i+1}">✕</button>`:""}</span>
+      ${gdOpen(w,i)?`<div class="wkd">${[1,2,3,4,5,6,0].map(g=>`<label>${GGN[g]}<select data-dd="${i}|${g}">${opt((w.d||{})[g]||"",DD)}</select><input data-dn="${i}|${g}" value="${esc((w.nt||{})[g]||"")}" placeholder="Nota (orario)"></label>`).join("")}</div>`:""}</div>`).join("");
+    $("gnorc").onchange=e=>{const V=edV();if(!V)return;if(e.target.checked)delete V.norc;else V.norc=true;save();toast((e.target.checked?"Riposo compensativo automatico attivo":"Riposo compensativo automatico tolto")+": premi Rendi operativo");render()};
+    $("gchiu").onchange=e=>{if(e.target.checked)GR.chiu=true;else delete GR.chiu;save();toast(e.target.checked?"Turno Chiusure attivo per "+GR.name:"Turno Chiusure tolto per "+GR.name);render()};
+    $("weeks").querySelectorAll("[data-gd]").forEach(b=>b.onclick=()=>{const k=giroRep+"|"+b.dataset.gd,w=v.weeks[+b.dataset.gd];if(GDO.has(k)||(w.d&&Object.keys(w.d).length)||(w.nt&&Object.keys(w.nt).length)){if(w.d&&Object.keys(w.d).length||w.nt&&Object.keys(w.nt).length){GDO.delete(k);return toast("Per chiudere, riporta i giorni a \"Come settimana\" e togli le note")}GDO.delete(k)}else GDO.add(k);render()});
+    const gdSet=(el,f)=>{const [i,g]=el.dataset[f==="d"?"dd":"dn"].split("|"),V=edV();if(!V)return;const w=V.weeks[+i];w[f]=w[f]||{};const x=el.value.trim();if(x)w[f][g]=x;else delete w[f][g];if(!Object.keys(w[f]).length)delete w[f];GDO.add(giroRep+"|"+i);save();toast((V===v?"Modifica in bozza":"Modifica valida da oggi")+": premi Rendi operativo");render()};
+    $("weeks").querySelectorAll("[data-dd]").forEach(el=>el.onchange=()=>gdSet(el,"d"));
+    $("weeks").querySelectorAll("[data-dn]").forEach(el=>el.onchange=()=>gdSet(el,"nt"));
     $("weeks").querySelectorAll("select").forEach(s=>s.onchange=()=>{const V=edV();if(!V)return;const W1=V.weeks[s.dataset.i];if(s.dataset.we){W1.sab=s.value?"M":"";W1.dom=s.value?"G":""}else W1[s.dataset.f]=s.value;save();toast((V===v?"Modifica in bozza":"Modifica valida da oggi")+": premi Rendi operativo");render()});
-    const keep=(V,fn,delAt)=>{const W0=V.weeks.length,now=S.people.filter(p=>p.rep===giroRep).map(p=>[p,(((wk0+oo(V,p))%W0)+W0)%W0]);fn();const W=V.weeks.length;V.off=V.off||{};
+    const keep=(V,fn,delAt)=>{const W0=V.weeks.length,now=S.people.filter(p=>p.rep===giroRep).map(p=>[p,(((wk0+offAt(p,V,todayIso))%W0)+W0)%W0]);V.offx=V.offx||{};for(const [p] of now)V.offx[p.id]=todayIso;fn();const W=V.weeks.length;V.off=V.off||{};
       for(const [p,c0] of now){let c=delAt!=null&&c0>delAt?c0-1:c0;c=Math.min(c,W-1);V.off[p.id]=(((c-wk0)%W)+W)%W}};
     $("weeks").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const j=+b.dataset.del;const V=edV();if(!V)return;keep(V,()=>V.weeks.splice(j,1),j);save();toast("Settimana eliminata: premi Rendi operativo");render()});
     $("addwk").onclick=()=>{const V=edV();if(!V)return;keep(V,()=>V.weeks.push({t:"M",sab:"",dom:""}));save();toast("Settimana aggiunta: premi Rendi operativo");render()};
@@ -1552,12 +1819,12 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
      const ref=gRef||base,m0=monday(ref);const inV=ref>=v.from&&(!v.to||ref<=v.to),wkR=inV?Math.floor(Math.round((D(m0)-D(monday(v.a||v.from)))/864e5)/7):wk0,refLab=inV?"Sett. del "+(+m0.slice(8))+"/"+(+m0.slice(5,7)):"Questa sett.";
      const wkOf=(p,m)=>{const x=verOf(DV,m);if(!x||x.auto)return null;if(x.uni)return {i:-1,w:{t:x.t,sab:x.sab,dom:x.dom}};const L=x.weeks.length;if(!L)return null;const n=wkIx(x,m),i=((n+offAt(p,x,m))%L+L)%L;return {i,w:x.weeks[i]}};
      $("gpnote").textContent=`Settimane dal ${fmt(add(m0,-28))} al ${fmt(add(m0,34))}: evidenziata la settimana del ${fmt(m0)} (data di inizio scelta sopra). La tendina accanto al nome indica quale settimana del giro (S1, S2…) fa la persona ${inV?"nella settimana evidenziata":"questa settimana"}: se la cambi, tutto il suo giro si sposta di conseguenza e dalla settimana dopo prosegue con la successiva.`;
-     $("gppl").innerHTML=grp.length?grp.map(p=>{const cur=(((wkR+offOf(p))%W)+W)%W;let cells="";for(let k=-4;k<=4;k++){const m=add(m0,k*7),r=wkOf(p,m);if(!r){cells+=`<span class="gw" title="Settimana del ${fmt(m)}">–<b>·</b><i class="gwd">${+m.slice(8)}/${+m.slice(5,7)}</i></span>`;continue}
+     $("gppl").innerHTML=grp.length?grp.map(p=>{const cur=(((wkR+offAt(p,v,inV?add(m0,6):todayIso))%W)+W)%W;let cells="";for(let k=-4;k<=4;k++){const m=add(m0,k*7),r=wkOf(p,m);if(!r){cells+=`<span class="gw" title="Settimana del ${fmt(m)}">–<b>·</b><i class="gwd">${+m.slice(8)}/${+m.slice(5,7)}</i></span>`;continue}
         const we=r.w.sab||r.w.dom;cells+=`<span class="gw ${r.w.t}${k?"":" now"}${k<0?" past":""}" title="Settimana del ${fmt(m)}${we?" · weekend: sabato "+(LAB[r.w.sab]||"riposo")+", domenica "+(LAB[r.w.dom]||"riposo"):""}">${r.i<0?"⟳":"S"+(r.i+1)}<b>${r.w.t}</b><i>${we?"WE":"&nbsp;"}</i><i class="gwd">${+m.slice(8)}/${+m.slice(5,7)}</i></span>`}
-       if(p.prof==="giornata"||p.prof==="giornataSV")return `<div class="gprow"><span class="gpn">${p.name}</span><span class="muted" style="grid-column:2/-1">Profilo ${PROF[p.prof]}: lavora lun–ven 8–17 e non segue il giro. Per farla ruotare cambia il profilo in "Turno standard" qui a fianco.</span></div>`;
+       if(pgAt(p,inV?m0:todayIso))return `<div class="gprow"><span class="gpn">${p.name}</span><span class="muted" style="grid-column:2/-1">Turni assegnati da "Genera turni": non segue il giro del reparto.</span></div>`;if(p.prof==="giornata"||p.prof==="giornataSV")return `<div class="gprow"><span class="gpn">${p.name}</span><span class="muted" style="grid-column:2/-1">Profilo ${PROF[p.prof]}: lavora lun–ven 8–17 e non segue il giro. Per farla ruotare cambia il profilo in "Turno standard" qui a fianco.</span></div>`;
        return `<div class="gprow"><span class="gpn">${p.name}</span><label class="gpo">${refLab}<select id="go${p.id}" data-go="${p.id}">${opt(String(cur),Object.fromEntries(v.weeks.map((_,i)=>[i,"S"+(i+1)])))}</select></label><div class="gws">${cells}</div></div>`}).join(""):'<p class="muted">Nessuna persona a turni in questo reparto.</p>';
      {// Verifica semplice: nella settimana della data scelta, i turni effettivi rispettano il giro?
-      const c0=monday(gChk||todayIso),days=[0,1,2,3,4,5,6].map(k=>add(c0,k)),pp=grp.filter(p=>p.prof!=="giornata"&&p.prof!=="giornataSV"&&p.prof!=="none"&&inGrid(p));let nb=0;
+      const c0=monday(gChk||todayIso),days=[0,1,2,3,4,5,6].map(k=>add(c0,k)),pp=grp.filter(p=>!pgAt(p,c0)&&p.prof!=="giornata"&&p.prof!=="giornataSV"&&p.prof!=="none"&&inGrid(p));let nb=0;
       const exp=(p,day)=>{if(S.fest.includes(day))return "R";const r=wkOf(p,c0);if(!r)return null;return applyRules(p,day,expW(p,r.w,D(day).getDay(),day))};
       const rows=pp.map(p=>`<tr><td class="name">${esc(p.name)}</td>${days.map(day=>{const a=shift(p,day),e=exp(p,day),ab=OFFC.includes(a)&&a!=="R"||absent(p,day),rc=a==="R"&&!S.ov[p.id+"|"+day]&&!hOf(p.id+"|"+day)&&rcDay(p,day),ok=e==null||ab||rc||a===e;if(!ok)nb++;
         return `<td class="c ${a}${ok?"":" bad"}" title="${fmt(day)} · effettivo: ${LAB[a]||a}${e?" · giro: "+(LAB[e]||e):""}">${TXT[a]||(a==="R"?"·":a)}${ok?"":`<small>giro ${e==="R"?"riposo":e}</small>`}</td>`}).join("")}</tr>`).join("");
@@ -1565,7 +1832,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
        <div class="scroll" style="margin-top:6px"><table class="gck"><tr><th class="name"></th>${days.map(d=>`<th>${"DLMMGVS"[D(d).getDay()]}<br>${+d.slice(8)}</th>`).join("")}</tr>${rows}</table></div>
        <p class="muted" style="margin-top:4px">Scegli una data qualsiasi: viene controllata la sua settimana. Turni effettivi (con modifiche a mano) confrontati con il giro in bozza. Ferie, assenze e riposi compensativi non contano; le caselle col bordo rosso indicano il turno previsto dal giro.</p>`;
       $("gckd").onchange=e=>{gChk=e.target.value||null;render()}}
-     $("gppl").querySelectorAll("[data-go]").forEach(sl=>sl.onchange=()=>{const V=edV();if(!V)return;V.off=V.off||{};V.off[+sl.dataset.go]=(((+sl.value-wkR)%W)+W)%W;save();toast("Modifica in bozza: premi Rendi operativo");render()});}
+     $("gppl").querySelectorAll("[data-go]").forEach(sl=>sl.onchange=()=>{const V=edV();if(!V)return;V.off=V.off||{};V.off[+sl.dataset.go]=(((+sl.value-wkR)%W)+W)%W;V.offx=V.offx||{};V.offx[+sl.dataset.go]=todayIso;save();toast("Modifica in bozza: premi Rendi operativo");render()});}
     const maxW=Math.max(...S.reparti.flatMap(r=>r.versions.map(x=>(x.weeks||[]).length)),...DV.map(x=>(x.weeks||[]).length));
     const pq=(window._pq||"").toLowerCase(),pr=window._pr||0;
     $("pfrep").innerHTML=`<option value="0">Tutti gli enti</option>${RP().map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}${me?"":'<option value="-1">Senza reparto</option>'}`;$("pfrep").value=String(pr);
@@ -1574,22 +1841,22 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     const ini=n=>n.trim().split(/\s+/).map(x=>x[0]).slice(0,2).join("").toUpperCase();
     $("ppl").innerHTML=`<div style="border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:12px"><strong>Nuova persona</strong><div class="pf" style="margin-top:6px"><label class="wide">Nome e cognome<input id="padd" placeholder="Nome e cognome"></label>
      <label>Reparto<select id="pnr">${opt(String(window._pnr||(me?giroRep:(repF||(S.reparti[0]||{}).id))),Object.fromEntries(RP().map(r=>[r.id,r.name])))}</select></label><label>Ingresso dal<input type="date" id="pnd" value="${window._pnd||todayIso}"></label>
-     <label>Piano turni<select id="pnp">${opt("standard",PROF)}</select></label>
-     ${(()=>{const rp=+(window._pnr||(me?giroRep:(repF||(S.reparti[0]||{}).id))),d=window._pnd||todayIso,v=verOf((S.reparti.find(r=>r.id===rp)||{}).versions||S.versions,d),ws=v&&!v.uni&&!v.auto?(v.weeks||[]):[],col=S.people.filter(q=>q.rep===rp&&inGrid(q)&&giroIx(q,d)!=null);
-       return `<label>Settimana del giro di ingresso<select id="pns">${ws.length?ws.map((w,i)=>`<option value="${i}">S${i+1} · ${LAB[w.t]||w.t}${w.sab||w.dom?" + WE":""}</option>`).join(""):'<option value="">—</option>'}</select></label><label>Oppure segui il giro di<select id="pnc"><option value="">—</option>${col.map(q=>`<option value="${q.id}">${esc(q.name)} (S${giroIx(q,d)+1})</option>`).join("")}</select></label>`})()}</div>
-     <span class="muted">Prima della data di ingresso non ha turni. Dalla settimana di ingresso fa la settimana del giro scelta e poi prosegue con le successive.</span><div class="row" style="margin-top:6px"><button class="pri" id="paddb">Aggiungi persona</button></div></div>
+</div>
+     <span class="muted">Entra in giornata dal lunedì al venerdì, sabato e domenica a riposo. I turni si assegnano da Turni &gt; Genera turni.</span><div class="row" style="margin-top:6px"><button class="pri" id="paddb">Aggiungi persona</button></div></div>
     <div class="pgrid">${PL.map(p=>{const hi=lvl(p)>=3;return `<article class="pc lv${lvl(p)}">
       <header><span class="av">${ini(p.name)}</span><input id="pn${p.id}" data-n="${p.id}" value="${p.name.replace(/"/g,"&quot;")}" aria-label="Nome"><span class="lvp">${lvName(p)}</span><button class="ghost" data-up="${p.id}" aria-label="Sposta su ${p.name}" title="Sposta su">▲</button><button class="ghost" data-dn="${p.id}" aria-label="Sposta giù ${p.name}" title="Sposta giù">▼</button><button class="ghost" data-rm="${p.id}" aria-label="Togli ${p.name}">✕</button></header>
       <div class="pf">
         <label>Livello<select id="pl${p.id}" data-p="${p.id}" data-f="lvl">${opt(String(lvl(p)),Object.fromEntries(S.levels.map((n,i)=>[i+1,n]).filter(([k])=>planOnly()?+k===lvl(p):!me||k<lvl(person(me)))))}</select></label>
         <label>Reparto<select id="pr${p.id}" data-p="${p.id}" data-f="rep">${opt(String(p.rep||0),Object.assign(hi?{0:"Nessuno"}:{},Object.fromEntries(RP().map(r=>[r.id,r.name]))))}</select></label>${areasOf(p.rep).length?`<label>Area<select id="pa${p.id}" data-p="${p.id}" data-f="area">${opt(String(p.area||0),Object.assign({0:"—"},Object.fromEntries(areasOf(p.rep).map(a=>[a.id,a.name]))))}</select></label>`:""}
-        <label class="wide">Piano turni<select id="pp${p.id}" data-p="${p.id}" data-f="prof">${opt(p.prof,hi?{...PROF0,...PROF}:PROF)}</select></label>
+        ${hi?`<label class="wide">Piano turni<select id="pp${p.id}" data-p="${p.id}" data-f="prof">${opt(p.prof,{...PROF0,...PROF})}</select></label>`:""}
         ${inGrid(p)?`<label class="chk wide"><input type="checkbox" id="psw${p.id}" data-sw="${p.id}"${p.sw?" checked":""}> Può chiedere smart working</label>`:""}
       </div>
+      ${me||ro?"":`<label class="chk wide"><input type="checkbox" data-pvw="${p.id}"${pVw(p)?" checked":""}> <span><strong>Diritti da visualizzatore</strong> · vede tutti gli enti, i veri motivi delle assenze e le ore di tutti</span></label>`}
+      ${me||ro?"":`<label class="chk wide"><input type="checkbox" data-fe="${p.id}"${p.fe?" checked":""}> <span><strong>Modifica giorni festivi</strong> · può aggiungere e togliere i festivi (valgono per tutti)</span></label><label class="chk wide"><input type="checkbox" data-phr="${p.id}"${p.hr?" checked":""}> <span><strong>HR</strong> · vede lo stato dei piani ferie di tutti gli enti e ne imposta i parametri</span></label>`}
       ${planOnly()?"":`<label class="chk wide pianf"><input type="checkbox" id="ppi${p.id}" data-pian="${p.id}"${p.pian?" checked":""}> <span><strong>Pianificatore</strong> · vede Turni (Montastampi, Regole, Giro turni) e Impostazioni solo degli enti scelti</span></label>${p.pian?`<div class="chips"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="ppr${p.id}_${r.id}" data-ppr="${p.id}" value="${r.id}"${(pianOf(p)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`}
       ${lvl(p)>1||(p.reps||[]).length?`<div class="chips"><span class="cl">Responsabile anche di</span>${RP().filter(r=>r.id!==p.rep).map(r=>`<label class="chip"><input type="checkbox" id="ps${p.id}_${r.id}" data-seg="${p.id}" value="${r.id}"${(p.reps||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")||'<span class="muted">—</span>'}</div>`:""}
       <div class="chips"><span class="cl">Può vedere</span>${RP().map(r=>`<label class="chip"><input type="checkbox" id="pv${p.id}_${r.id}" data-see="${p.id}" value="${r.id}"${seeOf(p).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>
-      ${chgHtml(p)}
+      ${pgHtml(p)}
       ${ruleHtml(p)}
       ${accHtml(p)}
     </article>`}).join("")||'<p class="muted">Nessuna persona trovata.</p>'}</div>`;
@@ -1601,8 +1868,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("ppl").querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>mv(+b.dataset.up,-1));$("ppl").querySelectorAll("[data-dn]").forEach(b=>b.onclick=()=>mv(+b.dataset.dn,1));
     $("ppl").querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const id=+b.dataset.rm;S.people=S.people.filter(p=>p.id!==id);S.reqs=S.reqs.filter(r=>r.pid!==id);for(const k in S.ov)if(k.startsWith(id+"|"))delete S.ov[k];save();fillWho();toast("Persona tolta");render()}));
     $("pnr").onchange=e=>{window._pnr=+e.target.value;const k=$("padd").value;render();$("padd").value=k};$("pnd").onchange=e=>{window._pnd=e.target.value||todayIso;const k=$("padd").value;render();$("padd").value=k};
-    $("paddb").onclick=()=>{const v=$("padd").value.trim();if(!v)return toast("Scrivi il nome");const nrep=+$("pnr").value,nd=$("pnd").value||todayIso;{const rp=S.reparti.find(r=>r.id===nrep);if(isAutoRep(rp))return toast("Montastampi: le persone si gestiscono dalla scheda Regole > Individuali")}{const u0=userOf(v);let u=u0,k=2;while(S.people.some(x=>x.acc&&x.acc.user===u))u=u0+k++;const cid=+$("pnc").value,c=cid&&person(cid);let pf=$("pnp").value,sv=$("pns").value,sx=sv===""?null:+sv,seg;if(c){sx=giroIx(c,nd);seg=c.name;pf=profAt(c,nd)}
-      const np={id:Math.max(0,...S.people.map(p=>p.id))+1,name:v,prof:pf,off:0,rep:nrep,in:nd,chg:[Object.assign({from:nd,prof:pf,ingr:true},sx!=null?{s:sx}:{},seg?{seg}:{})],acc:{user:u,must:true,tmp:PW0}};
+    $("paddb").onclick=()=>{const v=$("padd").value.trim();if(!v)return toast("Scrivi il nome");const nrep=+$("pnr").value,nd=$("pnd").value||todayIso;{const rp=S.reparti.find(r=>r.id===nrep);if(isAutoRep(rp))return toast("Montastampi: le persone si gestiscono dalla scheda Regole > Individuali")}{const u0=userOf(v);let u=u0,k=2;while(S.people.some(x=>x.acc&&x.acc.user===u))u=u0+k++;const np={id:Math.max(0,...S.people.map(p=>p.id))+1,name:v,prof:"giornata",off:0,rep:nrep,in:nd,chg:[{from:nd,prof:"giornata",ingr:true}],pg:[{from:monday(nd),w:[GEN_G.slice()],s:0,n:"Giornata"}],acc:{user:u,must:true,tmp:PW0}};
       S.people.push(np);window._pnd=null;save();fillWho();toast(`Persona aggiunta · utente ${u}, password ${PW0}`)}render()};
     $("ppl").querySelectorAll("[data-seg]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.seg),v=+c.value;p.reps=(p.reps||[]).filter(x=>x!==v);if(c.checked)p.reps.push(v);save();toast("Reparti seguiti aggiornati");render()});
     $("ppl").querySelectorAll("[data-see]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.see),v=+c.value;let a=seeOf(p).filter(x=>x!==v);if(c.checked)a.push(v);p.see=a;save();toast("Visibilità aggiornata")});
@@ -1614,7 +1880,10 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("ppl").querySelectorAll("[data-rs]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const p=person(+b.dataset.rs);if(FBM){delete p.acc.uid;p.acc.must=true;logIt(p.id,"accesso da ricreare");save();toast("Ora elimina l'utente "+(p.acc.fbu||p.acc.user)+" in Firebase (Authentication → Utenti), poi premi Attiva accessi");render();return}p.acc.must=true;p.acc.tmp=genPw();logIt(p.id,"password reimpostata");save();toast("Nuova password provvisoria pronta");render()}));
     $("ppl").querySelectorAll("[data-np]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.np);if(c.checked){p.acc.nopw=true;delete p.acc.must;delete p.acc.tmp}else{delete p.acc.nopw;p.acc.must=true;p.acc.tmp=genPw()}logIt(p.id,c.checked?"accesso senza password":"accesso con password");save();toast(c.checked?"Ora entra senza password":"Password provvisoria creata");render()});
     $("ppl").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const p=person(+b.dataset.ra);delete p.acc;logIt(p.id,"accesso tolto");save();toast("Accesso tolto");render()}));
-    $("ppl").querySelectorAll("[data-pian]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.pian);p.pian=c.checked;if(c.checked&&!(p.pianR||[]).length)p.pianR=p.rep?[p.rep]:[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?p.name+" ora è pianificatore":"Funzione pianificatore tolta a "+p.name);render()});
+    $("ppl").querySelectorAll("[data-pvw]").forEach(c=>c.onchange=()=>{const id=+c.dataset.pvw;MCFG.pmot=(MCFG.pmot||[]).filter(z=>z!==id);if(c.checked)MCFG.pmot.push(id);mSaveCfg();render()});
+ $("ppl").querySelectorAll("[data-phr]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.phr);if(c.checked)p.hr=true;else delete p.hr;save();toast(c.checked?p.name+" è HR":"Spunta HR tolta")});
+ $("ppl").querySelectorAll("[data-fe]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.fe);if(c.checked)p.fe=true;else delete p.fe;save();toast(c.checked?p.name+" può modificare i festivi":"Permesso festivi tolto")});
+ $("ppl").querySelectorAll("[data-pian]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.pian);p.pian=c.checked;if(c.checked&&!(p.pianR||[]).length)p.pianR=p.rep?[p.rep]:[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?p.name+" ora è pianificatore":"Funzione pianificatore tolta a "+p.name);render()});
     $("ppl").querySelectorAll("[data-ppr]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.ppr),v=+c.value;let a=(pianOf(p)||[]).filter(x=>x!==v);if(c.checked)a.push(v);if(!a.length){c.checked=true;return toast("Lascia almeno un ente")}p.pianR=a;save();toast("Enti pianificati aggiornati")});
     $("ppl").querySelectorAll("[data-sw]").forEach(c=>c.onchange=()=>{person(+c.dataset.sw).sw=c.checked;save();toast(c.checked?"Smart working abilitato":"Smart working disabilitato")});
     $("ppl").querySelectorAll("[data-chd]").forEach(x=>x.onchange=()=>{window._chd=window._chd||{};window._chd[+x.dataset.chd]=x.value||todayIso;render()});
@@ -1639,15 +1908,17 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("reps").querySelectorAll("[data-rr]").forEach(b=>b.onclick=()=>{S.reparti=S.reparti.filter(r=>r.id!=b.dataset.rr);save();fillWho();toast("Reparto eliminato");render()});
     $("raddb").onclick=()=>{const v=$("radd").value.trim();if(!v)return toast("Scrivi il nome del reparto");S.reparti.push({id:Math.max(0,...S.reparti.map(r=>r.id))+1,name:v,versions:JSON.parse(JSON.stringify((S.reparti[0]||{}).versions||S.versions))});save();fillWho();toast("Reparto aggiunto");render()};
     {const T=S.tipi,wsel=(id,v)=>`<select data-tw="${id}">${Object.entries(WHO).map(([k,l])=>`<option value="${k}"${k===v?" selected":""}>${l}</option>`).join("")}</select>`;
-     $("tps").innerHTML=T.map((t,i)=>`<div style="display:flex;flex-direction:column;gap:4px;padding:6px 0;border-bottom:1px solid var(--line)"><div class="row" style="gap:6px;flex-wrap:nowrap"><code style="min-width:30px">${t.k}</code><input data-tn="${i}" value="${t.name.replace(/"/g,"&quot;")}" style="flex:1;min-width:0"></div><div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${t.base?`<span class="muted" style="font-size:12px;white-space:nowrap">${t.full?"giornata":"a ore"}</span>`:`<label class="chk" style="white-space:nowrap"><input type="checkbox" data-tf="${i}"${t.full?" checked":""}> giornata</label>`}<label class="chk" style="white-space:nowrap" title="Richiedibile solo nei festivi e nei giorni di riposo"><input type="checkbox" data-tfe="${i}"${t.fest?" checked":""}> solo festivi</label>${LOGGED==="a"?`<label class="chk" style="white-space:nowrap" title="Gli altri vedono solo Assente"><input type="checkbox" data-tri="${t.k}"${MCFG.ris.includes(t.k)?" checked":""}> riservato</label>`:""}${wsel(i,t.who)}${t.base?"":`<button class="ghost" data-td="${i}" aria-label="Elimina">✕</button>`}</div></div>`).join("")
-      +`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input id="tpk" placeholder="Sigla" maxlength="3" style="width:80px;text-transform:uppercase"><input id="tpn" placeholder="Nome (es. Visita medica)" style="flex:1;min-width:140px"><label class="chk"><input type="checkbox" id="tpf" checked> giornata intera</label><label class="chk"><input type="checkbox" id="tpfe"> solo festivi</label>${wsel("n","all").replace('data-tw="n"','id="tpw"')}<button id="tpa">Aggiungi</button></div>`;
+     $("tps").innerHTML=T.map((t,i)=>`<div style="display:flex;flex-direction:column;gap:4px;padding:6px 0;border-bottom:1px solid var(--line)"><div class="row" style="gap:6px;flex-wrap:nowrap"><code style="min-width:30px">${t.k}</code><input data-tn="${i}" value="${t.name.replace(/"/g,"&quot;")}" style="flex:1;min-width:0"></div><div class="row" style="gap:6px;flex-wrap:nowrap;align-items:center">${t.base?`<span class="muted" style="font-size:12px;white-space:nowrap">${t.full?"giornata":"a ore"}</span>`:`<label class="chk" style="white-space:nowrap"><input type="checkbox" data-tf="${i}"${t.full?" checked":""}> giornata</label>`}<label class="chk" style="white-space:nowrap" title="Le ore di questa causale riducono il residuo ferie"><input type="checkbox" data-tsf="${i}"${scalaF(t.k)?" checked":""}${t.k==="F"||t.k==="ST"||t.k==="CH"?" disabled":""}> scala ferie</label><label class="chk" style="white-space:nowrap" title="Richiedibile solo nei festivi e nei giorni di riposo"><input type="checkbox" data-tfe="${i}"${t.fest?" checked":""}> solo festivi</label>${LOGGED==="a"?`<label class="chk" style="white-space:nowrap" title="Gli altri vedono solo Assente"><input type="checkbox" data-tri="${t.k}"${MCFG.ris.includes(t.k)?" checked":""}> riservato</label>`:""}${wsel(i,t.who)}${t.base?"":`<button class="ghost" data-td="${i}" aria-label="Elimina">✕</button>`}</div></div>`).join("")
+      +`<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><input id="tpk" placeholder="Sigla" maxlength="3" style="width:80px;text-transform:uppercase"><input id="tpn" placeholder="Nome (es. Visita medica)" style="flex:1;min-width:140px"><label class="chk"><input type="checkbox" id="tpf" checked> giornata intera</label><label class="chk"><input type="checkbox" id="tpsf"> scala ferie</label><label class="chk"><input type="checkbox" id="tpfe"> solo festivi</label>${wsel("n","all").replace('data-tw="n"','id="tpw"')}<button id="tpa">Aggiungi</button></div>`;
      $("tps").querySelectorAll("[data-tn]").forEach(x=>x.onchange=()=>{const v=x.value.trim();if(!v)return toast("Il nome non può essere vuoto");T[+x.dataset.tn].name=v;save();render()});
+     $("bonr").hidden=LOGGED!=="a";$("bonb").onclick=()=>{const L=(S.reqs||[]).filter(r=>r.h>7&&r.h!==8&&r.tipo!=="ST"&&r.tipo!=="CH"&&!FULL.includes(r.tipo));if(!L.length)return toast("Nessuna richiesta da correggere");confirm2($("bonb"),()=>{L.forEach(r=>{r.h=8;logIt(r.pid,"richiesta portata a giornata intera (8 h)")});save();toast(L.length+(L.length>1?" richieste corrette":" richiesta corretta")+": ora giornata intera (8 h)");render()});if($("bonb").dataset.c)$("bonb").textContent="Conferma? ("+L.length+")"};
+     $("tps").querySelectorAll("[data-tsf]").forEach(x=>x.onchange=()=>{T[+x.dataset.tsf].sf=x.checked;save();toast(x.checked?"Ora scala le ferie":"Non scala più le ferie");render()});
      $("tps").querySelectorAll("[data-tfe]").forEach(x=>x.onchange=()=>{T[+x.dataset.tfe].fest=x.checked;save();toast("Salvato");render()});
      $("tps").querySelectorAll("[data-tri]").forEach(x=>x.onchange=()=>{const k=x.dataset.tri;MCFG.ris=MCFG.ris.filter(z=>z!==k);if(x.checked)MCFG.ris.push(k);mSaveCfg()});
      $("tps").querySelectorAll("[data-tf]").forEach(x=>x.onchange=()=>{T[+x.dataset.tf].full=x.checked;save();render()});
      $("tps").querySelectorAll("[data-tw]").forEach(x=>x.onchange=()=>{T[+x.dataset.tw].who=x.value;save();toast("Salvato");render()});
      $("tps").querySelectorAll("[data-td]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const t=T[+b.dataset.td],n=S.reqs.filter(r=>r.tipo===t.k).length;if(n)return toast(`Ci sono ${n} richieste di questo tipo: impostala su "Disattivata" invece di eliminarla`);S.tipi=T.filter(x=>x!==t);save();toast("Tipo eliminato");render()}));
-     $("tpa").onclick=()=>{const k=$("tpk").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),n=$("tpn").value.trim();if(!k||!n)return toast("Scrivi sigla e nome");if(T.some(t=>t.k===k)||["M","P","N","G","R","RC","MA","F","L","SV","CM","MSV","PSV","AS","A"].includes(k))return toast("Sigla già usata: scegline un'altra");T.push({k,name:n,full:$("tpf").checked,who:$("tpw").value,fest:$("tpfe").checked});save();toast("Tipo aggiunto");render()};}
+     $("tpa").onclick=()=>{const k=$("tpk").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,""),n=$("tpn").value.trim();if(!k||!n)return toast("Scrivi sigla e nome");if(T.some(t=>t.k===k)||["M","P","N","G","R","RC","MA","F","L","SV","CM","MSV","PSV","AS","A"].includes(k))return toast("Sigla già usata: scegline un'altra");T.push({k,name:n,full:$("tpf").checked,who:$("tpw").value,fest:$("tpfe").checked,sf:$("tpsf").checked});save();toast("Tipo aggiunto");render()};}
     {const os=new Set(S.oreSee||[]);
      $("oresee").innerHTML=S.reparti.map(r=>{const L=S.people.filter(p=>p.rep===r.id&&p.acc);return L.length?`<div class="cl" style="margin-top:6px">${r.name}</div>`+L.map(p=>`<label class="chk"><input type="checkbox" data-os="p${p.id}"${os.has("p"+p.id)?" checked":""}> ${p.name} <span class="muted">· ${lvName(p)}</span></label>`).join(""):""}).join("")
       +((S.viewers||[]).length?`<div class="cl" style="margin-top:6px">Sola lettura</div>`+S.viewers.map(v=>`<label class="chk"><input type="checkbox" data-os="v${v.id}"${os.has("v"+v.id)?" checked":""}> ${v.name}</label>`).join(""):"");
@@ -1660,9 +1931,24 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
      $("arcl").querySelectorAll("[data-ua]").forEach(b=>b.onclick=()=>confirm2(b,()=>archiveYear(+b.dataset.ua,false)));}
     if(FBM){const n=fbPending();$("fbsn").textContent=n?n+" da attivare":"tutti attivi";$("fbsb").onclick=()=>fbSync(true)}else $("fbsr").hidden=true;
     {const L=S.people.filter(p=>p.acc).sort((x,y)=>surn(x.name).localeCompare(surn(y.name),"it"));$("codes").innerHTML=L.length?L.map(p=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${p.name} <span class="muted">· ${repName(p.rep)}${FBM&&!p.acc.uid?" · da attivare":p.acc.must?" · primo accesso da fare":""}</span></span><span><code>${p.acc.user}</code>${p.acc.email?` <span class="muted">· ${p.acc.email}</span>`:""}</span></div>`).join(""):'<p class="muted">Nessun accesso creato.</p>'}
-    $("vws").innerHTML=S.viewers.length?S.viewers.map(v=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${v.name} <span class="ro">sola lettura</span></span><button data-vr="${v.id}" aria-label="Togli ${v.name}">✕</button></div><div class="row" style="padding:0 0 8px;gap:10px"><label class="chk"><input type="checkbox" id="vpi${v.id}" data-vpian="${v.id}"${v.pian?" checked":""}> Pianificatore</label><label class="chk"><input type="checkbox" data-vmot="${v.id}"${MCFG.vmot.includes(v.id)?" checked":""}> Vede motivi assenza</label></div>${v.pian?`<div class="chips" style="padding-bottom:8px"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="vrp${v.id}_${r.id}" data-vrep="${v.id}" value="${r.id}"${(pianOf(v)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`).join(""):'<p class="muted">Nessun utente in sola lettura.</p>';
+    if((S.viewers||[]).length)$("codes").insertAdjacentHTML("beforeend",`<div class="cl" style="margin-top:6px">Sola lettura</div>`+[...S.viewers].sort((x,y)=>surn(x.name).localeCompare(surn(y.name),"it")).map(v=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${v.name} <span class="muted">· sola lettura${FBM&&!v.uid?" · da attivare":v.must?" · primo accesso da fare":""}</span></span><span><code>${v.fbu||v.user||"—"}</code>${v.email?` <span class="muted">· ${v.email}</span>`:""}</span></div>`).join(""));
+    $("vws").innerHTML=S.viewers.length?S.viewers.map(v=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${v.name} <span class="ro">sola lettura</span></span><button data-vr="${v.id}" aria-label="Togli ${v.name}">✕</button></div>${vAccHtml(v)}<div class="row" style="padding:0 0 8px;gap:10px"><label class="chk"><input type="checkbox" id="vpi${v.id}" data-vpian="${v.id}"${v.pian?" checked":""}> Pianificatore</label><label class="chk"><input type="checkbox" data-vfe="${v.id}"${v.fe?" checked":""}> Modifica festivi</label><label class="chk"><input type="checkbox" data-vhr="${v.id}"${v.hr?" checked":""}> HR</label><label class="chk"><input type="checkbox" data-vmot="${v.id}"${MCFG.vmot.includes(v.id)?" checked":""}> Vede motivi assenza</label><span class="row" style="gap:6px;margin-left:auto"><select id="vtr${v.id}" aria-label="Ente">${S.reparti.filter(r=>!isAutoRep(r)).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</select><button data-vtr="${v.id}" title="Diventa persona dell'ente scelto mantenendo nome utente e password">Trasforma in persona</button></span></div>${v.pian?`<div class="chips" style="padding-bottom:8px"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="vrp${v.id}_${r.id}" data-vrep="${v.id}" value="${r.id}"${(pianOf(v)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`).join(""):'<p class="muted">Nessun utente in sola lettura.</p>';
     $("vws").querySelectorAll("[data-vmot]").forEach(c=>c.onchange=()=>{const id=+c.dataset.vmot;MCFG.vmot=MCFG.vmot.filter(z=>z!==id);if(c.checked)MCFG.vmot.push(id);mSaveCfg()});
-    $("vws").querySelectorAll("[data-vpian]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vpian);v.pian=c.checked;if(v.pian&&!(v.pianR||[]).length)v.pianR=[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?v.name+" ora è pianificatore":"Funzione pianificatore tolta");render()});
+    $("vws").querySelectorAll("[data-vtr]").forEach(b=>b.onclick=()=>confirm2(b,async()=>{const v=S.viewers.find(x=>x.id==b.dataset.vtr);if(!v)return;const rep=+$("vtr"+v.id).value;
+   const id=Math.max(0,...S.people.map(p=>p.id))+1,u=v.fbu||v.user;
+   if(FBM&&v.uid){if(!TFD.fb)return toast("Collegamento a Firebase non pronto: riprova tra poco");try{await TFD.fb.db.doc("utenti/"+v.uid).set({user:u,pid:id})}catch(e){return toast("Non riuscito: "+(e.code||e.message))}}
+   const np={id,name:v.name,prof:"standard",off:0,rep,in:todayIso,chg:[{from:todayIso,prof:"standard",ingr:true}],acc:Object.assign({user:u,must:!!v.must},v.fbu?{fbu:v.fbu}:{},v.uid?{uid:v.uid}:{},v.must?{tmp:PW0}:{})};
+   if(v.fe)np.fe=true;if(v.hr)np.hr=true;if(v.pian){np.pian=true;if(v.pianR)np.pianR=v.pianR.slice()}
+   S.people.push(np);S.viewers=S.viewers.filter(x=>x!==v);
+   if(MCFG.vmot.includes(v.id)){MCFG.vmot=MCFG.vmot.filter(x=>x!==v.id);MCFG.pmot=(MCFG.pmot||[]).concat([id]);if(TFD.fb)TFD.fb.db.doc(MCFGD).set(MCFG).catch(()=>{})}
+   logIt(id,"da sola lettura a persona di "+repName(rep));save();fillWho();toast(v.name+" ora è persona di "+repName(rep)+" · stesso nome utente ("+u+") e stessa password");render()}));
+ $("vws").querySelectorAll("[data-vrs]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const v=S.viewers.find(x=>x.id==b.dataset.vrs);if(!v)return;const u=v.fbu||v.user;
+  if(FBM){const old=v.uid;delete v.uid;v.must=true;if(old&&TFD.fb)TFD.fb.db.doc("utenti/"+old).delete().catch(()=>{});save();toast("Ora elimina l'utente "+u+" in Firebase (Authentication → Users), poi premi Attiva accessi");render();return}
+  v.must=true;save();toast("Password riportata a 123 per "+v.name);render()}));
+ $("vws").querySelectorAll("[data-vos]").forEach(c=>c.onchange=()=>{const o=new Set(S.oreSee||[]);if(c.checked)o.add(c.dataset.vos);else o.delete(c.dataset.vos);S.oreSee=[...o];save();toast("Salvato");render()});
+ $("vws").querySelectorAll("[data-vhr]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vhr);if(c.checked)v.hr=true;else delete v.hr;save();toast(c.checked?v.name+" è HR":"Spunta HR tolta")});
+ $("vws").querySelectorAll("[data-vfe]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vfe);if(c.checked)v.fe=true;else delete v.fe;save();toast(c.checked?v.name+" può modificare i festivi":"Permesso festivi tolto")});
+ $("vws").querySelectorAll("[data-vpian]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vpian);v.pian=c.checked;if(v.pian&&!(v.pianR||[]).length)v.pianR=[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?v.name+" ora è pianificatore":"Funzione pianificatore tolta");render()});
     $("vws").querySelectorAll("[data-vrep]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vrep),id=+c.value;let a=(pianOf(v)||[]).filter(x=>x!==id);if(c.checked)a.push(id);if(!a.length){c.checked=true;return toast("Lascia almeno un ente")}v.pianR=a;save();toast("Enti pianificati aggiornati")});
     $("vws").querySelectorAll("[data-vr]").forEach(b=>b.onclick=()=>confirm2(b,()=>{S.viewers=S.viewers.filter(v=>v.id!=b.dataset.vr);save();fillWho();toast("Utente tolto");render()}));
     $("vaddb").onclick=()=>{const v=$("vadd2").value.trim();if(!v)return toast("Scrivi il nome");S.viewers.push({id:Math.max(0,...S.viewers.map(x=>x.id))+1,name:v});save();fillWho();toast("Utente in sola lettura aggiunto");render()};
@@ -1718,7 +2004,7 @@ const rsVal=(s,k,mk)=>{const m=s&&s.months&&s.months[mk];if(m&&m[k]!=null)return
 function tfConf(rep,y,m){
  const s=rsOf(rep.id);if(!s||!(s.enabled||[]).length)return[];
  const en=new Set(s.enabled),out=[],P=S.people.filter(p=>p.rep===rep.id&&inGrid(p));if(!P.length)return out;
- const n=new Date(y,m+1,0).getDate(),mk=y+"-"+String(m+1).padStart(2,"0"),val=k=>rsVal(s,k,mk),WORK=["M","P","N","G","SV","MSV","PSV"];
+ const n=new Date(y,m+1,0).getDate(),mk=y+"-"+String(m+1).padStart(2,"0"),val=k=>rsVal(s,k,mk),WORK=["M","P","N","G","SV","MSV","PSV","CU"];
  const first=iso(y,m,1),last=iso(y,m,n),days=[];for(let d=1;d<=n;d++)days.push(iso(y,m,d));
  for(const day of days){const pre=isWe(day)?"Weekend":"Weekday";
   for(const k of ["M","P","N"]){const c=P.filter(p=>shift(p,day)===k&&!absent(p,day)).length,mn="cov"+pre+k,mx="max"+pre+k;
@@ -2158,7 +2444,7 @@ render=function(){render0();try{tfAfter()}catch(e){console.error(e)}};
 function tfAfter(){
  const ar=S.reparti.filter(isAutoRep).filter(repAccess);
  $("acms").hidden=false;
- if((tab==="imp"||tab==="turni")&&!canSet()){tab="persone";return render()}
+ if((tab==="imp"&&!canImp())||(tab==="turni"&&!canSet())||(tab==="hr"&&!hrTab())){tab="persone";return render()}
  $("bdgt").hidden=$("bdgms").hidden||$("acms").hidden;$("bdgt").textContent=$("bdgms").textContent;
  tfConfDraw();
  if(tab==="persone"&&repF&&isAutoRep(S.reparti.find(r=>r.id===repF)))$("gtitle").textContent=TFD.pc?"Montastampi: i turni si gestiscono in Turni › Montastampi":"Disponibile solo dal PC (reparto Montastampi)";
@@ -2166,7 +2452,7 @@ function tfAfter(){
  tfStatus();
 }
 msInit();rulInit();
-["acms","acrul","acgiro"].forEach(id=>$(id).addEventListener("toggle",()=>{if($(id).open)render()}));
+["acms","acrul","acgiro","acgen"].forEach(id=>$(id).addEventListener("toggle",()=>{if($(id).open)render()}));
 
 render();
 let BOOTP;{let k0=null;try{k0=localStorage.getItem("tf-login")}catch(e){}if(!k0&&!FIREBASE_CONFIG)showLogin()}
