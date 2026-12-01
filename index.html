@@ -1449,18 +1449,18 @@ async function pushOn(quiet){try{
  const d={pid:tokId(),t:FV.arrayUnion(t),at:FV.serverTimestamp()};
  await TFD.fb.db.doc(NC.tok+"/"+uid).set(d,{merge:true});
  if(old&&old!==t)TFD.fb.db.doc(NC.tok+"/"+uid).update({t:FV.arrayRemove(old)}).catch(()=>{});
- localStorage.setItem(pushKey(),t);if(!quiet)toast("Notifiche attivate su questo dispositivo");comRender()
+ localStorage.setItem(pushKey(),t);localStorage.setItem("tf-pwant-"+uid,"1");if(!quiet)toast("Notifiche attivate su questo dispositivo");comRender()
 }catch(e){console.warn("push",e);if(!quiet)toast("Attivazione non riuscita: "+(e&&e.message||e),8000)}}
 async function pushDrop(){try{const t=localStorage.getItem(pushKey());if(!t||!fbOn())return;localStorage.removeItem(pushKey());
  await TFD.fb.db.doc(NC.tok+"/"+TFD.fb.auth.currentUser.uid).update({t:firebase.firestore.FieldValue.arrayRemove(t)});
  try{const m=await needFcm();await m.deleteToken()}catch(e){}}catch(e){console.warn("push",e)}}
-async function pushOff(){await pushDrop();toast("Notifiche disattivate su questo dispositivo");comRender()}
+async function pushOff(){try{localStorage.removeItem("tf-pwant-"+TFD.fb.auth.currentUser.uid)}catch(e){}await pushDrop();toast("Notifiche disattivate su questo dispositivo");comRender()}
 
 // --- comunicazioni ---
-function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED+comOn())return;if(!comOn()){if(COMOFF)COMOFF();COMOFF=null;COM={};COMK=LOGGED+false;setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000);return}COMK=LOGGED+true;if(COMOFF)COMOFF();COM={};
+function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED+comOn())return;if(!comOn()){if(COMOFF)COMOFF();COMOFF=null;COM={};COMK=LOGGED+false;setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&(localStorage.getItem(pushKey())||localStorage.getItem("tf-pwant-"+TFD.fb.auth.currentUser.uid))&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000);return}COMK=LOGGED+true;if(COMOFF)COMOFF();COM={};
  const c=TFD.fb.db.collection(NC.com),q=comSend()||LOGGED==="a"?c:c.where("rc","array-contains",myPid());
  COMOFF=q.onSnapshot(sn=>{sn.docChanges().forEach(x=>{if(x.type==="removed")delete COM[x.doc.id];else COM[x.doc.id]=Object.assign({id:x.doc.id},x.doc.data({serverTimestamps:"estimate"}))});comBadge();if(tab==="com")comRender()},e=>console.warn("comunicazioni",e));
- setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
+ setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&(localStorage.getItem(pushKey())||localStorage.getItem("tf-pwant-"+TFD.fb.auth.currentUser.uid))&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
 // prima volta dopo l'accesso: chiede una sola volta se attivare le notifiche (poi resta il pulsante nella scheda Avvisi)
 function pushAsk(){try{if(!ntfOn()||!tokId()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
  const ios=isIOS()&&!isStand();if(!ios&&(!pushSup()||Notification.permission!=="default"))return;
@@ -1478,7 +1478,7 @@ function comRender(){if(!$("clist"))return;const pid=rcId(),cs=comSend();$("clis
  // stato notifiche
  const ps=$("pushs"),tid=ntfOn()&&tokId();$("pushc").hidden=!tid;
  if(tid){const on=!!localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted",den=pushSup()&&Notification.permission==="denied";
-  ps.innerHTML=on?`<p>✅ Attive: ricevi un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni.</p><button id="pushx">Disattiva su questo dispositivo</button>`
+  ps.innerHTML=on?`<p>✅ Attive: ricevi un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni.</p><button id="pushx">Disattiva su questo dispositivo</button><p class="muted" style="margin:6px 0 0">Se esci e rientri con lo stesso account restano attive.</p>`
    :`<p class="muted">${den?"Le notifiche sono bloccate per questo sito: riattivale dalle impostazioni del browser, poi premi Attiva.":isIOS()&&!isStand()?"Su iPhone le notifiche arrivano solo se apri l'app dalla schermata Home: in Safari tocca Condividi → Aggiungi alla schermata Home, poi apri l'app da lì e premi Attiva.":"Ricevi un avviso anche ad app chiusa."}</p><button class="pri" id="pusho">Attiva notifiche</button>`;
   if($("pusho"))$("pusho").onclick=()=>pushOn(false);if($("pushx"))$("pushx").onclick=()=>pushOff()}
  // nuova comunicazione
