@@ -59,7 +59,8 @@ async function daCom(pfx, ev) {
   if (!d) return;
   const rc = Array.isArray(d.rc) ? d.rc : [];
   const testo = d.txt ? d.txt : d.f ? "Allegato: " + d.f.n : "";
-  const ok = rc.length ? await invia(pfx, rc, "📢 " + (d.tit || "Comunicazione"), testo, d.url) : new Set();
+  // np: notifiche spente dall'amministratore → la comunicazione resta nell'app ma senza avviso sul telefono
+  const ok = rc.length && !d.np ? await invia(pfx, rc, "📢 " + (d.tit || "Comunicazione"), testo, d.url) : new Set();
   await ev.data.ref.update({ ok: [...ok], inv: admin.firestore.FieldValue.serverTimestamp() });
 }
 

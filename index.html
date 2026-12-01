@@ -382,10 +382,11 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 <section id="v-com" hidden>
 <div class="card" id="pushc"><h2>Notifiche su questo dispositivo</h2><div id="pushs"></div></div>
 <div class="card" id="cnew" hidden><h2>Nuova comunicazione</h2><div class="fb" id="cform"></div></div>
-<div class="card"><h2>Comunicazioni</h2><div id="clist"></div></div>
+<div class="card" id="clistc"><h2>Comunicazioni</h2><div id="clist"></div></div>
 </section>
 <section id="v-imp" hidden>
 <p class="muted" id="impnote" hidden></p>
+<details class="fold adm" id="fdntf"><summary><span>Notifiche e comunicazioni</span></summary><div class="fb" id="ntfadm"></div></details>
 <details class="fold adm" id="fdrep"><summary><span>Reparti</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Ogni persona vede solo il proprio reparto. Togli la spunta «Visualizzatori» per nascondere un reparto agli utenti in sola lettura.</p><div id="reps"></div><div class="row" style="margin-top:8px"><input id="radd" placeholder="Nome reparto" style="flex:1;min-width:0"><button id="raddb">Aggiungi reparto</button></div></div></details>
 <details class="fold" id="fdpers"><summary><span>Persone</span></summary><div class="fb"><div class="row" style="justify-content:flex-end;margin-bottom:6px"><div class="row"><input id="pfind" placeholder="Cerca nome" aria-label="Cerca persona" style="width:160px"><select id="pfrep" aria-label="Filtra ente"></select><select id="pflv" aria-label="Filtra livello"></select></div></div><p class="muted" style="margin:0 0 12px">Livello: chi approva le richieste e riceve gli avvisi è il livello subito sopra, nei reparti in comune. "Responsabile anche di": altri reparti che segue. "Può vedere": quali reparti consulta. Direttore e Dirigenza possono non avere reparto né piano turni. Ogni nuova persona riceve subito l'accesso con password 123 e al primo accesso deve sceglierne una sua.</p><div id="ppl"></div></div></details>
 <details class="fold adm" id="fdpaginaor"><summary><span>Pagina Ore</span></summary><div class="fb"><p class="muted" style="margin-top:-6px">Chi può vedere le ore dei reparti a cui ha accesso, oltre all'amministratore. Tutte le altre persone vedono solo le proprie ore.</p><div id="oresee"></div></div></details>
@@ -1333,10 +1334,26 @@ var NC={coda:"test_coda",tok:"test_tok",com:"test_com",cf:"test_com_f"};
 var VAPID="BMurqvGdxR8DJnoT0QNRo-U78d8L7bW1Y1d8zATXpHTlmg5B4DjcfoJ566CI8HizbCpwD93acFTWcN6NAHc18zo";            // chiave pubblica "Certificati push web" (Console Firebase → Impostazioni progetto → Cloud Messaging)
 var FCM_SW="firebase-messaging-sw.js";     // service worker che riceve le notifiche ad app chiusa
 var NB=null,MODQ=null,MODT=null,COMOFF=null,COMK=null,COM={},PUSHM=null;
+var ADM=999999999,ntfOn=()=>S.ntfOn!==false,comOn=()=>S.comOn!==false;
+var rcId=()=>LOGGED==="a"?(S.admCom?ADM:0):(LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):0);
+var apTo=q=>{const a=approvers(q).map(x=>x.id);return a.length?a:(S.admNtf?[ADM]:[])};
+function ntfAdm(){const w=$("ntfadm");if(!w)return;$("fdntf").hidden=LOGGED!=="a";if(LOGGED!=="a")return;
+ const ck=(id,on,t,d)=>`<label class="chk wide"><input type="checkbox" id="${id}"${on?" checked":""}> <span><strong>${t}</strong> · ${d}</span></label>`;
+ w.innerHTML=`<p class="muted" style="margin-top:-6px">Per tutta l'app</p>`
+  +ck("nto",ntfOn(),"Notifiche attive","se spento nessuno riceve notifiche sul telefono (richieste, esiti, turni, piano ferie, comunicazioni)")
+  +ck("cmo",comOn(),"Comunicazioni attive","se spento la scheda Avvisi non mostra comunicazioni e non se ne possono inserire")
+  +`<p class="muted" style="margin:12px 0 0">Amministratore come destinatario</p>`
+  +ck("ant",!!S.admNtf,"Ricevi notifiche","richieste di chi non ha un responsabile e piano ferie non rispettato (se scelto in HR). Poi premi Attiva nella scheda Avvisi su questo dispositivo")
+  +ck("acm",!!S.admCom,"Ricevi comunicazioni","l'admin compare tra i destinatari e ha il conteggio delle non lette");
+ const set=(k,v,t)=>{if(v)S[k]=true;else S[k]=false;if(k==="admNtf"&&!v){delete S.admNtf;S.pfTo=(S.pfTo||[]).filter(x=>x!=="a");pushDrop()}if(k==="admCom"&&!v)delete S.admCom;if((k==="ntfOn"||k==="comOn")&&v)delete S[k];save();COMK=null;comStart();toast(t);render()};
+ $("nto").onchange=e=>set("ntfOn",e.target.checked,e.target.checked?"Notifiche attivate":"Notifiche spente per tutti");
+ $("cmo").onchange=e=>set("comOn",e.target.checked,e.target.checked?"Comunicazioni attivate":"Comunicazioni spente");
+ $("ant").onchange=e=>set("admNtf",e.target.checked,e.target.checked?"L'admin riceve le notifiche: attivale nella scheda Avvisi":"L'admin non riceve più notifiche");
+ $("acm").onchange=e=>set("admCom",e.target.checked,e.target.checked?"L'admin riceve le comunicazioni":"L'admin non riceve più comunicazioni")}
 var myPid=()=>LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):0;
-var comSend=()=>LOGGED==="a"||(LOGGED&&LOGGED[0]==="p"&&!!(person(+LOGGED.slice(1))||{}).hr)||(LOGGED&&LOGGED[0]==="v"&&!!((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).hr);
-var tokId=()=>LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):LOGGED&&LOGGED[0]==="v"&&((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).ctl?-(+LOGGED.slice(1)):0;
-var comTab=()=>!!LOGGED&&(myPid()>0||comSend()||tokId()<0);
+var comSend=()=>comOn()&&(LOGGED==="a"||(LOGGED&&LOGGED[0]==="p"&&!!(person(+LOGGED.slice(1))||{}).hr)||(LOGGED&&LOGGED[0]==="v"&&!!((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).hr));
+var tokId=()=>LOGGED==="a"?(S.admNtf?ADM:0):LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):LOGGED&&LOGGED[0]==="v"&&((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).ctl?-(+LOGGED.slice(1)):0;
+var comTab=()=>!!LOGGED&&((ntfOn()&&!!tokId())||(comOn()&&(myPid()>0||comSend())));
 var fbOn=()=>TFD.kind==="firebase"&&TFD.fb&&TFD.fb.auth.currentUser;
 var nbSnap=()=>({r:new Map((S.reqs||[]).map(r=>[r.id,JSON.stringify(r)])),o:Object.assign({},S.ov||{})});
 function nbReset(){try{NB=nbSnap()}catch(e){NB=null}}
@@ -1345,8 +1362,8 @@ var ovLab=v=>v==null||v===""?"turno standard":typeof v==="string"?v:(v.code||v.c
 // giorni troppo vecchi (archivi caricati dopo) non generano avvisi di modifica
 var nbOld=d=>{const t=new Date();t.setDate(t.getDate()-45);return String(d||"")<t.toISOString().slice(0,10)};
 // Controller e notifica "piano ferie non rispettato"
-var pfCtl=()=>[...S.people.filter(p=>p.ctl).map(p=>({k:"p"+p.id,n:p.name})),...(S.viewers||[]).filter(v=>v.ctl).map(v=>({k:"v"+v.id,n:v.name}))].sort((a,b)=>a.n.localeCompare(b.n));
-var pfToIds=()=>(S.pfTo||[]).filter(k=>pfCtl().some(c=>c.k===k)).map(k=>k[0]==="v"?-(+k.slice(1)):+k.slice(1));
+var pfCtl=()=>[...(S.admNtf?[{k:"a",n:"Amministratore"}]:[]),...S.people.filter(p=>p.ctl).map(p=>({k:"p"+p.id,n:p.name})),...(S.viewers||[]).filter(v=>v.ctl).map(v=>({k:"v"+v.id,n:v.name}))].sort((a,b)=>(a.k==="a")-(b.k==="a")||a.n.localeCompare(b.n));
+var pfToIds=()=>(S.pfTo||[]).filter(k=>pfCtl().some(c=>c.k===k)).map(k=>k==="a"?ADM:k[0]==="v"?-(+k.slice(1)):+k.slice(1));
 function pfWatch(reps){try{if(!S.pf)return;S.pfSt=S.pfSt||{};
  Object.keys(S.pfSt).forEach(k=>{if(!S.pf[k])delete S.pfSt[k]});
  for(const k of Object.keys(S.pf)){const i=k.lastIndexOf("_"),rep=+k.slice(0,i),Y=+k.slice(i+1);if(reps&&!reps.has(rep))continue;
@@ -1361,14 +1378,14 @@ function nbDiff(){
  const NB0=NB,cur=nbSnap(),act=myPid(),an=act?(person(act)||{}).name||"":"Amministratore";
  const ev=(to,tit,txt,k)=>{to=[...new Set(to)].filter(x=>x&&x!==act);if(to.length)coda({to,tit,txt,k,by:an})};
  for(const [id,js] of cur.r){const r=JSON.parse(js),o=NB.r.get(id);if(o===js)continue;const q=person(r.pid);if(!q)continue;
-  if(!o){if(r.pid===act&&r.st==="wait")ev(approvers(q).map(x=>x.id),"Nuova richiesta",q.name+": "+rqLab(r),"rq");
+  if(!o){if(r.pid===act&&r.st==="wait")ev(apTo(q),"Nuova richiesta",q.name+": "+rqLab(r),"rq");
    else if(r.pid!==act&&!nbOld((r.days||[])[0]))modAdd(r.pid,rqLab(r)+(r.st==="ok"?" inserita":" aggiunta"));continue}
   const p=JSON.parse(o);
   if(r.pid!==act&&p.st!==r.st&&(r.st==="ok"||r.st==="no"))ev([r.pid],r.st==="ok"?"Richiesta approvata":p.st==="ok"?"Richiesta revocata":"Richiesta rifiutata",rqLab(r)+(an?" · "+an:""),"es");
   else if(r.pid!==act&&!nbOld((r.days||[])[0]))modAdd(r.pid,rqLab(r)+" modificata")}
  for(const [id,o] of NB.r)if(!cur.r.has(id)){const r=JSON.parse(o),q=person(r.pid);if(!q)continue;
   if(r.pid!==act){if(!nbOld((r.days||[])[0]))modAdd(r.pid,rqLab(r)+" eliminata")}
-  else if(r.st==="wait")ev(approvers(q).map(x=>x.id),"Richiesta annullata",q.name+": "+rqLab(r),"an")}
+  else if(r.st==="wait")ev(apTo(q),"Richiesta annullata",q.name+": "+rqLab(r),"an")}
  const ks=new Set([...Object.keys(NB.o),...Object.keys(cur.o)]);
  for(const k of ks){const a=NB.o[k],b=cur.o[k];if(JSON.stringify(a)===JSON.stringify(b))continue;const i=k.indexOf("|"),pid=+k.slice(0,i),d=k.slice(i+1);
   if(pid&&pid!==act&&person(pid)&&!nbOld(d))modAdd(pid,fmt(d)+": "+ovLab(a)+" → "+ovLab(b))}
@@ -1382,7 +1399,7 @@ function modFlush(){clearTimeout(MODT);const q=modLoad();if(!Object.keys(q).leng
   coda({to:[+pid],tit:n===1?"Modifica ai tuoi turni":n+" modifiche ai tuoi turni",txt:(n===1?l[0]:l.slice(0,3).join("; ")+(n>3?"…":""))+(a.by?" · "+a.by:""),k:"mod",by:a.by})})}
 addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")modFlush()});
 addEventListener("pagehide",()=>modFlush());
-function coda(e){if(!fbOn())return;const u=location.origin+location.pathname;
+function coda(e){if(!fbOn()||!ntfOn())return;e.to=(e.to||[]).filter(x=>x!==ADM||S.admNtf);if(!e.to.length)return;const u=location.origin+location.pathname;
  TFD.fb.db.collection(NC.coda).add(Object.assign({at:firebase.firestore.FieldValue.serverTimestamp(),url:u},e)).catch(x=>console.warn("coda",x))}
 
 // --- attivazione notifiche sul dispositivo ---
@@ -1416,26 +1433,26 @@ async function pushDrop(){try{const t=localStorage.getItem(pushKey());if(!t||!fb
 async function pushOff(){await pushDrop();toast("Notifiche disattivate su questo dispositivo");comRender()}
 
 // --- comunicazioni ---
-function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED)return;COMK=LOGGED;if(COMOFF)COMOFF();COM={};
- const c=TFD.fb.db.collection(NC.com),q=comSend()?c:c.where("rc","array-contains",myPid());
+function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED+comOn())return;if(!comOn()){if(COMOFF)COMOFF();COMOFF=null;COM={};COMK=LOGGED+false;setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000);return}COMK=LOGGED+true;if(COMOFF)COMOFF();COM={};
+ const c=TFD.fb.db.collection(NC.com),q=comSend()||LOGGED==="a"?c:c.where("rc","array-contains",myPid());
  COMOFF=q.onSnapshot(sn=>{sn.docChanges().forEach(x=>{if(x.type==="removed")delete COM[x.doc.id];else COM[x.doc.id]=Object.assign({id:x.doc.id},x.doc.data({serverTimestamps:"estimate"}))});comBadge();if(tab==="com")comRender()},e=>console.warn("comunicazioni",e));
- setTimeout(()=>{modFlush();if(tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
+ setTimeout(()=>{modFlush();if(ntfOn()&&tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
 // prima volta dopo l'accesso: chiede una sola volta se attivare le notifiche (poi resta il pulsante nella scheda Avvisi)
-function pushAsk(){try{if(!tokId()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
+function pushAsk(){try{if(!ntfOn()||!tokId()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
  const ios=isIOS()&&!isStand();if(!ios&&(!pushSup()||Notification.permission!=="default"))return;
  const s=$("sheet");if(!s.hidden)return;localStorage.setItem("tf-pask-"+TFD.fb.auth.currentUser.uid,"1");
  s.innerHTML=`<div class="pwbox"><strong>Notifiche</strong>${ios?`<span>Per ricevere le notifiche su iPhone: in Safari tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>, poi apri l'app dall'icona e attivale dalla scheda <b>Avvisi</b>.</span><div class="row"><button class="pri" id="pkno">Ho capito</button></div>`
-  :`<span>${myPid()?"Vuoi ricevere un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni?":"Vuoi ricevere un avviso quando un piano ferie non è rispettato?"}</span><span class="muted">Potrai attivarle o disattivarle quando vuoi dalla scheda Avvisi.</span><div class="row"><button class="pri" id="pkok">Attiva</button><button id="pkno">Non ora</button></div>`}</div>`;
+  :`<span>${myPid()?"Vuoi ricevere un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni?":LOGGED==="a"?"Vuoi ricevere un avviso per le richieste da approvare e i piani ferie non rispettati?":"Vuoi ricevere un avviso quando un piano ferie non è rispettato?"}</span><span class="muted">Potrai attivarle o disattivarle quando vuoi dalla scheda Avvisi.</span><div class="row"><button class="pri" id="pkok">Attiva</button><button id="pkno">Non ora</button></div>`}</div>`;
  s.hidden=false;$("pkno").onclick=closeSheet;if($("pkok"))$("pkok").onclick=()=>{closeSheet();pushOn(false)}}catch(e){console.warn(e)}}
 
 var comAt=c=>c.at&&c.at.toDate?c.at.toDate():new Date();
-var comMine=()=>Object.values(COM).filter(c=>myPid()&&(c.rc||[]).includes(myPid()));
-var comUnread=()=>comMine().filter(c=>!(c.let||{})[myPid()]).length;
+var comMine=()=>Object.values(COM).filter(c=>rcId()&&(c.rc||[]).includes(rcId()));
+var comUnread=()=>comOn()?comMine().filter(c=>!(c.let||{})[rcId()]).length:0;
 function comBadge(){const b=$("bdgc");if(!b)return;const n=LOGGED?comUnread():0;b.hidden=!n;b.textContent=n}
 var CF={dest:"all",reps:[]};
-function comRender(){if(!$("clist"))return;const pid=myPid(),cs=comSend();
+function comRender(){if(!$("clist"))return;const pid=rcId(),cs=comSend();$("clistc").hidden=!comOn();
  // stato notifiche
- const ps=$("pushs"),tid=tokId();$("pushc").hidden=!tid;
+ const ps=$("pushs"),tid=ntfOn()&&tokId();$("pushc").hidden=!tid;
  if(tid){const on=!!localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted",den=pushSup()&&Notification.permission==="denied";
   ps.innerHTML=on?`<p>✅ Attive: ricevi un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni.</p><button id="pushx">Disattiva su questo dispositivo</button>`
    :`<p class="muted">${den?"Le notifiche sono bloccate per questo sito: riattivale dalle impostazioni del browser, poi premi Attiva.":isIOS()&&!isStand()?"Su iPhone le notifiche arrivano solo se apri l'app dalla schermata Home: in Safari tocca Condividi → Aggiungi alla schermata Home, poi apri l'app da lì e premi Attiva.":"Ricevi un avviso anche ad app chiusa."}</p><button class="pri" id="pusho">Attiva notifiche</button>`;
@@ -1461,30 +1478,30 @@ function comRender(){if(!$("clist"))return;const pid=myPid(),cs=comSend();
  $("clist").querySelectorAll("[data-cf]").forEach(b=>b.onclick=()=>comFile(b.dataset.cf));
  $("clist").querySelectorAll("[data-cs]").forEach(b=>b.onclick=()=>comStato(b.dataset.cs));
  $("clist").querySelectorAll("[data-cd]").forEach(b=>b.onclick=()=>confirm2(b,()=>comDel(b.dataset.cd)))}
-var comRcpt=()=>S.people.filter(p=>p.acc&&(CF.dest==="all"||segue(p).some(r=>CF.reps.includes(r)))).map(p=>p.id);
+var comRcpt=()=>[...S.people.filter(p=>p.acc&&(CF.dest==="all"||segue(p).some(r=>CF.reps.includes(r)))).map(p=>p.id),...(S.admCom?[ADM]:[])];
 function comForm(){const w=$("cfreps");w.hidden=CF.dest!=="reps";
  if(CF.dest==="reps")w.innerHTML=S.reparti.map(r=>`<label class="chk"><input type="checkbox" data-cr="${r.id}"${CF.reps.includes(r.id)?" checked":""}> ${esc(r.name)}</label>`).join("");
  w.querySelectorAll("[data-cr]").forEach(x=>x.onchange=()=>{const id=+x.dataset.cr;CF.reps=CF.reps.filter(z=>z!==id);if(x.checked)CF.reps.push(id);comForm()});
  $("cfn").textContent=comRcpt().length+" destinatari"}
 async function comSendNow(){const b=$("cfgo"),tit=$("cftit").value.trim(),txt=$("cftxt").value.trim(),f=$("cffile").files[0],rc=comRcpt();
- if(!tit)return toast("Scrivi il titolo");if(!txt&&!f)return toast("Scrivi il testo o allega un file");if(!rc.length)return toast("Nessun destinatario: scegli almeno un ente");
+ if(!comOn())return toast("Comunicazioni spente dall'amministratore");if(!tit)return toast("Scrivi il titolo");if(!txt&&!f)return toast("Scrivi il testo o allega un file");if(!rc.length)return toast("Nessun destinatario: scegli almeno un ente");
  if(f&&!(f.type==="application/pdf"||/^image\//.test(f.type)))return toast("Solo PDF o immagini");if(f&&f.type==="application/pdf"&&f.size>CFMAX)return toast("Il PDF supera 700 KB: comprimilo (es. ilovepdf.com → Comprimi PDF) e riprova",8000);
  if(!fbOn())return toast("Serve la connessione a Firebase");b.disabled=true;b.textContent="Invio…";
  try{const db=TFD.fb.db,ref=db.collection(NC.com).doc(),u=TFD.fb.auth.currentUser;let fi=null;
   if(f){const data=await fileData(f);if(data.length>CFMAX*1.37)throw new Error("allegato troppo grande anche dopo la compressione");const ty=data.slice(5,data.indexOf(";"));
    await db.collection(NC.cf).doc(ref.id).set({n:f.name,ty,data});fi={n:f.name,sz:Math.round(data.length*.75),ty}}
   const by=LOGGED==="a"?"Amministratore":LOGGED[0]==="p"?(person(+LOGGED.slice(1))||{}).name:((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).name;
-  await ref.set({at:firebase.firestore.FieldValue.serverTimestamp(),by:by||"",byU:u.uid,tit,txt,f:fi,dest:CF.dest==="all"?"all":CF.reps.slice(),rc,let:{},url:location.origin+location.pathname});
+  await ref.set({at:firebase.firestore.FieldValue.serverTimestamp(),by:by||"",byU:u.uid,tit,txt,f:fi,dest:CF.dest==="all"?"all":CF.reps.slice(),rc,let:{},url:location.origin+location.pathname,...(ntfOn()?{}:{np:true})});
   $("cftit").value="";$("cftxt").value="";$("cffile").value="";toast("Comunicazione inviata a "+rc.length+" persone")}
  catch(e){console.warn(e);toast("Invio non riuscito: "+(e&&e.code||e&&e.message||e),8000)}
  b.disabled=false;b.textContent="Invia"}
-function comRead(id){const c=COM[id],pid=myPid();if(!c||!pid||!(c.rc||[]).includes(pid)||(c.let||{})[pid])return;
+function comRead(id){const c=COM[id],pid=rcId();if(!c||!pid||!(c.rc||[]).includes(pid)||(c.let||{})[pid])return;
  c.let=Object.assign({},c.let,{[pid]:true});comBadge();
  TFD.fb.db.collection(NC.com).doc(id).update(new firebase.firestore.FieldPath("let",String(pid)),firebase.firestore.FieldValue.serverTimestamp()).catch(e=>console.warn(e))}
 async function comFile(id){const c=COM[id];if(!c||!c.f)return;comRead(id);const w=window.open("","_blank");
  try{const d=(await TFD.fb.db.collection(NC.cf).doc(id).get()).data();if(!d||!d.data)throw 0;const b=await (await fetch(d.data)).blob(),u=URL.createObjectURL(b);
   if(w)w.location=u;else location.href=u;setTimeout(()=>URL.revokeObjectURL(u),120000)}catch(e){if(w)w.close();toast("Allegato non disponibile")}}
-function comStato(id){const c=COM[id];if(!c)return;const nm=x=>(person(x)||{}).name||("#"+x),rc=c.rc||[],le=c.let||{},ok=c.ok;
+function comStato(id){const c=COM[id];if(!c)return;const nm=x=>x===ADM?"Amministratore":(person(x)||{}).name||("#"+x),rc=c.rc||[],le=c.let||{},ok=c.ok;
  const nr=ok?rc.filter(x=>!ok.includes(x)):null,nl=rc.filter(x=>!le[x]);
  const ul=a=>a.length?"<ul>"+a.map(nm).sort((a,b)=>a.localeCompare(b)).map(n=>"<li>"+esc(n)+"</li>").join("")+"</ul>":"<p class='muted'>Nessuno</p>";
  const s=$("sheet");s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>${esc(c.tit)}</strong><button id="csx">Chiudi</button></div>
@@ -1876,6 +1893,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
   }
 
   if(tab==="com")comRender();
+  if(tab==="imp")ntfAdm();
   if(tab==="hr"){const Y=oy,P=hrP(Y),full=hrOk(),mine=hrMine();$("hylab").textContent=Y;
     $("hyprev").onclick=()=>{if(oy<=APP0Y)return;oy--;render()};$("hynext").onclick=()=>{oy++;render()};
     $("hrtit").textContent=full?"Piani ferie":"Piano ferie dei miei enti";
