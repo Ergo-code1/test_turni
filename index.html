@@ -1129,6 +1129,19 @@ function pfDiff(rep,Y){const c=pfOf(rep,Y);if(!c)return null;const P=hrP(Y),out=
   const d=+(now-was).toFixed(2);if(Math.abs(d)>P.toll)out.push(`${p.name} ${d>0?"+":"−"}${h1(Math.abs(d))} h`)}
  Object.keys(c.tot).forEach(id=>{if(!L.some(p=>p.id===+id)){const q=person(+id);out.push((q?q.name:"Persona "+id)+" −"+h1(c.tot[id])+" h")}});
  return out}
+// Verifica del piano in quel momento: per persona ore mancanti e ferie consecutive (stessi parametri della conferma)
+function pfVerify(rep,Y){const P=hrP(Y),rn=(S.reparti.find(r=>r.id===rep)||{}).name||"",rows=[];
+ for(const p of pfPeople(rep).slice().sort(pOrd)){const mo=(p.monte||{})[Y],ar=arrOf(p,Y)||0,o=pfOre(p,Y),L=[];
+  if(mo==null)L.push("ferie maturate "+Y+" non inserite");
+  else{const need=mo*P.pctMat/100+ar*P.pctArr/100,miss=+(need-o).toFixed(2);if(need>0&&miss>0.001)L.push(`mancano <b>${h1(miss)} h</b> <span class="muted">(pianificate ${h1(o)} h su ${h1(need)} h)</span>`)}
+  if(P.gOn!==false&&P.minGg>0){let run=0,best=0;for(let d=Y+"-"+P.gDal,e=Y+"-"+P.gAl;d<=e;d=add(d,1)){if(festDay(p,d)||isWe(d))continue;if(pfFull(p,d)){run++;best=Math.max(best,run)}else run=0}
+   if(best<P.minGg)L.push(`ferie consecutive <b>${best} gg</b> su ${P.minGg} richiesti`)}
+  if(L.length)rows.push(`<tr><td class="name">${esc(p.name)}</td><td style="text-align:left;white-space:normal;font-family:var(--sans,system-ui);font-size:13px">${L.join("<br>")}</td></tr>`)}
+ const s=$("sheet");s.innerHTML=`<div class="row" style="justify-content:space-between"><strong>Verifica piano ferie ${Y} · ${esc(rn)}</strong><button id="pvx">Chiudi</button></div>
+  <p class="muted">Situazione in questo momento (ore approvate + in attesa). ${P.pctMat}% delle maturate + ${P.pctArr}% del residuo anni precedenti${P.gOn!==false&&P.minGg?`; almeno ${P.minGg} gg lavorativi consecutivi tra ${fmt(Y+"-"+P.gDal)} e ${fmt(Y+"-"+P.gAl)}`:""}.</p>
+  ${rows.length?`<div class="scroll"><table class="ore"><tr><th class="name">Persona</th><th style="text-align:left">Anomalia</th></tr>${rows.join("")}</table></div><p class="muted">${rows.length} ${rows.length===1?"persona":"persone"} da sistemare prima della conferma.</p>`
+   :`<p class="hrgood">✓ Nessuna anomalia: il piano rispetta i parametri e si può confermare.</p>`}`;
+ s.hidden=false;$("pvx").onclick=closeSheet}
 function pfConfirm(rep,Y){const an=pfCheck(rep,Y);if(an.length){const L=[...new Set(an.map(x=>x.split(":")[0]))];toast("Piano non confermabile. Non rispettano i parametri HR: "+L.join(", "),8000);return}
  S.pf=S.pf||{};S.pf[pfK(rep,Y)]={at:todayIso,by:me&&person(me)?person(me).name:"admin",tot:Object.fromEntries(pfPeople(rep).map(p=>[p.id,pfOre(p,Y)]))};save();toast("Piano ferie "+Y+" confermato");render()}
 const feFlag=()=>me?!!(person(me)||{}).fe:ro?!!(vwr()||{}).fe:false;
@@ -1904,7 +1917,8 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
       if(c)conf=`<span class="hrok">✓</span> <span class="muted">${fmt(c.at)} · ${c.by}</span>${P.scad&&c.at>Y+"-"+P.scad?` <span class="hrlate">confermato in ritardo</span>`:""}${can?` <button class="ghost" data-pfr="${r.id}">Annulla</button>`:""}`;
       else conf=`<span class="hrno">✕</span> Piano non confermato`+(can?` <button data-pfc="${r.id}" style="margin-left:8px">Conferma piano ferie ${Y}</button>`:"");
       const ris=!c?'<span class="muted">–</span>':d.length?`<div class="hrbad"><strong>Piano non rispettato</strong>${full&&rs!=="–"?" · responsabile: "+rs:""}<ul>${d.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:'<span class="hrgood">Piano rispettato</span>';
-      return `<tr><td class="name">${r.name}</td>${full?`<td class="name" style="font-weight:400">${rs}</td>`:""}<td class="name" style="font-weight:400;white-space:normal">${conf}</td><td class="name" style="font-weight:400;white-space:normal">${ris}</td></tr>`}).join(""):`<tr><td colspan="4" class="muted">Nessun ente con persone.</td></tr>`);
+      return `<tr><td class="name">${r.name}${mine.includes(r.id)&&me?` <button class="ghost" data-pfv="${r.id}" style="margin-left:6px" title="Anomalie del piano in questo momento">Verifica</button>`:""}</td>${full?`<td class="name" style="font-weight:400">${rs}</td>`:""}<td class="name" style="font-weight:400;white-space:normal">${conf}</td><td class="name" style="font-weight:400;white-space:normal">${ris}</td></tr>`}).join(""):`<tr><td colspan="4" class="muted">Nessun ente con persone.</td></tr>`);
+    $("hrt").querySelectorAll("[data-pfv]").forEach(b=>b.onclick=()=>pfVerify(+b.dataset.pfv,Y));
     $("hrt").querySelectorAll("[data-pfc]").forEach(b=>b.onclick=()=>pfConfirm(+b.dataset.pfc,Y));
     $("hrt").querySelectorAll("[data-pfr]").forEach(b=>b.onclick=()=>confirm2(b,()=>{delete S.pf[pfK(+b.dataset.pfr,Y)];save();toast("Conferma annullata");render()}));
     $("hrpd").hidden=!full;
