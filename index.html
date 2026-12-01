@@ -1102,7 +1102,7 @@ const HRP0={pctMat:100,pctArr:10,gOn:true,minGg:10,gDal:"01-01",gAl:"12-31",toll
 // Parametri per anno (S.hrpY[anno]); se l'anno non ha parametri propri valgono quelli dell'ultimo anno precedente impostato
 const hrSrc=Y=>{const b=S.hrpY||{};if(b[Y])return[b[Y],Y];const k=Object.keys(b).map(Number).filter(k=>k<Y).sort((a,c)=>a-c).pop();return k?[b[k],k]:[S.hrp||{},null]};
 const hrP=Y=>Object.assign({},HRP0,hrSrc(Y==null?oy:Y)[0]);
-const hrSet=(Y,o)=>{S.hrpY=S.hrpY||{};S.hrpY[Y]=Object.assign(hrP(Y),o);save()};
+const hrSet=(Y,o)=>{S.hrpY=S.hrpY||{};S.hrpY[Y]=Object.assign(hrP(Y),o);pfWatch(null);save()};
 const pfK=(rep,Y)=>rep+"_"+Y;
 const pfOf=(rep,Y)=>(S.pf||{})[pfK(rep,Y)]||null;
 const pfPeople=rep=>S.people.filter(p=>inGrid(p)&&p.rep===rep);
@@ -1335,7 +1335,8 @@ var FCM_SW="firebase-messaging-sw.js";     // service worker che riceve le notif
 var NB=null,MODQ=null,MODT=null,COMOFF=null,COMK=null,COM={},PUSHM=null;
 var myPid=()=>LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):0;
 var comSend=()=>LOGGED==="a"||(LOGGED&&LOGGED[0]==="p"&&!!(person(+LOGGED.slice(1))||{}).hr)||(LOGGED&&LOGGED[0]==="v"&&!!((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).hr);
-var comTab=()=>!!LOGGED&&(myPid()>0||comSend());
+var tokId=()=>LOGGED&&LOGGED[0]==="p"?+LOGGED.slice(1):LOGGED&&LOGGED[0]==="v"&&((S.viewers||[]).find(v=>v.id===+LOGGED.slice(1))||{}).ctl?-(+LOGGED.slice(1)):0;
+var comTab=()=>!!LOGGED&&(myPid()>0||comSend()||tokId()<0);
 var fbOn=()=>TFD.kind==="firebase"&&TFD.fb&&TFD.fb.auth.currentUser;
 var nbSnap=()=>({r:new Map((S.reqs||[]).map(r=>[r.id,JSON.stringify(r)])),o:Object.assign({},S.ov||{})});
 function nbReset(){try{NB=nbSnap()}catch(e){NB=null}}
@@ -1343,9 +1344,21 @@ var rqLab=r=>{const d=(r.days||[]).slice().sort(),a=d[0],b=d[d.length-1];return 
 var ovLab=v=>v==null||v===""?"turno standard":typeof v==="string"?v:(v.code||v.c||JSON.stringify(v));
 // giorni troppo vecchi (archivi caricati dopo) non generano avvisi di modifica
 var nbOld=d=>{const t=new Date();t.setDate(t.getDate()-45);return String(d||"")<t.toISOString().slice(0,10)};
+// Controller e notifica "piano ferie non rispettato"
+var pfCtl=()=>[...S.people.filter(p=>p.ctl).map(p=>({k:"p"+p.id,n:p.name})),...(S.viewers||[]).filter(v=>v.ctl).map(v=>({k:"v"+v.id,n:v.name}))].sort((a,b)=>a.n.localeCompare(b.n));
+var pfToIds=()=>(S.pfTo||[]).filter(k=>pfCtl().some(c=>c.k===k)).map(k=>k[0]==="v"?-(+k.slice(1)):+k.slice(1));
+function pfWatch(reps){try{if(!S.pf)return;S.pfSt=S.pfSt||{};
+ Object.keys(S.pfSt).forEach(k=>{if(!S.pf[k])delete S.pfSt[k]});
+ for(const k of Object.keys(S.pf)){const i=k.lastIndexOf("_"),rep=+k.slice(0,i),Y=+k.slice(i+1);if(reps&&!reps.has(rep))continue;
+  const d=pfDiff(rep,Y)||[],ko=d.length>0,was=S.pfSt[k]==="ko";if(ko===was)continue;
+  if(ko)S.pfSt[k]="ko";else delete S.pfSt[k];
+  const to=pfToIds(),rn=(S.reparti.find(r=>r.id===rep)||{}).name||"Ente";if(!to.length)continue;
+  const rs=pfResp(rep).map(x=>x.name).join(", ");
+  coda({to,tit:ko?"Piano ferie non rispettato":"Piano ferie di nuovo rispettato",txt:rn+" "+Y+(ko?": "+d.slice(0,3).join(", ")+(d.length>3?"…":""):"")+(rs?" · resp. "+rs:""),k:"pf",by:""})}
+}catch(e){console.warn("piano ferie",e)}}
 function nbDiff(){
  if(!LOGGED||LOGGED[0]==="v"||!NB){NB=nbSnap();return}
- const cur=nbSnap(),act=myPid(),an=act?(person(act)||{}).name||"":"Amministratore";
+ const NB0=NB,cur=nbSnap(),act=myPid(),an=act?(person(act)||{}).name||"":"Amministratore";
  const ev=(to,tit,txt,k)=>{to=[...new Set(to)].filter(x=>x&&x!==act);if(to.length)coda({to,tit,txt,k,by:an})};
  for(const [id,js] of cur.r){const r=JSON.parse(js),o=NB.r.get(id);if(o===js)continue;const q=person(r.pid);if(!q)continue;
   if(!o){if(r.pid===act&&r.st==="wait")ev(approvers(q).map(x=>x.id),"Nuova richiesta",q.name+": "+rqLab(r),"rq");
@@ -1359,7 +1372,7 @@ function nbDiff(){
  const ks=new Set([...Object.keys(NB.o),...Object.keys(cur.o)]);
  for(const k of ks){const a=NB.o[k],b=cur.o[k];if(JSON.stringify(a)===JSON.stringify(b))continue;const i=k.indexOf("|"),pid=+k.slice(0,i),d=k.slice(i+1);
   if(pid&&pid!==act&&person(pid)&&!nbOld(d))modAdd(pid,fmt(d)+": "+ovLab(a)+" → "+ovLab(b))}
- NB=cur}
+ NB=cur;{const R=new Set();for(const [id,js] of cur.r){if(NB0.r.get(id)!==js){const q=person(JSON.parse(js).pid);if(q)R.add(q.rep)}}for(const [id,o] of NB0.r)if(!cur.r.has(id)){const q=person(JSON.parse(o).pid);if(q)R.add(q.rep)}if(R.size)pfWatch(R)}}
 // modifiche raggruppate per persona: invio 1 minuto dopo l'ultima (anche alla chiusura dell'app o al prossimo avvio)
 function modLoad(){if(MODQ)return MODQ;try{MODQ=JSON.parse(localStorage.getItem("tf-modq")||"{}")}catch(e){MODQ={}}return MODQ}
 function modSave(){try{localStorage.setItem("tf-modq",JSON.stringify(MODQ||{}))}catch(e){}}
@@ -1384,7 +1397,7 @@ function fileData(f){return new Promise((ok,ko)=>{const r=new FileReader();r.one
  const img=new Image();img.onerror=()=>ok(r.result);img.onload=()=>{let m=1800,q=.85,out=r.result;for(let i=0;i<12&&out.length>CFMAX*1.33;i++){const c=document.createElement("canvas"),sc=Math.min(1,m/Math.max(img.width,img.height));
   c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",q);if(q>.5)q-=.1;else m=Math.round(m*.8)}ok(out)};img.src=r.result};r.readAsDataURL(f)})}
 async function pushOn(quiet){try{
- if(!fbOn()||!myPid())return;
+ if(!fbOn()||!tokId())return;
  if(!pushSup()){if(!quiet)toast(isIOS()&&!isStand()?"Su iPhone: prima aggiungi l'app alla schermata Home (Condividi → Aggiungi alla schermata Home) e aprila da lì":"Questo browser non supporta le notifiche",8000);return}
  if(!VAPID){if(!quiet)toast("Notifiche non ancora configurate dall'amministratore");return}
  const perm=quiet?Notification.permission:await Notification.requestPermission();
@@ -1392,7 +1405,7 @@ async function pushOn(quiet){try{
  const m=await needFcm(),reg=await navigator.serviceWorker.register(FCM_SW);await navigator.serviceWorker.ready;
  const t=await m.getToken({vapidKey:VAPID,serviceWorkerRegistration:reg});if(!t)throw new Error("token vuoto");
  const FV=firebase.firestore.FieldValue,uid=TFD.fb.auth.currentUser.uid,old=localStorage.getItem(pushKey());
- const d={pid:myPid(),t:FV.arrayUnion(t),at:FV.serverTimestamp()};
+ const d={pid:tokId(),t:FV.arrayUnion(t),at:FV.serverTimestamp()};
  await TFD.fb.db.doc(NC.tok+"/"+uid).set(d,{merge:true});
  if(old&&old!==t)TFD.fb.db.doc(NC.tok+"/"+uid).update({t:FV.arrayRemove(old)}).catch(()=>{});
  localStorage.setItem(pushKey(),t);if(!quiet)toast("Notifiche attivate su questo dispositivo");comRender()
@@ -1406,13 +1419,13 @@ async function pushOff(){await pushDrop();toast("Notifiche disattivate su questo
 function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED)return;COMK=LOGGED;if(COMOFF)COMOFF();COM={};
  const c=TFD.fb.db.collection(NC.com),q=comSend()?c:c.where("rc","array-contains",myPid());
  COMOFF=q.onSnapshot(sn=>{sn.docChanges().forEach(x=>{if(x.type==="removed")delete COM[x.doc.id];else COM[x.doc.id]=Object.assign({id:x.doc.id},x.doc.data({serverTimestamps:"estimate"}))});comBadge();if(tab==="com")comRender()},e=>console.warn("comunicazioni",e));
- setTimeout(()=>{modFlush();if(myPid()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
+ setTimeout(()=>{modFlush();if(tokId()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
 // prima volta dopo l'accesso: chiede una sola volta se attivare le notifiche (poi resta il pulsante nella scheda Avvisi)
-function pushAsk(){try{if(!myPid()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
+function pushAsk(){try{if(!tokId()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
  const ios=isIOS()&&!isStand();if(!ios&&(!pushSup()||Notification.permission!=="default"))return;
  const s=$("sheet");if(!s.hidden)return;localStorage.setItem("tf-pask-"+TFD.fb.auth.currentUser.uid,"1");
  s.innerHTML=`<div class="pwbox"><strong>Notifiche</strong>${ios?`<span>Per ricevere le notifiche su iPhone: in Safari tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>, poi apri l'app dall'icona e attivale dalla scheda <b>Avvisi</b>.</span><div class="row"><button class="pri" id="pkno">Ho capito</button></div>`
-  :`<span>Vuoi ricevere un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni?</span><span class="muted">Potrai attivarle o disattivarle quando vuoi dalla scheda Avvisi.</span><div class="row"><button class="pri" id="pkok">Attiva</button><button id="pkno">Non ora</button></div>`}</div>`;
+  :`<span>${myPid()?"Vuoi ricevere un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni?":"Vuoi ricevere un avviso quando un piano ferie non è rispettato?"}</span><span class="muted">Potrai attivarle o disattivarle quando vuoi dalla scheda Avvisi.</span><div class="row"><button class="pri" id="pkok">Attiva</button><button id="pkno">Non ora</button></div>`}</div>`;
  s.hidden=false;$("pkno").onclick=closeSheet;if($("pkok"))$("pkok").onclick=()=>{closeSheet();pushOn(false)}}catch(e){console.warn(e)}}
 
 var comAt=c=>c.at&&c.at.toDate?c.at.toDate():new Date();
@@ -1422,8 +1435,8 @@ function comBadge(){const b=$("bdgc");if(!b)return;const n=LOGGED?comUnread():0;
 var CF={dest:"all",reps:[]};
 function comRender(){if(!$("clist"))return;const pid=myPid(),cs=comSend();
  // stato notifiche
- const ps=$("pushs");$("pushc").hidden=!pid;
- if(pid){const on=!!localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted",den=pushSup()&&Notification.permission==="denied";
+ const ps=$("pushs"),tid=tokId();$("pushc").hidden=!tid;
+ if(tid){const on=!!localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted",den=pushSup()&&Notification.permission==="denied";
   ps.innerHTML=on?`<p>✅ Attive: ricevi un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni.</p><button id="pushx">Disattiva su questo dispositivo</button>`
    :`<p class="muted">${den?"Le notifiche sono bloccate per questo sito: riattivale dalle impostazioni del browser, poi premi Attiva.":isIOS()&&!isStand()?"Su iPhone le notifiche arrivano solo se apri l'app dalla schermata Home: in Safari tocca Condividi → Aggiungi alla schermata Home, poi apri l'app da lì e premi Attiva.":"Ricevi un avviso anche ad app chiusa."}</p><button class="pri" id="pusho">Attiva notifiche</button>`;
   if($("pusho"))$("pusho").onclick=()=>pushOn(false);if($("pushx"))$("pushx").onclick=()=>pushOff()}
@@ -1895,7 +1908,11 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
        <div class="hrf"><label>Conferma entro il</label>${dt("scad")}</div>
        <div class="hrf"><label>Scostamento ammesso</label>${num("toll","h a persona",'step="0.5"')}</div>
        <p class="hrx">Dopo la conferma, differenze entro questa soglia contano come piano rispettato.</p></section>
+      <section class="hrpc"><h4><span class="hri">🔔</span>Notifica se il piano non è rispettato</h4>
+       ${pfCtl().length?pfCtl().map(c=>`<label class="chk"><input type="checkbox" data-pfto="${c.k}"${(S.pfTo||[]).includes(c.k)?" checked":""}> ${esc(c.n)}${c.k[0]==="v"?' <span class="muted">(visualizzatore)</span>':""}</label>`).join(""):'<p class="muted">Nessun controller: metti la spunta "Controller" nella scheda della persona o del visualizzatore.</p>'}
+       <p class="hrx">Vale per tutti gli anni. Parte una notifica quando un piano confermato diventa "non rispettato" e quando torna rispettato.</p></section>
      </div>`;
+    $("hrp").querySelectorAll("[data-pfto]").forEach(c=>c.onchange=()=>{const k=c.dataset.pfto;S.pfTo=(S.pfTo||[]).filter(x=>x!==k);if(c.checked)S.pfTo.push(k);save();toast("Salvato")});
     $("hrgon").onchange=e=>{hrSet(Y,{gOn:e.target.checked});toast(e.target.checked?"Regola ferie consecutive attivata":"Regola ferie consecutive disattivata");render()};
     $("hpyp").onclick=()=>{if(oy<=APP0Y)return;oy--;render()};$("hpyn").onclick=()=>{oy++;render()};
     $("hrp").querySelectorAll("[data-hp]").forEach(i=>i.onchange=()=>{hrSet(Y,{[i.dataset.hp]:+i.value||0});toast("Parametro "+Y+" salvato");render()});
@@ -2032,7 +2049,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
         ${inGrid(p)?`<label class="chk wide"><input type="checkbox" id="psw${p.id}" data-sw="${p.id}"${p.sw?" checked":""}> Può chiedere smart working</label>`:""}
       </div>
       ${me||ro?"":`<label class="chk wide"><input type="checkbox" data-pvw="${p.id}"${pVw(p)?" checked":""}> <span><strong>Diritti da visualizzatore</strong> · vede tutti gli enti, i veri motivi delle assenze e le ore di tutti</span></label>`}
-      ${me||ro?"":`<label class="chk wide"><input type="checkbox" data-fe="${p.id}"${p.fe?" checked":""}> <span><strong>Modifica giorni festivi</strong> · può aggiungere e togliere i festivi (valgono per tutti)</span></label><label class="chk wide"><input type="checkbox" data-phr="${p.id}"${p.hr?" checked":""}> <span><strong>HR</strong> · vede lo stato dei piani ferie di tutti gli enti e ne imposta i parametri</span></label>`}
+      ${me||ro?"":`<label class="chk wide"><input type="checkbox" data-fe="${p.id}"${p.fe?" checked":""}> <span><strong>Modifica giorni festivi</strong> · può aggiungere e togliere i festivi (valgono per tutti)</span></label><label class="chk wide"><input type="checkbox" data-phr="${p.id}"${p.hr?" checked":""}> <span><strong>HR</strong> · vede lo stato dei piani ferie di tutti gli enti e ne imposta i parametri</span></label><label class="chk wide"><input type="checkbox" data-pctl="${p.id}"${p.ctl?" checked":""}> <span><strong>Controller</strong> · può ricevere la notifica "piano ferie non rispettato" (si sceglie in HR → Parametri)</span></label>`}
       ${planOnly()?"":`<label class="chk wide pianf"><input type="checkbox" id="ppi${p.id}" data-pian="${p.id}"${p.pian?" checked":""}> <span><strong>Pianificatore</strong> · vede Turni (Montastampi, Regole, Giro turni) e Impostazioni solo degli enti scelti</span></label>${p.pian?`<div class="chips"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="ppr${p.id}_${r.id}" data-ppr="${p.id}" value="${r.id}"${(pianOf(p)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`}
       ${lvl(p)>1||(p.reps||[]).length?`<div class="chips"><span class="cl">Responsabile anche di</span>${RP().filter(r=>r.id!==p.rep).map(r=>`<label class="chip"><input type="checkbox" id="ps${p.id}_${r.id}" data-seg="${p.id}" value="${r.id}"${(p.reps||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")||'<span class="muted">—</span>'}</div>`:""}
       <div class="chips"><span class="cl">Può vedere</span>${RP().map(r=>`<label class="chip"><input type="checkbox" id="pv${p.id}_${r.id}" data-see="${p.id}" value="${r.id}"${seeOf(p).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>
@@ -2061,6 +2078,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     $("ppl").querySelectorAll("[data-np]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.np);if(c.checked){p.acc.nopw=true;delete p.acc.must;delete p.acc.tmp}else{delete p.acc.nopw;p.acc.must=true;p.acc.tmp=genPw()}logIt(p.id,c.checked?"accesso senza password":"accesso con password");save();toast(c.checked?"Ora entra senza password":"Password provvisoria creata");render()});
     $("ppl").querySelectorAll("[data-ra]").forEach(b=>b.onclick=()=>confirm2(b,()=>{const p=person(+b.dataset.ra);delete p.acc;logIt(p.id,"accesso tolto");save();toast("Accesso tolto");render()}));
     $("ppl").querySelectorAll("[data-pvw]").forEach(c=>c.onchange=()=>{const id=+c.dataset.pvw;MCFG.pmot=(MCFG.pmot||[]).filter(z=>z!==id);if(c.checked)MCFG.pmot.push(id);mSaveCfg();render()});
+ $("ppl").querySelectorAll("[data-pctl]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.pctl);if(c.checked)p.ctl=true;else{delete p.ctl;S.pfTo=(S.pfTo||[]).filter(k=>k!=="p"+p.id)}save();toast(c.checked?p.name+" è controller":"Spunta Controller tolta")});
  $("ppl").querySelectorAll("[data-phr]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.phr);if(c.checked)p.hr=true;else delete p.hr;save();toast(c.checked?p.name+" è HR":"Spunta HR tolta")});
  $("ppl").querySelectorAll("[data-fe]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.fe);if(c.checked)p.fe=true;else delete p.fe;save();toast(c.checked?p.name+" può modificare i festivi":"Permesso festivi tolto")});
  $("ppl").querySelectorAll("[data-pian]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.pian);p.pian=c.checked;if(c.checked&&!(p.pianR||[]).length)p.pianR=p.rep?[p.rep]:[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?p.name+" ora è pianificatore":"Funzione pianificatore tolta a "+p.name);render()});
@@ -2112,13 +2130,13 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
     if(FBM){const n=fbPending();$("fbsn").textContent=n?n+" da attivare":"tutti attivi";$("fbsb").onclick=()=>fbSync(true)}else $("fbsr").hidden=true;
     {const L=S.people.filter(p=>p.acc).sort((x,y)=>surn(x.name).localeCompare(surn(y.name),"it"));$("codes").innerHTML=L.length?L.map(p=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${p.name} <span class="muted">· ${repName(p.rep)}${FBM&&!p.acc.uid?" · da attivare":p.acc.must?" · primo accesso da fare":""}</span></span><span><code>${p.acc.user}</code>${p.acc.email?` <span class="muted">· ${p.acc.email}</span>`:""}</span></div>`).join(""):'<p class="muted">Nessun accesso creato.</p>'}
     if((S.viewers||[]).length)$("codes").insertAdjacentHTML("beforeend",`<div class="cl" style="margin-top:6px">Sola lettura</div>`+[...S.viewers].sort((x,y)=>surn(x.name).localeCompare(surn(y.name),"it")).map(v=>`<div class="row" style="justify-content:space-between;padding:3px 0"><span>${v.name} <span class="muted">· sola lettura${FBM&&!v.uid?" · da attivare":v.must?" · primo accesso da fare":""}</span></span><span><code>${v.fbu||v.user||"—"}</code>${v.email?` <span class="muted">· ${v.email}</span>`:""}</span></div>`).join(""));
-    $("vws").innerHTML=S.viewers.length?S.viewers.map(v=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${v.name} <span class="ro">sola lettura</span></span><button data-vr="${v.id}" aria-label="Togli ${v.name}">✕</button></div>${vAccHtml(v)}<div class="row" style="padding:0 0 8px;gap:10px"><label class="chk"><input type="checkbox" id="vpi${v.id}" data-vpian="${v.id}"${v.pian?" checked":""}> Pianificatore</label><label class="chk"><input type="checkbox" data-vfe="${v.id}"${v.fe?" checked":""}> Modifica festivi</label><label class="chk"><input type="checkbox" data-vhr="${v.id}"${v.hr?" checked":""}> HR</label><label class="chk"><input type="checkbox" data-vmot="${v.id}"${MCFG.vmot.includes(v.id)?" checked":""}> Vede motivi assenza</label><span class="row" style="gap:6px;margin-left:auto"><select id="vtr${v.id}" aria-label="Ente">${S.reparti.filter(r=>!isAutoRep(r)).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</select><button data-vtr="${v.id}" title="Diventa persona dell'ente scelto mantenendo nome utente e password">Trasforma in persona</button></span></div>${v.pian?`<div class="chips" style="padding-bottom:8px"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="vrp${v.id}_${r.id}" data-vrep="${v.id}" value="${r.id}"${(pianOf(v)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`).join(""):'<p class="muted">Nessun utente in sola lettura.</p>';
+    $("vws").innerHTML=S.viewers.length?S.viewers.map(v=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span>${v.name} <span class="ro">sola lettura</span></span><button data-vr="${v.id}" aria-label="Togli ${v.name}">✕</button></div>${vAccHtml(v)}<div class="row" style="padding:0 0 8px;gap:10px"><label class="chk"><input type="checkbox" id="vpi${v.id}" data-vpian="${v.id}"${v.pian?" checked":""}> Pianificatore</label><label class="chk"><input type="checkbox" data-vfe="${v.id}"${v.fe?" checked":""}> Modifica festivi</label><label class="chk"><input type="checkbox" data-vhr="${v.id}"${v.hr?" checked":""}> HR</label><label class="chk"><input type="checkbox" data-vctl="${v.id}"${v.ctl?" checked":""}> Controller</label><label class="chk"><input type="checkbox" data-vmot="${v.id}"${MCFG.vmot.includes(v.id)?" checked":""}> Vede motivi assenza</label><span class="row" style="gap:6px;margin-left:auto"><select id="vtr${v.id}" aria-label="Ente">${S.reparti.filter(r=>!isAutoRep(r)).map(r=>`<option value="${r.id}">${r.name}</option>`).join("")}</select><button data-vtr="${v.id}" title="Diventa persona dell'ente scelto mantenendo nome utente e password">Trasforma in persona</button></span></div>${v.pian?`<div class="chips" style="padding-bottom:8px"><span class="cl">Pianifica</span>${S.reparti.map(r=>`<label class="chip"><input type="checkbox" id="vrp${v.id}_${r.id}" data-vrep="${v.id}" value="${r.id}"${(pianOf(v)||[]).includes(r.id)?" checked":""}>${r.name}</label>`).join("")}</div>`:""}`).join(""):'<p class="muted">Nessun utente in sola lettura.</p>';
     $("vws").querySelectorAll("[data-vmot]").forEach(c=>c.onchange=()=>{const id=+c.dataset.vmot;MCFG.vmot=MCFG.vmot.filter(z=>z!==id);if(c.checked)MCFG.vmot.push(id);mSaveCfg()});
     $("vws").querySelectorAll("[data-vtr]").forEach(b=>b.onclick=()=>confirm2(b,async()=>{const v=S.viewers.find(x=>x.id==b.dataset.vtr);if(!v)return;const rep=+$("vtr"+v.id).value;
    const id=Math.max(0,...S.people.map(p=>p.id))+1,u=v.fbu||v.user;
    if(FBM&&v.uid){if(!TFD.fb)return toast("Collegamento a Firebase non pronto: riprova tra poco");try{await TFD.fb.db.doc("utenti/"+v.uid).set({user:u,pid:id})}catch(e){return toast("Non riuscito: "+(e.code||e.message))}}
    const np={id,name:v.name,prof:"standard",off:0,rep,in:todayIso,chg:[{from:todayIso,prof:"standard",ingr:true}],acc:Object.assign({user:u,must:!!v.must},v.fbu?{fbu:v.fbu}:{},v.uid?{uid:v.uid}:{},v.must?{tmp:PW0}:{})};
-   if(v.fe)np.fe=true;if(v.hr)np.hr=true;if(v.pian){np.pian=true;if(v.pianR)np.pianR=v.pianR.slice()}
+   if(v.fe)np.fe=true;if(v.hr)np.hr=true;if(v.ctl)np.ctl=true;if(S.pfTo)S.pfTo=S.pfTo.map(k=>k==="v"+v.id?"p"+id:k);if(v.pian){np.pian=true;if(v.pianR)np.pianR=v.pianR.slice()}
    S.people.push(np);S.viewers=S.viewers.filter(x=>x!==v);
    if(MCFG.vmot.includes(v.id)){MCFG.vmot=MCFG.vmot.filter(x=>x!==v.id);MCFG.pmot=(MCFG.pmot||[]).concat([id]);if(TFD.fb)TFD.fb.db.doc(MCFGD).set(MCFG).catch(()=>{})}
    logIt(id,"da sola lettura a persona di "+repName(rep));save();fillWho();toast(v.name+" ora è persona di "+repName(rep)+" · stesso nome utente ("+u+") e stessa password");render()}));
@@ -2126,6 +2144,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
   if(FBM){const old=v.uid;delete v.uid;v.must=true;if(old&&TFD.fb)TFD.fb.db.doc("utenti/"+old).delete().catch(()=>{});save();toast("Ora elimina l'utente "+u+" in Firebase (Authentication → Users), poi premi Attiva accessi");render();return}
   v.must=true;save();toast("Password riportata a 123 per "+v.name);render()}));
  $("vws").querySelectorAll("[data-vos]").forEach(c=>c.onchange=()=>{const o=new Set(S.oreSee||[]);if(c.checked)o.add(c.dataset.vos);else o.delete(c.dataset.vos);S.oreSee=[...o];save();toast("Salvato");render()});
+ $("vws").querySelectorAll("[data-vctl]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vctl);if(c.checked)v.ctl=true;else{delete v.ctl;S.pfTo=(S.pfTo||[]).filter(k=>k!=="v"+v.id)}save();toast(c.checked?v.name+" è controller":"Spunta Controller tolta")});
  $("vws").querySelectorAll("[data-vhr]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vhr);if(c.checked)v.hr=true;else delete v.hr;save();toast(c.checked?v.name+" è HR":"Spunta HR tolta")});
  $("vws").querySelectorAll("[data-vfe]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vfe);if(c.checked)v.fe=true;else delete v.fe;save();toast(c.checked?v.name+" può modificare i festivi":"Permesso festivi tolto")});
  $("vws").querySelectorAll("[data-vpian]").forEach(c=>c.onchange=()=>{const v=S.viewers.find(x=>x.id==c.dataset.vpian);v.pian=c.checked;if(v.pian&&!(v.pianR||[]).length)v.pianR=[(S.reparti[0]||{}).id];save();fillWho();toast(c.checked?v.name+" ora è pianificatore":"Funzione pianificatore tolta");render()});
