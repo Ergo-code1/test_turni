@@ -325,6 +325,17 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 .archip{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:99px;padding:2px 4px 2px 8px;font-size:12px}
 .archip i{width:10px;height:10px;border-radius:3px;background:var(--ac)}
 .archip input{border:0;background:none;padding:2px;width:auto;min-width:60px;font-size:12px}
+@media (max-width:700px){
+ #hrt,#hrt tbody,#hrt tr,#hrt td{display:block;width:auto}
+ #hrt tr:first-child{display:none}
+ #hrt tr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;background:var(--panel,transparent)}
+ #hrt td{border:0!important;padding:4px 0!important;white-space:normal!important;text-align:left!important;position:static!important}
+ #hrt td.name:first-child{font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-bottom:6px!important}
+ #hrt td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:2px}
+ #hrt button{margin:6px 0 0!important;white-space:normal}
+ #hrt td [data-pfc]{display:block;width:100%}
+ .hrbad ul{padding-left:18px;margin:4px 0}
+}
 </style>
 
 </head><body><div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(135deg,#c2410c 0 18px,#ea580c 18px 36px);color:#fff;font:700 14px system-ui;padding:8px 12px;text-align:center;letter-spacing:.02em;box-shadow:0 2px 6px #0005">⚠ AMBIENTE DI TEST — non è l'app in uso. Le modifiche NON vengono salvate (restano finché non ricarichi) · base 16.0.0 · build 12 · notifiche e Avvisi reali (solo tra chi usa il test)</div>
@@ -1917,7 +1928,7 @@ function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TF
       if(c)conf=`<span class="hrok">✓</span> <span class="muted">${fmt(c.at)} · ${c.by}</span>${P.scad&&c.at>Y+"-"+P.scad?` <span class="hrlate">confermato in ritardo</span>`:""}${can?` <button class="ghost" data-pfr="${r.id}">Annulla</button>`:""}`;
       else conf=`<span class="hrno">✕</span> Piano non confermato`+(can?` <button data-pfc="${r.id}" style="margin-left:8px">Conferma piano ferie ${Y}</button>`:"");
       const ris=!c?'<span class="muted">–</span>':d.length?`<div class="hrbad"><strong>Piano non rispettato</strong>${full&&rs!=="–"?" · responsabile: "+rs:""}<ul>${d.map(x=>`<li>${x}</li>`).join("")}</ul></div>`:'<span class="hrgood">Piano rispettato</span>';
-      return `<tr><td class="name">${r.name}${mine.includes(r.id)&&me?` <button class="ghost" data-pfv="${r.id}" style="margin-left:6px" title="Anomalie del piano in questo momento">Verifica</button>`:""}</td>${full?`<td class="name" style="font-weight:400">${rs}</td>`:""}<td class="name" style="font-weight:400;white-space:normal">${conf}</td><td class="name" style="font-weight:400;white-space:normal">${ris}</td></tr>`}).join(""):`<tr><td colspan="4" class="muted">Nessun ente con persone.</td></tr>`);
+      return `<tr><td class="name">${r.name}${mine.includes(r.id)&&me?` <button class="ghost" data-pfv="${r.id}" style="margin-left:6px" title="Anomalie del piano in questo momento">Verifica</button>`:""}</td>${full?`<td class="name" data-l="Responsabile" style="font-weight:400">${rs}</td>`:""}<td class="name" data-l="Piano confermato" style="font-weight:400;white-space:normal">${conf}</td><td class="name" data-l="Rispetto del piano" style="font-weight:400;white-space:normal">${ris}</td></tr>`}).join(""):`<tr><td colspan="4" class="muted">Nessun ente con persone.</td></tr>`);
     $("hrt").querySelectorAll("[data-pfv]").forEach(b=>b.onclick=()=>pfVerify(+b.dataset.pfv,Y));
     $("hrt").querySelectorAll("[data-pfc]").forEach(b=>b.onclick=()=>pfConfirm(+b.dataset.pfc,Y));
     $("hrt").querySelectorAll("[data-pfr]").forEach(b=>b.onclick=()=>confirm2(b,()=>{delete S.pf[pfK(+b.dataset.pfr,Y)];save();toast("Conferma annullata");render()}));
