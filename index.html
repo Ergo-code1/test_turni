@@ -1406,7 +1406,15 @@ async function pushOff(){await pushDrop();toast("Notifiche disattivate su questo
 function comStart(){if(!fbOn()||!LOGGED||COMK===LOGGED)return;COMK=LOGGED;if(COMOFF)COMOFF();COM={};
  const c=TFD.fb.db.collection(NC.com),q=comSend()?c:c.where("rc","array-contains",myPid());
  COMOFF=q.onSnapshot(sn=>{sn.docChanges().forEach(x=>{if(x.type==="removed")delete COM[x.doc.id];else COM[x.doc.id]=Object.assign({id:x.doc.id},x.doc.data({serverTimestamps:"estimate"}))});comBadge();if(tab==="com")comRender()},e=>console.warn("comunicazioni",e));
- setTimeout(()=>{modFlush();if(myPid()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true)},3000)}
+ setTimeout(()=>{modFlush();if(myPid()&&localStorage.getItem(pushKey())&&pushSup()&&Notification.permission==="granted")pushOn(true);else pushAsk()},3000)}
+// prima volta dopo l'accesso: chiede una sola volta se attivare le notifiche (poi resta il pulsante nella scheda Avvisi)
+function pushAsk(){try{if(!myPid()||!fbOn()||localStorage.getItem(pushKey())||localStorage.getItem("tf-pask-"+TFD.fb.auth.currentUser.uid))return;
+ const ios=isIOS()&&!isStand();if(!ios&&(!pushSup()||Notification.permission!=="default"))return;
+ const s=$("sheet");if(!s.hidden)return;localStorage.setItem("tf-pask-"+TFD.fb.auth.currentUser.uid,"1");
+ s.innerHTML=`<div class="pwbox"><strong>Notifiche</strong>${ios?`<span>Per ricevere le notifiche su iPhone: in Safari tocca <b>Condividi</b> → <b>Aggiungi alla schermata Home</b>, poi apri l'app dall'icona e attivale dalla scheda <b>Avvisi</b>.</span><div class="row"><button class="pri" id="pkno">Ho capito</button></div>`
+  :`<span>Vuoi ricevere un avviso per richieste, esiti, modifiche ai tuoi turni e comunicazioni?</span><span class="muted">Potrai attivarle o disattivarle quando vuoi dalla scheda Avvisi.</span><div class="row"><button class="pri" id="pkok">Attiva</button><button id="pkno">Non ora</button></div>`}</div>`;
+ s.hidden=false;$("pkno").onclick=closeSheet;if($("pkok"))$("pkok").onclick=()=>{closeSheet();pushOn(false)}}catch(e){console.warn(e)}}
+
 var comAt=c=>c.at&&c.at.toDate?c.at.toDate():new Date();
 var comMine=()=>Object.values(COM).filter(c=>myPid()&&(c.rc||[]).includes(myPid()));
 var comUnread=()=>comMine().filter(c=>!(c.let||{})[myPid()]).length;
