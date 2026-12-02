@@ -1,1 +1,1 @@
-{"ver": "16.6.0", "rev": 16.52, "date": "02/12/2026", "note": "Corretto salvataggio persone con turni generati (array annidati non supportati da Firestore)"}
+{"ver": "16.6.0", "rev": 16.6, "date": "02/12/2026", "note": "Scheda Organigramma (enti, persone, collegamenti); visibile a tutti con spunta admin"}
