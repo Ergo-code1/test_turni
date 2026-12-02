@@ -357,28 +357,38 @@ td.name.har{box-shadow:inset 4px 0 0 var(--ac),6px 0 8px -6px rgb(0 0 0/.15)!imp
 .pfkp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}.pfkp div{font-size:11px;color:var(--muted)}.pfkp b{display:block;font-size:16px;color:var(--ink)}
 .pfsent{text-align:center;padding:40px 16px}
 
-.orgb{position:relative;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);min-height:360px;
+.orgb{position:relative;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);height:calc(100vh - 230px);min-height:380px;overscroll-behavior:contain;
  background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:20px 20px}
-#orgt{position:relative;padding:24px 20px;width:max-content;min-width:100%}
+#orgt{position:relative;padding:24px 20px 40px;width:max-content;min-width:100%;transform-origin:0 0}
 #orgw{position:absolute;inset:0;pointer-events:none;overflow:visible}
-ul.ot,ul.ot ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:20px}
+ul.ot,ul.ot ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;align-items:flex-start;gap:18px}
 ul.ot li{display:flex;flex-direction:column;align-items:center}ul.ot ul{margin-top:40px}
-.on{position:relative;z-index:1;width:210px;text-align:left;font:inherit;color:inherit;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;cursor:pointer;box-shadow:0 2px 0 var(--line)}
+.on{position:relative;z-index:1;width:220px;text-align:left;background:var(--card,#fff);border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;box-shadow:0 2px 0 var(--line);cursor:pointer}
 .on:hover{border-color:var(--accent)}.on.sel{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
-.on.adm{background:color-mix(in srgb,var(--accent) 12%,var(--card,#fff));border-color:var(--accent);cursor:default}
-.on .ol{font-size:11.5px;color:var(--muted)}.on .onm{font-weight:700;line-height:1.2}
-.on .oe{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.on .oe span{font-size:11.5px;font-weight:600;padding:2px 7px;border-radius:8px;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
-.on .oe span.sg{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);font-weight:500}
-.orgx{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
-@media(max-width:900px){.orgx{grid-template-columns:minmax(0,1fr)}}
+.on.adm{background:color-mix(in srgb,var(--accent) 12%,var(--card,#fff));border-color:var(--accent)}
+.on.drop{outline:2px dashed var(--accent);outline-offset:4px}
+.on .ol{font-size:11.5px;color:var(--muted)}.on .onm{font-weight:700;line-height:1.2;font-size:15px}
+.on .orr{font-size:12.5px;margin-top:4px}.on .orr b{font-weight:600}
+.on details{margin-top:6px;border-top:1px dashed var(--line);padding-top:5px}
+.on summary{font-size:12px;font-weight:600;color:var(--accent);cursor:pointer;list-style:none}.on summary::-webkit-details-marker{display:none}
+.on summary::before{content:"▸ "}.on details[open] summary::before{content:"▾ "}
+.on .opl{list-style:none;margin:4px 0 0;padding:0;max-height:200px;overflow:auto}
+ul.ot .on ul.opl{display:block;margin:4px 0 0}
+ul.ot .on .opl li{display:flex;flex-direction:row;align-items:baseline;justify-content:space-between;gap:6px;font-size:12.5px;padding:2px 0}
+.on .opl li span:last-child{color:var(--muted);font-size:11px;white-space:nowrap}
+.ohd{position:absolute;top:-9px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--accent);border:3px solid var(--card,#fff);cursor:grab;z-index:2}
+.orgx{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.orgp{position:sticky;top:8px;max-height:calc(100vh - 230px);overflow:auto}
+@media(max-width:900px){.orgx{grid-template-columns:minmax(0,1fr)}.orgb{height:62vh}.orgp{position:static;max-height:none}}
 .orgp h3{margin:0 0 2px;font-size:17px}.orgp label.l{display:block;font-size:12px;font-weight:600;margin:10px 0 4px}
-.orgp .pl{list-style:none;margin:4px 0 0;padding:0;max-height:220px;overflow:auto}
-.orgp .pl li{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.orgp .pl{list-style:none;margin:4px 0 0;padding:0}
+.orgp .pl li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid var(--line);font-size:13px}
+.orgp .pl select{width:auto;font-size:13px;padding:2px 4px}
 .orgwarn{font-size:12px;padding:8px 10px;border-radius:8px;background:#fff4d6;color:#8a6400;margin-top:10px}
+.orgtb{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 </style>
 
-</head><body><div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(135deg,#c2410c 0 18px,#ea580c 18px 36px);color:#fff;font:700 14px system-ui;padding:8px 12px;text-align:center;letter-spacing:.02em;box-shadow:0 2px 6px #0005">⚠ AMBIENTE DI TEST — non è l'app in uso. Le modifiche NON vengono salvate (restano finché non ricarichi) · base 16.6.0 · build 13</div>
+</head><body><div style="position:sticky;top:0;z-index:9999;background:repeating-linear-gradient(135deg,#c2410c 0 18px,#ea580c 18px 36px);color:#fff;font:700 14px system-ui;padding:8px 12px;text-align:center;letter-spacing:.02em;box-shadow:0 2px 6px #0005">⚠ AMBIENTE DI TEST — non è l'app in uso. Le modifiche NON vengono salvate (restano finché non ricarichi) · base 16.6.0 · build 14</div>
 <header class="hdr"><div class="brand"><img class="logo" src="data:image/png;base64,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" alt="Ergotech"><div><h1>Turni e Ferie <span class="rev" id="apprev"></span></h1><div class="muted" id="dsub">Dati salvati in questo browser</div></div></div></header>
 <div class="tabs" role="tablist">
   <button role="tab" data-t="persone" aria-selected="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><span>Persone</span><span class="bdg" id="bdgp" hidden></span></button>
@@ -438,8 +448,8 @@ ul.ot li{display:flex;flex-direction:column;align-items:center}ul.ot ul{margin-t
 
 <section id="v-org" class="main" hidden>
   <div class="card" style="grid-column:1/-1">
-    <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Organigramma</h2><span class="muted" style="font-size:12px" id="orgs"></span></div>
-    <p class="muted" style="font-size:13px;margin:4px 0 12px">Ogni scheda è un responsabile con gli enti di cui approva le richieste; la linea sale verso chi approva lui. È ricavato da livelli ed enti seguiti delle persone.</p>
+    <div class="row" style="justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Organigramma</h2><div id="orgs"></div></div>
+    <p class="muted" style="font-size:13px;margin:4px 0 12px">Ogni scheda è un ente con il suo responsabile e le sue persone; la linea sale verso l'ente da cui dipende.</p>
     <div class="orgx"><div class="orgb"><div id="orgt"><svg id="orgw"></svg><ul class="ot" id="orgr"></ul></div></div><div class="orgp" id="orgp"></div></div>
   </div>
 </section>
@@ -1951,58 +1961,93 @@ function pfeRender(){if(pfeY==null)pfeY=pfeY0();const Y=pfeY,x=me?person(me):nul
    render()})}
 }
 // ===== Organigramma (16.6.0) =====
-let orgSel=null;
+// Albero degli enti. Il genitore di un ente e' rp.par (0 = in cima) se impostato dall'admin, altrimenti ricavato:
+// l'ente di chi approva il responsabile. Collegare A sotto B aggiunge A agli enti seguiti dei responsabili di B
+// (e lo toglie a quelli del vecchio genitore): e' questo che cambia davvero chi approva.
+let orgSel=null,orgZ=1,orgDrag=null;
 const orgTab=()=>LOGGED==="a"||(!!LOGGED&&!!S.orgOn);
 const orgEd=()=>LOGGED==="a";
 const orgE=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
-// responsabili diretti dell'ente: chi approva un operatore (livello 1) di quell'ente
 const orgResp=rid=>{const c=S.people.filter(x=>lvl(x)>1&&segue(x).includes(rid));if(!c.length)return[];const mn=Math.min(...c.map(lvl));return c.filter(x=>lvl(x)===mn)};
-function orgRender(){const ed=orgEd(),M=S.people.filter(p=>lvl(p)>1&&p.rep),R=S.reparti;
- const dir=new Map(M.map(p=>[p.id,[]]));R.forEach(r=>orgResp(r.id).forEach(p=>dir.get(p.id).push(r.id)));
- const par=new Map(M.map(p=>[p.id,approvers(p).map(x=>x.id).filter(id=>dir.has(id))]));
- const kids=id=>M.filter(p=>(par.get(p.id)||[])[0]===id).sort(pOrd);
- const roots=M.filter(p=>!(par.get(p.id)||[]).length).sort((a,b)=>lvl(b)-lvl(a)||pOrd(a,b));
- const nOp=rid=>S.people.filter(x=>x.rep===rid&&lvl(x)===1).length;
- const card=p=>{const d=dir.get(p.id),oth=segue(p).filter(r=>!d.includes(r)),ex=(par.get(p.id)||[]).slice(1);
-  return `<li><button class="on${p.id===orgSel?" sel":""}" data-o="${p.id}"><div class="ol">${orgE(lvName(p))} · ${orgE(repName(p.rep))}</div><div class="onm">${orgE(p.name)}</div>
-  <div class="oe">${d.map(r=>`<span>${orgE(repName(r))} · ${nOp(r)}</span>`).join("")}${oth.map(r=>`<span class="sg" title="Segue anche">${orgE(repName(r))}</span>`).join("")}</div>
-  ${ex.length?`<div class="ol" style="margin-top:4px">Approvato anche da ${ex.map(id=>orgE(person(id).name)).join(", ")}</div>`:""}</button>
-  ${kids(p.id).length?`<ul>${kids(p.id).map(card).join("")}</ul>`:""}</li>`};
- $("orgr").innerHTML=`<li><div class="on adm"><div class="ol">Organizzazione</div><div class="onm">Ergotech</div></div>${roots.length?`<ul>${roots.map(card).join("")}</ul>`:""}</li>`;
+const orgRaw=rid=>{const r=S.reparti.find(x=>x.id===rid);if(!r)return 0;let p;
+ if(r.par!=null)p=r.par;else{const R=orgResp(rid),A=R.length?approvers(R[0]):[];p=(A.find(a=>a.rep&&a.rep!==rid)||{}).rep||0}
+ return p!==rid&&S.reparti.some(x=>x.id===p)?p:0};
+function orgPar(rid){const p=orgRaw(rid);let x=p,k=0;while(x&&k++<200){if(x===rid)return 0;x=orgRaw(x)}return p}
+const orgUnder=(a,b)=>{let x=b,k=0;while(x&&k++<99){if(x===a)return true;x=orgPar(x)}return false};
+function orgLink(a,b){const A=S.reparti.find(r=>r.id===a);if(!A||a===b)return;if(b&&orgUnder(a,b))return toast("Non puoi mettere un ente sotto un suo sotto-ente");
+ const old=orgPar(a);if(old===b&&A.par!=null)return;
+ if(old)orgResp(old).forEach(p=>{if(p.rep!==a)p.reps=(p.reps||[]).filter(x=>x!==a)});
+ if(b)orgResp(b).forEach(p=>{if(!segue(p).includes(a))p.reps=(p.reps||[]).concat(a)});
+ A.par=b;save();const ra=orgResp(a),rb=b?orgResp(b):[];
+ toast(A.name+" ora dipende da "+(b?repName(b):"Ergotech")+(b&&ra.length&&rb.length&&lvl(rb[0])<=lvl(ra[0])?" · attenzione: il responsabile sopra deve avere un livello più alto":""),4000);render()}
+function orgRender(){const ed=orgEd(),R=S.reparti;
+ const kids=id=>R.filter(r=>orgPar(r.id)===id);
+ const ppl=rid=>S.people.filter(x=>x.rep===rid).sort((a,b)=>lvl(b)-lvl(a)||pOrd(a,b));
+ const box=r=>{const rs=orgResp(r.id),pl=ppl(r.id),ap=rs.length?approvers(rs[0]):[];
+  return `<li><div class="on${r.id===orgSel?" sel":""}" data-o="${r.id}"${ed?' draggable="true"':""}>${ed?`<span class="ohd" data-h="${r.id}" draggable="true" title="Trascina su un altro ente per collegarlo lì"></span>`:""}
+  <div class="ol">Ente${r.par!=null?"":" · collegamento automatico"}</div><div class="onm">${orgE(r.name)}</div>
+  <div class="orr">${rs.length?`Resp.: <b>${rs.map(p=>orgE(p.name)).join(", ")}</b>`:`<span style="color:#c93b3b">Responsabile da assegnare</span>`}</div>
+  ${ap.length?`<div class="ol" style="margin-top:2px">Approvato da ${ap.map(p=>orgE(p.name)).join(", ")}</div>`:""}
+  <details data-od="${r.id}"${OPEN.has(r.id)?" open":""}><summary>Persone (${pl.length})</summary><ul class="opl">${pl.map(p=>`<li><span>${orgE(p.name)}</span><span>${orgE(lvName(p))}</span></li>`).join("")||'<li class="ol">Nessuna persona</li>'}</ul></details>
+  </div>${kids(r.id).length?`<ul>${kids(r.id).map(box).join("")}</ul>`:""}</li>`};
+ const top=kids(0);
+ $("orgr").innerHTML=`<li><div class="on adm" data-o="0"><div class="ol">Organizzazione</div><div class="onm">Ergotech</div><div class="ol">${R.length} enti · ${S.people.filter(p=>p.rep).length} persone</div></div>${top.length?`<ul>${top.map(box).join("")}</ul>`:""}</li>`;
  const noR=R.filter(r=>!orgResp(r.id).length);
- $("orgs").textContent=M.length+" responsabili · "+R.length+" enti"+(noR.length?" · "+noR.length+" senza responsabile":"");
- const wires=()=>{const t=$("orgt"),w=$("orgw");if(!t||!t.isConnected)return;const B=t.getBoundingClientRect();w.setAttribute("width",t.scrollWidth);w.setAttribute("height",t.scrollHeight);let h="";
-  const ln=(a,b,dash)=>{if(!a||!b)return;const A=a.getBoundingClientRect(),C=b.getBoundingClientRect();if(!A.width||!C.width)return;const x1=A.left+A.width/2-B.left,y1=A.bottom-B.top,x2=C.left+C.width/2-B.left,y2=C.top-B.top,m=y1+18;
-   h+=`<path d="M${x1} ${y1}V${m}H${x2}V${y2}" fill="none" stroke="var(--accent)" stroke-width="${dash?1.5:2}"${dash?' stroke-dasharray="5 4" opacity=".6"':""} stroke-linejoin="round"/>`};
-  const q=id=>t.querySelector(`[data-o="${id}"]`);roots.forEach(p=>ln(t.querySelector(".on.adm"),q(p.id)));
-  M.forEach(p=>(par.get(p.id)||[]).forEach((a,i)=>ln(q(a),q(p.id),i>0)));w.innerHTML=h};
- requestAnimationFrame(wires);if(!window._orgRO){window._orgRO=new ResizeObserver(()=>{if(tab==="org")wires()});window._orgRO.observe($("orgt"))}
- $("orgr").onclick=e=>{const b=e.target.closest("[data-o]");if(!b)return;orgSel=+b.dataset.o;render()};
+ $("orgs").innerHTML=`<span class="orgtb"><button id="ozm" aria-label="Riduci">−</button><span>${Math.round(orgZ*100)}%</span><button id="ozp" aria-label="Ingrandisci">+</button><button id="ozo">Apri tutte</button><button id="ozc">Chiudi tutte</button>${ed?'<button class="pri" id="oadd">+ Ente</button>':""}</span>`;
+ $("orgt").style.zoom=orgZ;
+ $("ozm").onclick=()=>{orgZ=Math.max(.4,+(orgZ-.1).toFixed(2));render()};$("ozp").onclick=()=>{orgZ=Math.min(1.5,+(orgZ+.1).toFixed(2));render()};
+ $("ozo").onclick=()=>{R.forEach(r=>OPEN.add(r.id));render()};$("ozc").onclick=()=>{OPEN.clear();render()};
+ if($("oadd"))$("oadd").onclick=()=>{orgSel=-1;render();setTimeout(()=>$("oen")&&$("oen").focus(),0)};
+ const wires=()=>{const t=$("orgt"),w=$("orgw");if(!t||!t.isConnected||tab!=="org")return;w.setAttribute("width",t.scrollWidth);w.setAttribute("height",t.scrollHeight);
+  const pos=el=>{let x=0,y=0,e=el;while(e&&e!==t){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}return{x,y,w:el.offsetWidth,h:el.offsetHeight}};let h="";
+  const q=id=>t.querySelector(`.on[data-o="${id}"]`);
+  R.forEach(r=>{const a=q(orgPar(r.id)),b=q(r.id);if(!a||!b)return;const A=pos(a),B=pos(b),x1=A.x+A.w/2,y1=A.y+A.h,x2=B.x+B.w/2,y2=B.y,m=y1+18;
+   h+=`<path d="M${x1} ${y1}V${m}H${x2}V${y2}" fill="none" stroke="var(--accent)" stroke-width="2"${r.par!=null?"":' stroke-dasharray="5 4"'} stroke-linejoin="round"/>`});w.innerHTML=h};
+ requestAnimationFrame(wires);if(!window._orgRO){window._orgRO=new ResizeObserver(()=>wires());window._orgRO.observe($("orgt"))}
+ const T=$("orgr");
+ T.querySelectorAll("details[data-od]").forEach(d=>d.ontoggle=()=>{const id=+d.dataset.od;if(d.open)OPEN.add(id);else OPEN.delete(id);requestAnimationFrame(wires)});
+ T.onclick=e=>{if(e.target.closest("summary,details"))return;const b=e.target.closest(".on[data-o]");if(!b||b.dataset.o==="0")return;orgSel=+b.dataset.o;render()};
+ if(ed){T.ondragstart=e=>{const b=e.target.closest("[data-h],.on[data-o]");if(!b)return;orgDrag=+(b.dataset.h||b.dataset.o);e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",String(orgDrag))}catch(x){}};
+  T.ondragover=e=>{const b=e.target.closest(".on[data-o]");if(!b||orgDrag==null)return;const to=+b.dataset.o;if(to===orgDrag||(to&&orgUnder(orgDrag,to)))return;e.preventDefault();T.querySelectorAll(".drop").forEach(x=>x!==b&&x.classList.remove("drop"));b.classList.add("drop")};
+  T.ondragleave=e=>{const b=e.target.closest(".on");if(b&&!b.contains(e.relatedTarget))b.classList.remove("drop")};
+  T.ondrop=e=>{e.preventDefault();const b=e.target.closest(".on[data-o]");const a=orgDrag;orgDrag=null;if(!b||a==null)return;orgLink(a,+b.dataset.o)};
+  T.ondragend=()=>{orgDrag=null;T.querySelectorAll(".drop").forEach(x=>x.classList.remove("drop"))}}
  // pannello
- const p=orgSel&&person(orgSel)&&dir.has(orgSel)?person(orgSel):null,pp=$("orgp");
- const addForm=ed?`<label class="l" for="ogn">Aggiungi persona</label><input id="ogn" placeholder="Nome e cognome">
-  <div class="row" style="gap:6px;margin-top:6px"><select id="ogr" aria-label="Ente">${R.map(r=>`<option value="${r.id}"${p&&r.id===p.rep?" selected":""}>${orgE(r.name)}</option>`).join("")}</select>
-  <select id="ogl" aria-label="Livello">${S.levels.map((n,i)=>`<option value="${i+1}">${orgE(n)}</option>`).join("")}</select></div>
-  <button class="pri" id="ogb" style="margin-top:8px">Aggiungi</button>`:"";
- const noHtml=noR.length?`<div class="orgwarn">Enti senza responsabile: ${noR.map(r=>orgE(r.name)).join(", ")}</div>`:"";
- if(!p){pp.innerHTML=`<p class="muted" style="font-size:13px;margin-top:0">${ed?"Tocca un responsabile per cambiarne livello ed enti seguiti, oppure aggiungi una persona.":"Tocca un responsabile per vedere i suoi enti."}</p>${addForm}${noHtml}`}
- else{const d=dir.get(p.id),ops=S.people.filter(x=>d.includes(x.rep)&&lvl(x)===1).sort(pOrd),ap=approvers(p);
-  pp.innerHTML=`<h3>${orgE(p.name)}</h3><div class="muted" style="font-size:12px">${orgE(lvName(p))} · ente ${orgE(repName(p.rep))}${ap.length?" · approvato da "+ap.map(x=>orgE(x.name)).join(", "):""}</div>
-  ${ed?`<label class="l" for="oglv">Livello</label><select id="oglv">${S.levels.map((n,i)=>`<option value="${i+1}"${i+1===lvl(p)?" selected":""}>${orgE(n)}</option>`).join("")}</select>
-   <label class="l">Enti seguiti (collegano la persona sopra i responsabili di quegli enti)</label>
-   ${R.map(r=>`<label class="chk" style="display:flex;gap:6px;align-items:center;font-size:13px"><input type="checkbox" data-og="${r.id}"${segue(p).includes(r.id)?" checked":""}${r.id===p.rep?" disabled":""}> ${orgE(r.name)}${r.id===p.rep?' <span class="muted">(suo ente)</span>':""}</label>`).join("")}
-   <div class="orgwarn">Cambiare livello o enti seguiti cambia chi approva le richieste.</div>`:""}
-  <label class="l">Approva gli operatori (${ops.length})</label><ul class="pl">${ops.map(x=>`<li><span>${orgE(x.name)}</span><span class="muted">${orgE(repName(x.rep))}</span></li>`).join("")||'<li class="muted">Nessuno</li>'}</ul>
-  ${addForm}<div class="row" style="margin-top:10px"><button id="ogx">Chiudi</button></div>${noHtml}`;
+ const pp=$("orgp"),lvOpt=v=>S.levels.map((n,i)=>`<option value="${i+1}"${i+1===v?" selected":""}>${orgE(n)}</option>`).join("");
+ const warn=noR.length?`<div class="orgwarn">Enti senza responsabile: ${noR.map(r=>orgE(r.name)).join(", ")}</div>`:"";
+ if(orgSel===-1&&ed){pp.innerHTML=`<h3>Nuovo ente</h3><label class="l" for="oen">Nome</label><input id="oen" placeholder="Nome dell'ente">
+  <label class="l" for="oep">Dipende da</label><select id="oep"><option value="0">Ergotech (in cima)</option>${R.map(r=>`<option value="${r.id}">${orgE(r.name)}</option>`).join("")}</select>
+  <div class="row" style="gap:6px;margin-top:10px"><button class="pri" id="oeb">Crea ente</button><button id="ogx">Annulla</button></div>
+  <p class="muted" style="font-size:12px">Il giro turni parte da quello del primo ente: si cambia in Turni.</p>`;
   $("ogx").onclick=()=>{orgSel=null;render()};
-  if(ed){$("oglv").onchange=e=>{p.lvl=+e.target.value;logIt(p.id,"livello: "+lvName(p));save();toast(p.name+": "+lvName(p));render()};
-   pp.querySelectorAll("[data-og]").forEach(c=>c.onchange=()=>{const v=+c.dataset.og;p.reps=(p.reps||[]).filter(x=>x!==v);if(c.checked)p.reps.push(v);save();toast("Enti seguiti aggiornati");render()})}}
- if(ed&&$("ogb"))$("ogb").onclick=()=>{const v=$("ogn").value.trim();if(!v)return toast("Scrivi il nome");const nrep=+$("ogr").value,lv=+$("ogl").value,nd=todayIso;
-  if(isAutoRep(S.reparti.find(r=>r.id===nrep)))return toast("Montastampi: le persone si gestiscono dalla scheda Regole > Individuali");
+  const mk=()=>{const v=$("oen").value.trim();if(!v)return toast("Scrivi il nome dell'ente");if(R.some(r=>r.name.toLowerCase()===v.toLowerCase()))return toast("Esiste già un ente con questo nome");
+   const nr={id:Math.max(0,...R.map(r=>r.id))+1,name:v,versions:JSON.parse(JSON.stringify((R[0]||{}).versions||S.versions)),par:+$("oep").value};R.push(nr);OPEN.add(nr.id);orgSel=nr.id;save();fillWho();toast("Ente "+v+" creato: aggiungi le persone e il responsabile");render()};
+  $("oeb").onclick=mk;$("oen").onkeydown=e=>{if(e.key==="Enter")mk()};return}
+ const r=R.find(x=>x.id===orgSel);
+ if(!r){pp.innerHTML=`<p class="muted" style="font-size:13px;margin-top:0">${ed?"Tocca un ente per gestirne persone e collegamento. Per collegarlo sotto un altro ente trascina il pallino in alto sulla scheda (o la scheda) sopra l'ente che deve stare sopra; trascinalo su Ergotech per metterlo in cima.":"Tocca un ente per vederne le persone."}</p>
+  <p class="muted" style="font-size:12px">Linea continua: collegamento scelto dall'admin. Tratteggiata: ricavato da livelli ed enti seguiti.</p>${warn}`;return}
+ const pl=ppl(r.id),fol=S.people.filter(x=>x.rep!==r.id&&segue(x).includes(r.id)).sort(pOrd),rs=orgResp(r.id);
+ pp.innerHTML=`<h3>${orgE(r.name)}</h3><div class="muted" style="font-size:12px">Dipende da ${orgE(orgPar(r.id)?repName(orgPar(r.id)):"Ergotech")}${rs.length?" · resp. "+rs.map(p=>orgE(p.name)).join(", "):""}</div>
+  ${ed?`<label class="l" for="ogpar">Dipende da</label><select id="ogpar"><option value="0">Ergotech (in cima)</option>${R.filter(x=>x.id!==r.id&&!orgUnder(r.id,x.id)).map(x=>`<option value="${x.id}"${x.id===orgPar(r.id)?" selected":""}>${orgE(x.name)}</option>`).join("")}</select>
+   <label class="l" for="ogname">Nome ente</label><input id="ogname" value="${orgE(r.name)}">`:""}
+  <label class="l">Persone (${pl.length})</label><ul class="pl">${pl.map(p=>`<li><span>${orgE(p.name)}</span>${ed?`<select data-olv="${p.id}" aria-label="Livello di ${orgE(p.name)}">${lvOpt(lvl(p))}</select>`:`<span class="muted">${orgE(lvName(p))}</span>`}</li>`).join("")||'<li class="muted">Nessuna persona</li>'}</ul>
+  ${fol.length?`<label class="l">Seguono anche questo ente</label><ul class="pl">${fol.map(p=>`<li><span>${orgE(p.name)}</span><span class="muted">${orgE(lvName(p))} · ${orgE(repName(p.rep))}</span></li>`).join("")}</ul>`:""}
+  ${ed?`<label class="l" for="ogn">Aggiungi persona a ${orgE(r.name)}</label><input id="ogn" placeholder="Nome e cognome"><div class="row" style="gap:6px;margin-top:6px"><select id="ogl" aria-label="Livello">${lvOpt(1)}</select><button class="pri" id="ogb">Aggiungi</button></div>
+   <div class="orgwarn">Il responsabile dell'ente è chi ha il livello più basso sopra Operatore. Cambiare livelli o collegamenti cambia chi approva le richieste.</div>`:""}
+  <div class="row" style="margin-top:10px"><button id="ogx">Chiudi</button></div>${warn}`;
+ $("ogx").onclick=()=>{orgSel=null;render()};
+ if(!ed)return;
+ $("ogpar").onchange=e=>orgLink(r.id,+e.target.value);
+ $("ogname").onchange=e=>{const v=e.target.value.trim();if(!v)return toast("Il nome non può essere vuoto");r.name=v;save();fillWho();toast("Ente rinominato");render()};
+ pp.querySelectorAll("[data-olv]").forEach(c=>c.onchange=()=>{const p=person(+c.dataset.olv);p.lvl=+c.value;logIt(p.id,"livello: "+lvName(p));save();toast(p.name+": "+lvName(p));render()});
+ const add=()=>{const v=$("ogn").value.trim();if(!v)return toast("Scrivi il nome");const lv=+$("ogl").value,nd=todayIso;
+  if(isAutoRep(r))return toast("Montastampi: le persone si gestiscono dalla scheda Regole > Individuali");
   const u0=userOf(v);let u=u0,k=2;while(S.people.some(x=>x.acc&&x.acc.user===u))u=u0+k++;
-  const np={id:Math.max(0,...S.people.map(p=>p.id))+1,name:v,prof:"giornata",off:0,rep:nrep,in:nd,chg:[{from:nd,prof:"giornata",ingr:true}],pg:[{from:monday(nd),w:[GEN_G.slice()],s:0,n:"Giornata"}],acc:{user:u,must:true,tmp:PW0}};
-  if(lv>1)np.lvl=lv;S.people.push(np);if(lv>1)orgSel=np.id;save();fillWho();toast(`Persona aggiunta · utente ${u}, password ${PW0}`);render()};
+  const np={id:Math.max(0,...S.people.map(p=>p.id))+1,name:v,prof:"giornata",off:0,rep:r.id,in:nd,chg:[{from:nd,prof:"giornata",ingr:true}],pg:[{from:monday(nd),w:[GEN_G.slice()],s:0,n:"Giornata"}],acc:{user:u,must:true,tmp:PW0}};
+  if(lv>1)np.lvl=lv;S.people.push(np);OPEN.add(r.id);save();fillWho();toast(`${v} aggiunto a ${r.name} · utente ${u}, password ${PW0}`);render();setTimeout(()=>$("ogn")&&$("ogn").focus(),0)};
+ $("ogb").onclick=add;$("ogn").onkeydown=e=>{if(e.key==="Enter")add()};
 }
+const OPEN=new Set();
 function render(){clrPC();if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TFD.live)&&migMSV()){save();clrPC()}if(LOGGED==="a"&&TFD.ready&&(TFD.kind!=="firebase"||TFD.live)&&!S.g2027&&mig2027()){save();toast("Giro Manutenzione esteso al 2027 in continuità con novembre e dicembre")}syncTipi();if(!oreOk()&&tab==="ore")tab="persone";if(!annoOk()&&tab==="mese")tab="persone";if(SCRT&&LOGGED)setTimeout(()=>{if(SCRT&&scrollToday())SCRT=false},0);{const ys=arcYearsNeeded(),b=$("arcban");if(b){const ay=(tab==="ore"?oy:cur.y);b.hidden=!isArc(ay);b.textContent=isArc(ay)?(ARC[ay]?"📦 Anno "+ay+" archiviato":"📦 Anno "+ay+" archiviato · caricamento…"):""}ys.forEach(y=>{if(!ARC[y])ensureYear(y)})}
   const{y,m}=cur,n=new Date(y,m+1,0).getDate();
   $("tabimp").hidden=!canImp();$("tabturni").hidden=!canSet();document.querySelector('.tabs button[data-t="ore"]').hidden=!oreOk();document.querySelector('.tabs button[data-t="mese"]').hidden=!annoOk();$("repl").hidden=!!me;$("expb").hidden=!canExp();
