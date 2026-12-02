@@ -1,1 +1,1 @@
-{"ver": "16.0.0", "rev": 16.0, "date": "01/12/2026", "note": "Genera turni: schemi personalizzati per una o più persone con anteprima; nuove persone in giornata"}
+{"ver": "16.6.0", "rev": 16.52, "date": "02/12/2026", "note": "Corretto salvataggio persone con turni generati (array annidati non supportati da Firestore)"}
