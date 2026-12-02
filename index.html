@@ -1503,7 +1503,10 @@ function modAdd(pid,t){const q=modLoad(),a=q[pid]||(q[pid]={l:[],by:""});a.l.pus
 function modFlush(){clearTimeout(MODT);const q=modLoad();if(!Object.keys(q).length||!fbOn())return;MODQ={};modSave();
  Object.entries(q).forEach(([pid,a])=>{const l=[...new Set(a.l)],n=l.length;
   coda({to:[+pid],tit:n===1?"Modifica ai tuoi turni":n+" modifiche ai tuoi turni",txt:(n===1?l[0]:l.slice(0,3).join("; ")+(n>3?"…":""))+(a.by?" · "+a.by:""),k:"mod",by:a.by})})}
-addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")modFlush()});
+function ntfClear(){try{if(navigator.clearAppBadge)navigator.clearAppBadge().catch(()=>{});if(!("serviceWorker" in navigator))return;
+ navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.getNotifications&&r.getNotifications().then(ns=>ns.forEach(n=>n.close())).catch(()=>{}))).catch(()=>{})}catch(e){}}
+addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")modFlush();else ntfClear()});
+addEventListener("focus",ntfClear);setTimeout(ntfClear,1500);
 addEventListener("pagehide",()=>modFlush());
 function coda(e){if(!fbOn()||!ntfOn())return;e.to=(e.to||[]).filter(x=>x!==ADM||S.admNtf);if(!e.to.length)return;const u=location.origin+location.pathname;
  TFD.fb.db.collection(NC.coda).add(Object.assign({at:firebase.firestore.FieldValue.serverTimestamp(),url:u},e)).catch(x=>console.warn("coda",x))}
