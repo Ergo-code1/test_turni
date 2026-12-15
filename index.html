@@ -1392,8 +1392,8 @@ function sendReq(){
   const same=S.reqs.filter(r=>r.pid===me&&r.st==="wait"&&r.tipo===tipo&&r.h===h&&tipo!=="ST"&&!note&&!r.note);
   S.reqs=S.reqs.filter(r=>!same.includes(r));
   const all=same.flatMap(r=>r.days).concat(sel),groups=runs(p,all);
-  groups.forEach((g,i)=>S.reqs.push({id:Date.now()+i,pid:me,days:g,h,tipo,st:"wait",note}));
-  sel=[];closeSheet();save();toast(groups.length===1?"Richiesta inviata":`${groups.length} richieste inviate (periodi separati)`);render();
+  groups.forEach((g,i)=>S.reqs.push({id:Date.now()+i,pid:me,days:g,h,tipo,st:tipo==="MA"?"ok":"wait",note,...(tipo==="MA"?{appr:todayIso}:{})}));
+  sel=[];closeSheet();save();toast(tipo==="MA"?"Mutua inserita":groups.length===1?"Richiesta inviata":`${groups.length} richieste inviate (periodi separati)`);render();
 }
 
 function fillWho(){
@@ -1495,6 +1495,7 @@ function nbDiff(){
  const ev=(to,tit,txt,k)=>{to=[...new Set(to)].filter(x=>x&&x!==act);if(to.length)coda({to,tit,txt,k,by:an})};
  for(const [id,js] of cur.r){const r=JSON.parse(js),o=NB.r.get(id);if(o===js)continue;const q=person(r.pid);if(!q)continue;
   if(!o){if(r.pid===act&&r.st==="wait")ev(apTo(q),"Nuova richiesta",q.name+": "+rqLab(r),"rq");
+   else if(r.pid===act&&r.tipo==="MA")ev(apTo(q),"Mutua inserita",q.name+": "+rqLab(r),"rq");
    else if(r.pid!==act&&!nbOld((r.days||[])[0]))modAdd(r.pid,rqLab(r)+(r.st==="ok"?" inserita":" aggiunta"));continue}
   const p=JSON.parse(o);
   if(r.pid!==act&&p.st!==r.st&&(r.st==="ok"||r.st==="no"))ev([r.pid],r.st==="ok"?"Richiesta approvata":p.st==="ok"?"Richiesta revocata":"Richiesta rifiutata",rqLab(r)+(an?" · "+an:""),"es");
