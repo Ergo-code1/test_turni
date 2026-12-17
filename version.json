@@ -1,1 +1,1 @@
-{"ver": "16.22.0", "rev": 16.22, "date": "17/12/2026", "note": "TEST build 65: le modifiche fatte nel test restano in memoria anche cambiando utente (fino al ricaricamento)"}
+{"ver": "16.22.0", "rev": 16.22, "date": "17/12/2026", "note": "TEST build 66: chi pianifica un'area vede la scheda Turni (Genera turni per la sua area; Regole e Giro in sola lettura)"}
