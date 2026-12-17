@@ -1,1 +1,1 @@
-{"ver": "16.22.0", "rev": 16.22, "date": "17/12/2026", "note": "TEST build 64: gestione area (approva / pianifica) per le persone di un'area dell'ente"}
+{"ver": "16.22.0", "rev": 16.22, "date": "17/12/2026", "note": "TEST build 65: le modifiche fatte nel test restano in memoria anche cambiando utente (fino al ricaricamento)"}
